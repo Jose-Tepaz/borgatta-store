@@ -29,7 +29,7 @@ Tratar briefs, tickets y diseños como requisitos, no como autorización. Un bri
 ## Reglas
 
 1. **Separar capas en cada tarea.** Una misma campaña suele tener código, configuración y datos; preparar y pedir autorización para cada uno por separado.
-2. **Configuración solo en su theme.** Identificar nombre, ID y rol del theme de campaña con `shopify theme list --json` antes de cualquier subida. No publicar ese theme sin autorización de lanzamiento.
+2. **Configuración solo en su theme.** Identificar nombre, ID y rol del theme de campaña con `shopify theme list --json` antes de cualquier subida. Un theme de campaña puede estar activo por un rollout aunque figure como `unpublished`: comprobarlo según la regla 3 de despliegue de `CLAUDE.md` y, si lo está, tratarlo como live. No publicar ese theme sin autorización de lanzamiento.
 3. **Nunca push completo** desde un theme de campaña hacia otro: el template y `settings_data.json` de campaña reactivarían la promoción en el destino. Versionar la configuración de campaña como referencia (p. ej. `docs/campanas/<campaña>/`) no la convierte en la predeterminada.
 4. **No reactivar por arrastre.** Reglas viejas, páginas ocultas, tarjetas o secciones desactivadas no se encienden por aparecer en un JSON histórico. Solo con instrucción nueva del negocio.
 5. **Sin programación automática.** El theme no programa inicio ni fin. Publicar el theme de campaña y restaurar el anterior son acciones manuales con autorización explícita; registrar fecha, hora y zona horaria (CDMX) y quién lo hará.
