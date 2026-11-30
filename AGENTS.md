@@ -56,6 +56,16 @@ Se permiten las consultas de lectura, la descarga para comparación, la document
 
 ## Acceso a la Admin API de Shopify
 
+**Herramientas establecidas (decisión de José, 2026-11-30):**
+
+| Herramienta | Para qué | Escribe en la tienda |
+| --- | --- | --- |
+| Shopify CLI: `shopify store execute` | Leer y editar datos de la tienda vía Admin GraphQL (productos, variantes, inventario, páginas, etc.) | Solo con `--allow-mutations` y autorización |
+| Shopify Dev MCP (`shopify-dev-mcp` en `.mcp.json`) | Documentación oficial y **validar queries/mutations contra el esquema** antes de ejecutarlas | No, no accede a la tienda |
+| Storefront MCP (`shopify-storefront` en `.mcp.json`) | Consultar el catálogo público como lo ve un cliente | No |
+
+No se usan MCP de terceros para el Admin API: Shopify no publica uno oficial y obligarían a guardar tokens o client secrets. Flujo para editar: preparar la mutation → validarla con el Dev MCP → mostrarla con el alcance → ejecutar con la CLI tras la autorización → releer para verificar.
+
 Para leer datos de la tienda (descuentos, segmentos, clientes, productos, pedidos) se usa `shopify store execute --store borgattastore.myshopify.com --query '...'`. Las mutaciones solo corren con `--allow-mutations`.
 
 Scopes autorizados el 2026-11-24: `read_discounts`, `read_customers`, `read_products`, `write_products`, `read_orders`, `read_price_rules`, `read_themes`, `read_content`, `write_content`, `read_markets`, `read_inventory`. No hay escritura para descuentos, clientes, pedidos, inventario ni themes.
