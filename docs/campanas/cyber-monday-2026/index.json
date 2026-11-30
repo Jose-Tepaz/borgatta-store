@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "a2c88842-8e45-4511-ab7e-ba1746b6a8dc": {
@@ -371,11 +380,38 @@
     "collection_list_jt_9Jfkma": {
       "type": "collection-list-jt",
       "blocks": {
+        "collection_VVWBBK": {
+          "type": "collection",
+          "settings": {
+            "collection": "cyber-monday-2026",
+            "custom_image": "shopify://shop_images/descuentos_ortodoncia_card_20.png",
+            "custom_url": "",
+            "custom_title": ""
+          }
+        },
+        "collection_Q6Lpzi": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "custom_image": "shopify://shop_images/descuentos_ortodoncia_card_5_1.png",
+            "custom_url": "https://tienda.borgatta.com.mx/collections/all?view=cyber-5-1",
+            "custom_title": ""
+          }
+        },
+        "collection_Y9Q8tP": {
+          "type": "collection",
+          "settings": {
+            "collection": "discos-de-circonia-1-1",
+            "custom_image": "shopify://shop_images/descuentos_ortodoncia_card_1_1.png",
+            "custom_url": "",
+            "custom_title": ""
+          }
+        },
         "collection_dxN8mJ": {
           "type": "collection",
           "settings": {
             "collection": "resinas-3d",
-            "custom_image": "shopify://shop_images/cyber-resinas-3d-v2.png",
+            "custom_image": "shopify://shop_images/resinas-3d_v3.png",
             "custom_url": "",
             "custom_title": ""
           }
@@ -520,6 +556,9 @@
         }
       },
       "block_order": [
+        "collection_VVWBBK",
+        "collection_Q6Lpzi",
+        "collection_Y9Q8tP",
         "collection_dxN8mJ",
         "collection_k3diWk",
         "collection_UVaTfE",
