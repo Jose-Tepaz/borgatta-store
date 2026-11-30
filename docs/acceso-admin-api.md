@@ -47,6 +47,8 @@ Inventario: hoy solo hay `read_inventory`. Editarlo requiere agregar `write_inve
 
 No hay scopes de escritura para descuentos, clientes, pedidos, inventario ni themes.
 
+**Ampliación puntual del 2026-11-30 (PRO-2527):** José agregó `write_customers`, `write_orders` y `read_all_orders` a su sesión para limpiar tags (ver [Tags de la tienda](tags-tienda.md)). No forman parte de la lista estándar. Repetir el login con la lista de arriba los quita. `read_all_orders` permite ver pedidos de más de 60 días.
+
 ## Cómo activar o ampliar scopes
 
 Ejecutar en la terminal (en Claude Code, con el prefijo `!` para que quede en la sesión). Abre el navegador para autorizar. Siempre se piden **todos** los scopes deseados juntos, no solo el nuevo:
@@ -84,6 +86,12 @@ Scopes que se pueden agregar si hace falta, con autorización de José: `write_d
 - **Páginas:** son contenido compartido por todos los themes. Crear sin publicar; publicar es una acción aparte.
 - **Datos personales:** `read_customers` y `read_orders` exponen datos de clientes. No copiarlos al repo ni a la documentación.
 - Para consultas grandes, paginar y escribir los resultados en el scratchpad de la sesión, no en el repo.
+
+## Limitaciones observadas (2026-11-30)
+
+- **Pedidos:** la sesión no tiene `read_all_orders`, así que solo se ven los pedidos de los últimos 60 días. Los conteos de pedidos no incluyen los anteriores.
+- **Conteo de clientes por tag:** `customersCount(query: "tag:…")` ignora el filtro y devuelve el total de la tienda. Usar `customerSegmentMembers(first: 1, query: "customer_tags CONTAINS '<tag>'") { totalCount }`. Cada campo cuesta unos 110 puntos: agrupar como máximo 8 por consulta.
+- **Búsqueda de clientes por tag:** `customers(query: "tag:…")` también encuentra coincidencias parciales (por ejemplo, `tag:test` encuentra `acueducto-test`). Para conteos exactos, usar segmentos.
 
 ## Verificación del 2026-11-24 (Cyber Monday)
 

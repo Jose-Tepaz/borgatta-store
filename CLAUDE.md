@@ -54,6 +54,17 @@ Pedir revisar, analizar, preparar o corregir código local no autoriza un envío
 
 Se permiten las consultas de lectura, la descarga para comparación, la documentación, los cambios locales autorizados y las validaciones locales que no escriban en Shopify. Revisar una programación existente no autoriza modificarla; estas reglas no ordenan desactivar las sincronizaciones que ya funcionan.
 
+### Tags de Acueducto en Shopify
+
+**El único tag que Acueducto puede usar en la tienda es `acueducto-test`** (decisión de José, 2026-11-30). Sirve para marcar los clientes, pedidos o productos de prueba, para que el dashboard de Borgatta los excluya con un solo filtro.
+
+- No crear otros tags de prueba (`test`, `Pruebas`, `Prueba Acueducto`, nombres de persona…) ni de asesor (`asesor:Acueducto`, `asesor:Asesor test`…).
+- Si una campaña necesita un segmento o una whitelist de prueba, usar `customer_tags CONTAINS 'acueducto-test'`. No crear un tag nuevo.
+- Los demás tags (asesores, campañas, apps, Plytix, funciones del theme como `odontograma`) los definen Borgatta, sus apps o el catálogo. No crearlos ni borrarlos sin autorización.
+- Agregar `acueducto-test` a un registro sigue siendo una escritura en Shopify y requiere autorización según la sección anterior.
+
+Inventario y limpieza de tags: [Tags de la tienda](docs/tags-tienda.md).
+
 ## Acceso a la Admin API de Shopify
 
 **Herramientas establecidas (decisión de José, 2026-11-30):**
