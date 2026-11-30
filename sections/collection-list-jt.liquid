@@ -6,6 +6,7 @@
     </div>
     
   <div class="list-collection-home">
+    {% if section.settings.cyber_monday_cards %}{% render 'cyber-monday-cards' %}{% endif %}
     {% for block in section.blocks %}
       {% assign collection = block.settings.collection %}
       {% if collection %}
@@ -64,6 +65,12 @@
       "id": "section_title",
       "label": "Título de la sección",
       "default": "Nuestras Colecciones"
+    },
+    {
+      "type": "checkbox",
+      "id": "cyber_monday_cards",
+      "label": "t:cyber_monday.enable_cards",
+      "default": false
     }
   ],
   "blocks": [
@@ -102,5 +109,3 @@
   ]
 }
 {% endschema %}
-
-

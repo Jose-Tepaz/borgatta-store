@@ -4,19 +4,23 @@ Base de conocimiento para ayudar con la operación de la tienda y el mantenimien
 
 ## Índice
 
-- [Home Cyber Monday](cyber-monday-home.md): cuadrícula de promociones y subpágina de bloques/pastillas.
-
+- [Onboarding para el equipo](onboarding.md): accesos, conectores, primeros pasos y quién autoriza qué.
+- [Acceso a la Admin API](acceso-admin-api.md): scopes autorizados, cómo reautorizar el CLI y reglas de uso; incluye la verificación de la whitelist de Cyber Monday.
+- [Material gráfico Cyber Monday](cyber-monday-ui.md): implementación local de banner y portadas de PRO-2514, archivos de subida y video pendiente.
+- [Theme Cyber Monday 2026](cyber-monday-theme.md): preview, chips y configuración exclusiva de campaña.
+- [Home Cyber Monday (primera versión)](cyber-monday-home.md): cuadrícula `banner-grid` y subpágina 5+1 del 18 de noviembre; el home vigente es el de Material gráfico Cyber Monday.
 - [Themes compartidos y campañas](themes-campanas.md): promoción de código común y aislamiento de la configuración de cada campaña.
 
 - [Promociones finalizadas](promociones-finalizadas.md): páginas ocultas, badges apagados y estado de Joy y el aviso B-Silk.
 - [Ticket Cyber Monday](ticket-cyber-monday.md): alcance de Acueducto, dependencias de Borgatta y criterios de aceptación; creado en Linear como JTS-1296.
 - [Contexto de la tienda](contexto-tienda.md): información confirmada y temas por documentar.
 - [Gestión del catálogo](gestion-catalogo.md): flujo Excel → Plytix → Shopify, lista global y canal principal.
+- [Brackets pieza suelta](brackets-pieza-suelta.md): alta directa en Shopify (sin Plytix) de los productos del odontograma, mapeo del excel de carga y validación.
 - [Revisión de Plytix](plytix.md): feed diario, lista principal, canal, mapeo y advertencias observadas.
 - [Análisis del catálogo](analisis-catalogo.md): pestañas, campos, fórmulas verificadas y hallazgos de la consulta del archivo.
 - [Plantilla de documento](plantilla.md): formato para registrar procesos, reglas y decisiones.
 - [Documentación del odontograma](../assets/odontograma-doc.md): referencia técnica del selector de variantes.
-- [Instrucciones para Codex](../AGENTS.md) e [instrucciones para Claude](../CLAUDE.md): reglas del repositorio y despliegue.
+- [CLAUDE.md](../CLAUDE.md): reglas del repositorio, despliegue y skills (`AGENTS.md` es un enlace a este archivo para Codex).
 
 ## Cómo organizar la información
 

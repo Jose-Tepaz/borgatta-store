@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catálogo de Borgatta"
+  short_description: "Revisa el flujo Sheets, Plytix y Shopify de Borgatta"
+  default_prompt: "Usa $borgatta-catalogo para revisar inconsistencias del catálogo de Borgatta y preparar correcciones con evidencia."

@@ -1,6 +1,23 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Instrucciones para agentes (Claude Code, Codex y otros) que trabajan en este repositorio. Es la fuente única. `AGENTS.md` es un enlace simbólico a este archivo para que Codex y otros agentes lean lo mismo; editar siempre `CLAUDE.md`.
+
+## Cómo empezar una tarea
+
+- **Ticket o pedido nuevo:** usar la skill [`borgatta-ticket`](.agents/skills/borgatta-ticket/SKILL.md), que clasifica el pedido, lee la documentación que corresponde y deriva a la skill especializada.
+- Persona nueva en el equipo: leer [onboarding](docs/onboarding.md) (accesos, conectores y quién autoriza qué).
+
+## Skills del repositorio
+
+Viven en `.agents/skills/` (Codex) y se exponen a Claude Code mediante el enlace `.claude/skills → ../.agents/skills`. Editarlas aquí, por PR, como cualquier otro archivo.
+
+| Skill | Cuándo |
+| --- | --- |
+| [borgatta-ticket](.agents/skills/borgatta-ticket/SKILL.md) | Punto de entrada para tickets y pedidos nuevos. |
+| [borgatta-theme](.agents/skills/borgatta-theme/SKILL.md) | Cambios del theme: cards, banners, secciones, templates, flujo de ramas/QA. |
+| [borgatta-promociones](.agents/skills/borgatta-promociones/SKILL.md) | Badges, avisos, campañas, themes aislados y cierre de promociones. |
+| [borgatta-catalogo](.agents/skills/borgatta-catalogo/SKILL.md) | Catálogo Sheet → Plytix → Shopify: productos, SKU, precios, feed. |
+| `shopify-discounts` (plugin externo) | Descuentos y códigos en el admin. Se instala desde el marketplace `Jose-Tepaz/shopify-discounts-skill`. |
 
 ## Documentación de la tienda
 
@@ -36,6 +53,30 @@ Una solicitud de analizar, revisar, limpiar o corregir productos no autoriza cam
 Pedir revisar, analizar, preparar o corregir código local no autoriza un envío. Preparar primero el resultado revisable y explicar qué se enviará, a qué tienda o theme y por qué vía. Una autorización ya concedida para esa acción y alcance sigue siendo válida; no extenderla a otros destinos ni cambios. Autorizar un merge no equivale por sí solo a autorizar un despliegue o una sincronización.
 
 Se permiten las consultas de lectura, la descarga para comparación, la documentación, los cambios locales autorizados y las validaciones locales que no escriban en Shopify. Revisar una programación existente no autoriza modificarla; estas reglas no ordenan desactivar las sincronizaciones que ya funcionan.
+
+## Acceso a la Admin API de Shopify
+
+**Herramientas establecidas (decisión de José, 2026-11-30):**
+
+| Herramienta | Para qué | Escribe en la tienda |
+| --- | --- | --- |
+| Shopify CLI: `shopify store execute` | Leer y editar datos de la tienda vía Admin GraphQL (productos, variantes, inventario, páginas, etc.) | Solo con `--allow-mutations` y autorización |
+| Shopify Dev MCP (`shopify-dev-mcp` en `.mcp.json`) | Documentación oficial y **validar queries/mutations contra el esquema** antes de ejecutarlas | No, no accede a la tienda |
+| Storefront MCP (`shopify-storefront` en `.mcp.json`) | Consultar el catálogo público como lo ve un cliente | No |
+
+No se usan MCP de terceros para el Admin API: Shopify no publica uno oficial y obligarían a guardar tokens o client secrets. Flujo para editar: preparar la mutation → validarla con el Dev MCP → mostrarla con el alcance → ejecutar con la CLI tras la autorización → releer para verificar.
+
+Para leer datos de la tienda (descuentos, segmentos, clientes, productos, pedidos) se usa `shopify store execute --store borgattastore.myshopify.com --query '...'`. Las mutaciones solo corren con `--allow-mutations`.
+
+Scopes autorizados el 2026-11-24: `read_discounts`, `read_customers`, `read_products`, `write_products`, `read_orders`, `read_price_rules`, `read_themes`, `read_content`, `write_content`, `read_markets`, `read_inventory`. No hay escritura para descuentos, clientes, pedidos, inventario ni themes.
+
+Si una consulta da `ACCESS_DENIED` por falta de scope, o la sesión expiró, la persona que trabaja repite el login con su propia cuenta de staff (con el prefijo `!` en Claude Code) pidiendo **todos** los scopes juntos:
+
+```bash
+shopify store auth --store borgattastore.myshopify.com --scopes read_discounts,read_customers,read_products,write_products,read_orders,read_price_rules,read_themes,read_content,write_content,read_markets,read_inventory
+```
+
+Tener un scope no autoriza la acción: cada escritura sigue necesitando autorización explícita de José, según las restricciones de arriba. No copiar datos de clientes ni tokens al repo. Detalle, reglas de productos y páginas, y la verificación de la whitelist de Cyber Monday: [Acceso a la Admin API](docs/acceso-admin-api.md).
 
 ## Descripción del proyecto
 
@@ -92,7 +133,7 @@ Objetivo: nada llega a `main` sin pasar por revisión, y la promoción a producc
 
 ### Notas de este repo en particular
 
-- Repo: `Jose-Tepaz/borgatta-store`. `gh` en esta máquina tiene dos cuentas logueadas (`JoseTepazE` y `Jose-Tepaz`) — solo **`Jose-Tepaz`** tiene permiso de push sobre este repo. Si `git push`/`gh pr` da 403 "Permission denied to JoseTepazE", correr `gh auth switch --user Jose-Tepaz --hostname github.com`.
+- Repo: `Jose-Tepaz/borgatta-store`. Cada colaborador usa su propia cuenta de GitHub con acceso al repo. En la máquina de José, `gh` tiene dos cuentas logueadas (`JoseTepazE` y `Jose-Tepaz`) — solo **`Jose-Tepaz`** tiene permiso de push sobre este repo. Si `git push`/`gh pr` da 403 "Permission denied to JoseTepazE", correr `gh auth switch --user Jose-Tepaz --hostname github.com`.
 - En el remoto existen `main`, `staging` y `development`, así que el flujo de arriba se sigue tal cual. Los PRs de promoción dejan merge commits en `staging` y `main` que no están en `development`; es normal y no hay que "arreglarlo".
 
 ## Reglas de despliegue a Shopify (obligatorias)
@@ -112,7 +153,7 @@ IDs de referencia (verificar con `shopify theme list --store=borgattastore.mysho
 7. **`theme check` sin offenses nuevos.** Comparar el conteo antes y después (hoy hay errores y warnings heredados del theme base). La regla es no subir el número, no dejarlo en cero.
 8. **Archivos de riesgo alto.** `assets/theme.js`, `assets/custom.js` y `config/settings_data.json` se tocan solo con justificación explícita en el PR. Para el odontograma, leer antes `assets/odontograma-doc.md`.
 9. **Un cambio lógico por PR.** Así se puede revertir una sola cosa. Si un PR revierte algo de otro, decirlo explícitamente en la descripción.
-10. **Antes de `git push` o `gh pr`, verificar la cuenta con `gh auth status`** (debe estar activa `Jose-Tepaz`).
+10. **Antes de `git push` o `gh pr`, verificar la cuenta con `gh auth status`** (debe estar activa una cuenta con permiso de push; en la máquina de José, `Jose-Tepaz`).
 11. **Después de subir al live, volver a bajarlo a una carpeta temporal y comparar** para confirmar que el código compartido enviado coincide con `development` y que live conserva su configuración aprobada; no exigir igualdad de configuraciones de campañas.
 
 ### Código compartido y configuración de campañas
@@ -123,7 +164,7 @@ IDs de referencia (verificar con `shopify theme list --store=borgattastore.mysho
 - Al comparar o sincronizar themes, separar diferencias de código compartido de diferencias de configuración deliberadas. No borrar ni propagar estas últimas para conseguir igualdad de archivos. Tras desplegar, comprobar el código enviado y que se conserva la configuración aprobada del destino.
 - Los descuentos y segmentos de clientes de Shopify son compartidos por la tienda: duplicar un theme no los aísla. Su activación, programación y whitelist requieren autorización independiente para ese alcance.
 
-Decisión confirmada por José el 2026-11-18. Procedimiento y ejemplos: [Themes compartidos y campañas](docs/themes-campanas.md). Skill local: [borgatta-themes](.agents/skills/borgatta-themes/SKILL.md).
+Decisión confirmada por José el 2026-11-18. Procedimiento y ejemplos: [Themes compartidos y campañas](docs/themes-campanas.md). Skill: [borgatta-promociones](.agents/skills/borgatta-promociones/SKILL.md).
 
 ## Arquitectura
 

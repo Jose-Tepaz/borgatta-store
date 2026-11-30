@@ -8,8 +8,11 @@
  * ------------------------------------------------------------
  */
 {
-  "collection_promo_title": "Título do cartão (opcional)",
   "fixed_discount_badge": {
+    "campaign": "Campanha (opcional)",
+    "campaign_info": "Valor exato do campo Campanhas do produto. Quando preenchido, substitui a condição de coleção.",
+    "label": "Texto do selo (opcional)",
+    "label_info": "Por exemplo: 5+1 ou 1+1. Deixe vazio para mostrar a porcentagem configurada.",
     "heading": "Selo de desconto fixo",
     "enabled": "Mostrar selo",
     "collection": "Coleção",
@@ -63,5 +66,10 @@
     "secondary_message": "Texto secundário",
     "secondary_message_info": "Opcional. Exibido abaixo da mensagem principal.",
     "secondary_color": "Cor do texto secundário"
-  }
+  },
+  "cyber_monday": {
+    "enable_cards": "Mostrar cartões Cyber Monday",
+    "pliers_video": "Vídeo de alicates (MP4)"
+  },
+  "collection_promo_title": "Título do cartão (opcional)"
 }

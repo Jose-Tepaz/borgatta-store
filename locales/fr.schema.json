@@ -8,8 +8,11 @@
  * ------------------------------------------------------------
  */
 {
-  "collection_promo_title": "Titre de la carte (facultatif)",
   "fixed_discount_badge": {
+    "campaign": "Campagne (facultatif)",
+    "campaign_info": "Valeur exacte du champ Campagnes du produit. Remplace la condition de collection si renseignée.",
+    "label": "Texte du badge (facultatif)",
+    "label_info": "Par exemple : 5+1 ou 1+1. Laissez vide pour afficher le pourcentage configuré.",
     "heading": "Badge de remise fixe",
     "enabled": "Afficher le badge",
     "collection": "Collection",
@@ -63,5 +66,10 @@
     "secondary_message": "Texte secondaire",
     "secondary_message_info": "Facultatif. Affiché sous le message principal.",
     "secondary_color": "Couleur du texte secondaire"
-  }
+  },
+  "cyber_monday": {
+    "enable_cards": "Afficher les cartes Cyber Monday",
+    "pliers_video": "Vidéo des pinces (MP4)"
+  },
+  "collection_promo_title": "Titre de la carte (facultatif)"
 }

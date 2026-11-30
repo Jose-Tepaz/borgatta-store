@@ -8,8 +8,11 @@
  * ------------------------------------------------------------
  */
 {
-  "collection_promo_title": "Korttittel (valgfritt)",
   "fixed_discount_badge": {
+    "campaign": "Kampanje (valgfritt)",
+    "campaign_info": "Nøyaktig verdi i produktets kampanjefelt. Erstatter samlingsvilkåret når angitt.",
+    "label": "Merketekst (valgfritt)",
+    "label_info": "For eksempel: 5+1 eller 1+1. La stå tomt for å vise den angitte prosenten.",
     "heading": "Merke for fast rabatt",
     "enabled": "Vis merke",
     "collection": "Samling",
@@ -63,5 +66,10 @@
     "secondary_message": "Sekundærtekst",
     "secondary_message_info": "Valgfritt. Vises under hovedmeldingen.",
     "secondary_color": "Farge på sekundærtekst"
-  }
+  },
+  "cyber_monday": {
+    "enable_cards": "Vis Cyber Monday-kort",
+    "pliers_video": "Video av tenger (MP4)"
+  },
+  "collection_promo_title": "Korttittel (valgfritt)"
 }
