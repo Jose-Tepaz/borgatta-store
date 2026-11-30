@@ -1,7 +1,26 @@
 # Acceso a la Admin API de Shopify (CLI)
 
-Última actualización: 2026-11-24
+Última actualización: 2026-11-30
 Fuente: sesión con José del 2026-11-24; consultas de lectura contra `borgattastore.myshopify.com`.
+
+## Herramientas establecidas
+
+Decisión de José del 2026-11-30:
+
+- **Shopify CLI (`shopify store execute`)** es la única vía para leer y escribir datos de la tienda (productos, variantes, inventario, páginas…). Es oficial, usa el login de cada persona y no guarda tokens en el repo.
+- **Shopify Dev MCP** (`@shopify/dev-mcp`, configurado en `.mcp.json`) se usa para consultar la documentación y validar cada query o mutation contra el esquema de la Admin API antes de ejecutarla. No tiene acceso a la tienda.
+- **Storefront MCP** (`https://borgattastore.myshopify.com/api/mcp`) solo consulta el catálogo público.
+- No se usan MCP de terceros para el Admin API: Shopify no publica uno oficial y requerirían guardar tokens o client secrets por persona.
+
+### Flujo para editar productos o inventario
+
+1. Leer el estado actual con `shopify store execute` (sin `--allow-mutations`).
+2. Redactar la mutation y validarla con el Dev MCP.
+3. Mostrar la mutation, los registros afectados (IDs, valores antes/después) y el destino; pedir autorización.
+4. Ejecutar con `--allow-mutations`.
+5. Releer y comparar con lo esperado. Considerar si Plytix sobrescribirá el campo en la próxima sincronización.
+
+Inventario: hoy solo hay `read_inventory`. Editarlo requiere agregar `write_inventory` (ver abajo) con autorización de José.
 
 ## Estado confirmado
 

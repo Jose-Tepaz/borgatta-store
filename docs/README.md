@@ -4,6 +4,7 @@ Base de conocimiento para ayudar con la operación de la tienda y el mantenimien
 
 ## Índice
 
+- [Onboarding para el equipo](onboarding.md): accesos, conectores, primeros pasos y quién autoriza qué.
 - [Acceso a la Admin API](acceso-admin-api.md): scopes autorizados, cómo reautorizar el CLI y reglas de uso; incluye la verificación de la whitelist de Cyber Monday.
 - [Material gráfico Cyber Monday](cyber-monday-ui.md): implementación local de banner y portadas de PRO-2514, archivos de subida y video pendiente.
 - [Theme Cyber Monday 2026](cyber-monday-theme.md): preview, chips y configuración exclusiva de campaña.
@@ -17,7 +18,7 @@ Base de conocimiento para ayudar con la operación de la tienda y el mantenimien
 - [Análisis del catálogo](analisis-catalogo.md): pestañas, campos, fórmulas verificadas y hallazgos de la consulta del archivo.
 - [Plantilla de documento](plantilla.md): formato para registrar procesos, reglas y decisiones.
 - [Documentación del odontograma](../assets/odontograma-doc.md): referencia técnica del selector de variantes.
-- [Instrucciones para Codex](../AGENTS.md) e [instrucciones para Claude](../CLAUDE.md): reglas del repositorio y despliegue.
+- [CLAUDE.md](../CLAUDE.md): reglas del repositorio, despliegue y skills (`AGENTS.md` es un enlace a este archivo para Codex).
 
 ## Cómo organizar la información
 

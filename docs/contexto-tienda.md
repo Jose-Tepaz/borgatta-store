@@ -2,7 +2,7 @@
 
 Estado: parcial; pendiente de completar con el usuario.
 Última actualización: 2026-11-13.
-Fuentes: instrucciones del repositorio (`AGENTS.md`), explicación del usuario sobre el catálogo y confirmación del usuario sobre Shopify Plus (2026-11-13). Los datos operativos pueden cambiar y deben verificarse antes de usarlos para ejecutar acciones.
+Fuentes: instrucciones del repositorio (`CLAUDE.md`), explicación del usuario sobre el catálogo y confirmación del usuario sobre Shopify Plus (2026-11-13). Los datos operativos pueden cambiar y deben verificarse antes de usarlos para ejecutar acciones.
 
 ## Información registrada
 
@@ -13,7 +13,7 @@ Fuentes: instrucciones del repositorio (`AGENTS.md`), explicación del usuario s
 - Idioma principal del storefront: español.
 - Este repositorio contiene el theme y la documentación general de la tienda.
 
-Para la arquitectura del theme, las cuentas de cliente, el odontograma y las reglas de despliegue, consultar [AGENTS.md](../AGENTS.md) y las referencias técnicas que enlaza.
+Para la arquitectura del theme, las cuentas de cliente, el odontograma y las reglas de despliegue, consultar [CLAUDE.md](../CLAUDE.md) y las referencias técnicas que enlaza.
 
 ## Gestión del catálogo
 

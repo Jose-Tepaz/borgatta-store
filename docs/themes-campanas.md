@@ -34,7 +34,7 @@ La configuración del editor puede estar en `config/settings_data.json`, templat
 
 - Producción puede recibir una capacidad nueva con su interruptor apagado; no debe recibir la activación de otra campaña como efecto de un push completo.
 - Duplicar un theme no aísla descuentos, productos, colecciones ni segmentos de clientes: son recursos compartidos de la tienda y mantienen su autorización específica.
-- Estas reglas no autorizan envíos, merges ni publicaciones por sí solas. Se mantienen las protecciones y el flujo de AGENTS.md y CLAUDE.md.
+- Estas reglas no autorizan envíos, merges ni publicaciones por sí solas. Se mantienen las protecciones y el flujo de CLAUDE.md.
 
 ## Pendientes
 
@@ -46,6 +46,6 @@ La configuración del editor puede estar en `config/settings_data.json`, templat
 
 ## Referencias
 
-- [Instrucciones para Codex](../AGENTS.md) y [Claude](../CLAUDE.md).
-- [Skill de themes Borgatta](../.agents/skills/borgatta-themes/SKILL.md).
+- [Instrucciones del repositorio](../CLAUDE.md) (`AGENTS.md` es un enlace a este archivo para Codex).
+- Skills [borgatta-promociones](../.agents/skills/borgatta-promociones/SKILL.md) y [borgatta-theme](../.agents/skills/borgatta-theme/SKILL.md).
 - [Cierre de promociones anteriores](promociones-finalizadas.md).
