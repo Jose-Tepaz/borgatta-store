@@ -1,6 +1,6 @@
 # Flujo de edición y promoción
 
-Aplicar primero las reglas vigentes de `AGENTS.md` del checkout; este archivo las resume y añade lo aprendido del historial.
+Aplicar primero las reglas vigentes de `CLAUDE.md` del checkout; este archivo las resume y añade lo aprendido del historial.
 
 ## Lecciones del historial del repo
 
@@ -34,7 +34,7 @@ Son evidencias de decisiones concretas, no permisos permanentes ni garantía del
 
 ## QA y merge
 
-Antes de subir: presentar archivos, tienda y theme exactos; verificar por JSON que el ID no sea live. IDs de referencia en `AGENTS.md`; nunca usarlos sin verificar.
+Antes de subir: presentar archivos, tienda y theme exactos; verificar por JSON que el ID no sea live. IDs de referencia en `CLAUDE.md`; nunca usarlos sin verificar.
 
 Con autorización vigente, subir solo los archivos necesarios (`--only`). Revisar el preview real en escritorio y móvil: imágenes, recorte, copy, CTA, orden, casos vacíos y destinos de enlace. Documentar lo observado y lo no probado.
 
@@ -51,4 +51,4 @@ Después de subir: bajar otra vez el destino y comprobar que **el código compar
 Al guardar conocimiento en el repo, seguir `docs/plantilla.md`, actualizar fecha e índice y no incluir secretos ni datos personales.
 
 ---
-Análisis basado en `AGENTS.md` y el historial del repo hasta el PR #44 (2026-11-18).
+Análisis basado en `CLAUDE.md` y el historial del repo hasta el PR #44 (2026-11-18).

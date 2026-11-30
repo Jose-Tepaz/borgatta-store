@@ -67,7 +67,7 @@ Scopes que se pueden agregar si hace falta, con autorización de José: `write_d
 
 ## Reglas de uso
 
-- Tener un scope no autoriza la acción. Cada escritura en Shopify necesita autorización explícita de José para esa acción y destino, según las [restricciones de operación](../AGENTS.md). Preparar la mutación, mostrarla y solo entonces ejecutar con `--allow-mutations`.
+- Tener un scope no autoriza la acción. Cada escritura en Shopify necesita autorización explícita de José para esa acción y destino, según las [restricciones de operación](../CLAUDE.md). Preparar la mutación, mostrarla y solo entonces ejecutar con `--allow-mutations`.
 - **Productos:** el catálogo se sincroniza a diario desde Plytix (ver [Gestión del catálogo](gestion-catalogo.md) y [Plytix](plytix.md)). Lo editado directo en Shopify puede sobrescribirse; qué campos pisa Plytix está **pendiente de confirmar**. Al editar tags, preservar `odontograma`.
 - **Páginas:** son contenido compartido por todos los themes. Crear sin publicar; publicar es una acción aparte.
 - **Datos personales:** `read_customers` y `read_orders` exponen datos de clientes. No copiarlos al repo ni a la documentación.

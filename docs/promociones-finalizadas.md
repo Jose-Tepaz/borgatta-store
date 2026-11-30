@@ -35,7 +35,7 @@ Retirar las páginas de las promociones finalizadas, mantener apagados los badge
 
 Los avisos se configuran en Configuración del tema → Avisos por colección. Cada regla puede seleccionar un producto específico; si lo tiene, esa selección prevalece sobre la colección. Se muestra la primera regla coincidente con mensaje. Sin producto ni colección no se muestra el aviso.
 
-No reactivar las reglas de promociones finalizadas sin una instrucción nueva del negocio. Para publicar páginas o subir cambios del theme, seguir [AGENTS.md](../AGENTS.md).
+No reactivar las reglas de promociones finalizadas sin una instrucción nueva del negocio. Para publicar páginas o subir cambios del theme, seguir [CLAUDE.md](../CLAUDE.md).
 
 ## Validación
 

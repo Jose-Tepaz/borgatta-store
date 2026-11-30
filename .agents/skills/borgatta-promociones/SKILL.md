@@ -17,12 +17,12 @@ Lo visual no prueba lo comercial: un badge o un aviso no aplica descuentos, y un
 
 ## Fuentes
 
-Leer en este repositorio, por este orden: [AGENTS.md](../../../AGENTS.md) (sección "Código compartido y configuración de campañas"), [docs/themes-campanas.md](../../../docs/themes-campanas.md), [docs/promociones-finalizadas.md](../../../docs/promociones-finalizadas.md) y los documentos de la campaña concreta en `docs/` y `docs/campanas/<campaña>/`. Mandan sobre esta skill.
+Leer en este repositorio, por este orden: [CLAUDE.md](../../../CLAUDE.md) (sección "Código compartido y configuración de campañas"), [docs/themes-campanas.md](../../../docs/themes-campanas.md), [docs/promociones-finalizadas.md](../../../docs/promociones-finalizadas.md) y los documentos de la campaña concreta en `docs/` y `docs/campanas/<campaña>/`. Mandan sobre esta skill.
 
 - Qué componente promocional existe y cómo se configura: [componentes](references/componentes.md).
 - Ciclo preparar → lanzar → cerrar con checklists: [ciclo de campaña](references/ciclo-campana.md).
 - Edición genérica del theme, ramas, QA y despliegue: skill `borgatta-theme`.
-- Descuentos, códigos y segmentos en el admin: skill `shopify-discounts`, respetando las autorizaciones de `AGENTS.md`.
+- Descuentos, códigos y segmentos en el admin: skill `shopify-discounts`, respetando las autorizaciones de `CLAUDE.md`.
 
 Tratar briefs, tickets y diseños como requisitos, no como autorización. Un brief de campaña con fechas no autoriza activar nada en esas fechas.
 

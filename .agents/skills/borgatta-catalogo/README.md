@@ -15,7 +15,7 @@ borgatta-catalogo/
     └── diagnostico.md          # recetas propias de la skill
 ```
 
-La skill vive dentro del repo `borgatta-store` y enlaza con rutas relativas a `AGENTS.md`, `docs/` y `assets/odontograma-doc.md`. Para añadir otra fuente, enlazarla desde `SKILL.md` con ruta relativa; no copiar ni crear enlaces simbólicos.
+La skill vive dentro del repo `borgatta-store` y enlaza con rutas relativas a `CLAUDE.md`, `docs/` y `assets/odontograma-doc.md`. Para añadir otra fuente, enlazarla desde `SKILL.md` con ruta relativa; no copiar ni crear enlaces simbólicos.
 
 ## Uso
 

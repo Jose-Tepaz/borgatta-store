@@ -9,7 +9,7 @@ Encontrar el origen y el efecto de una inconsistencia, preparar una corrección 
 
 ## Fuentes
 
-Leer al empezar [las reglas de Borgatta](../../../AGENTS.md), sección de catálogo y autorizaciones; mandan sobre esta skill. Luego, según la tarea:
+Leer al empezar [las reglas de Borgatta](../../../CLAUDE.md), sección de catálogo y autorizaciones; mandan sobre esta skill. Luego, según la tarea:
 
 - [gestion-catalogo](../../../docs/gestion-catalogo.md): flujo, enlace al Sheet y pendientes.
 - [analisis-catalogo](../../../docs/analisis-catalogo.md): estructura, fórmulas y hallazgos del archivo.
@@ -28,7 +28,7 @@ Conteos, horarios, filas y errores de los documentos son observaciones fechadas:
 
 No pedir credenciales en el chat. Tener permisos de escritura en una cuenta no sustituye la autorización del alcance.
 
-## Límites (resumen de AGENTS.md)
+## Límites (resumen de CLAUDE.md)
 
 - **Estructura del Sheet:** nunca agregar, borrar, renombrar, mover, ocultar o mostrar columnas, cambiar encabezados ni modificar fórmulas, tipos, formatos o validaciones en bloque sin autorización específica. Analizar o limpiar productos no la concede; editar celdas o filas también requiere que la tarea lo autorice.
 - **Envíos:** nunca `Process`, `Process now`, reenvíos, resincronizaciones, limpiar caché del canal ni cambiar programaciones, listas conectadas o mapeos sin autorización de acción y destino.

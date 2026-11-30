@@ -5,7 +5,7 @@ description: Punto de entrada para resolver un ticket o pedido nuevo de la tiend
 
 # Resolver un ticket de Borgatta
 
-Objetivo: que quien recibe el ticket lo resuelva con la documentación del repo, sin depender de preguntarle a José lo que ya está registrado. Esta skill no concede autorizaciones; las reglas de [AGENTS.md](../../../AGENTS.md) mandan sobre ella.
+Objetivo: que quien recibe el ticket lo resuelva con la documentación del repo, sin depender de preguntarle a José lo que ya está registrado. Esta skill no concede autorizaciones; las reglas de [CLAUDE.md](../../../CLAUDE.md) mandan sobre ella.
 
 ## 1. Leer el ticket completo
 
@@ -41,7 +41,7 @@ Presentar en pocas líneas:
 - Qué es cambio local (permitido) y qué requiere autorización (push a QA, publicar, sincronizar, crear descuentos), con destino exacto.
 - Dudas abiertas, si las hay.
 
-Ejecutar la parte local tras la confirmación de quien pidió la tarea, siguiendo el flujo de ramas y PR de `AGENTS.md`.
+Ejecutar la parte local tras la confirmación de quien pidió la tarea, siguiendo el flujo de ramas y PR de `CLAUDE.md`.
 
 ## 5. Cerrar el ciclo
 
