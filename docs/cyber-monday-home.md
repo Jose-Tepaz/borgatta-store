@@ -23,6 +23,7 @@ Activar solo en Cyber Monday `190446436503` una cuadrícula completa con 20%, 1+
 
 ### Estado del theme Cyber Monday al 2026-11-30
 
+- Activación: la campaña está activa mediante un rollout de Shopify que manda todo el tráfico a este theme, aunque `shopify theme list` lo muestre como `unpublished` y al live como `Borgatta Standar Shop V2.6.3 | PDF` (confirmado por José el 2026-11-30). El HTML público de `tienda.borgatta.com.mx` lo confirma: `Shopify.theme` es `Cyber Monday` (`190446436503`). Mientras dure el rollout, cualquier cambio en este theme llega a clientes reales.
 - Home: sección `cyber-monday-banner` en lugar de banner-grid; el slider sigue oculto.
 - Custom Collection: el interruptor `cyber_monday_cards` está apagado. Al inicio hay tres bloques sin título: 20% (colección `cyber-monday-2026`, imagen `descuentos_ortodoncia_card_20.png`), 5+1 (sin colección, enlace a `https://tienda.borgatta.com.mx/collections/all?view=cyber-5-1`, imagen `descuentos_ortodoncia_card_5_1.png`) y 1+1 (colección `discos-de-circonia-1-1`, imagen `descuentos_ortodoncia_card_1_1.png`).
 - Subpágina 5+1: título «Nuestras promociones 5+1».
@@ -39,15 +40,16 @@ Aplicar los dos templates únicamente al ID de campaña autorizado. Mantener int
 - Verificado en navegador el 18 de noviembre: ocho cuadros (cuatro por fila), títulos de las tarjetas promocionales en la lista de colecciones y navegación desde 5+1 a las dos tarjetas de bloques y pastillas. El capturador de Shopify mostró una versión anterior; se usó la sesión real de preview Cyber Monday.
 - 2026-11-18, con autorización explícita del usuario: se publicó Cyber Monday 2026 (`514467168407`) solo en Tienda online. La API mostró la publicación activa y 248 productos. En el navegador, la colección era accesible y aparecía en el listado general `/collections` con el theme de producción. No se modificaron los banners, el menú ni los badges del home de producción. El descuento conservó su restricción al segmento de pruebas. No se volvió a verificar el 30 de noviembre: el CLI no tiene el scope `read_publications` y la tienda pública respondió 429.
 - 2026-11-30: el código del theme Cyber Monday (`sections`, `snippets`, `assets` y `layout`) coincide con `development`.
+- 2026-11-30: en el home público, que sirve el theme Cyber Monday por el rollout, Custom Collection muestra las tres tarjetas 20%, 5+1 y 1+1. La de 5+1 enlaza a `/collections/all?view=cyber-5-1` aunque su bloque tenga `collection: ""`.
 
 ## Pendientes
 
-- Verificar en el preview que la tarjeta 5+1 de Custom Collection se muestra. Su bloque no tiene colección, y `collection-list-jt` solo pinta bloques con colección (`{% if collection %}`). No se pudo comprobar el 30 de noviembre: el preview anónimo responde 403.
 - El 18 de noviembre quedaba pendiente retirar la restricción al segmento de pruebas, solo con autorización. Publicar la colección no la elimina. No se reverificó el 30 de noviembre.
 - El cierre de la campaña (30 de noviembre, 23:59 CDMX) sigue el [ciclo de campaña](../.agents/skills/borgatta-promociones/references/ciclo-campana.md) y requiere su propia autorización.
 
 ## Decisiones e historial
 
+- 2026-11-30: José confirmó que la campaña está activa por un rollout de Shopify hacia el theme Cyber Monday, aunque figure como `unpublished`.
 - 2026-11-30: José decidió que las referencias JSON copien el estado real del theme Cyber Monday y que este documento recupere las notas del stash local del 19 de noviembre (publicación de la colección 20% y revisión de convivencia). Los JSON del stash quedaron descartados por estar reemplazados.
 - 2026-11-19: PRO-2514 reemplazó la cuadrícula banner-grid por la sección `cyber-monday-banner` y las tarjetas de Custom Collection (PR #49).
 - 2026-11-18: se volvió a bajar el theme Cyber Monday tras los ajustes de José en Shopify. Las únicas diferencias frente a la copia anterior fueron `templates/index.json` (imágenes, orden, enlaces y títulos) y la cabecera generada de `templates/collection.cyber-5-1.json`. Las referencias locales se actualizaron sin enviar cambios a Shopify.
