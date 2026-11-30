@@ -26,7 +26,7 @@ Cada persona usa sus propias cuentas. No compartir contraseñas ni tokens por ch
 
 0. Instalar Node.js (para `npx`, que usa el Dev MCP) y Shopify CLI (`npm install -g @shopify/cli`).
 1. Clonar el repo y trabajar desde `development`: `git clone https://github.com/Jose-Tepaz/borgatta-store.git`.
-2. Abrir la carpeta con Claude Code (app de escritorio o terminal) o con Codex. `CLAUDE.md` (o `CLAUDE.md` en Codex, que es un enlace al mismo archivo) y las skills de `.agents/skills/` se cargan solas.
+2. Abrir la carpeta con Claude Code (app de escritorio o terminal) o con Codex. `CLAUDE.md` (o `AGENTS.md` en Codex, que es un enlace al mismo archivo) y las skills de `.agents/skills/` se cargan solas.
 3. Al abrirlo en Claude Code, aceptar el marketplace `shopify-discounts-skill` y los plugins sugeridos (`shopify-discounts`, `linear`) y los servidores MCP de `.mcp.json` (`shopify-dev-mcp` y `shopify-storefront`). Para editar datos de la tienda se usa la Shopify CLI, ver [Acceso a la Admin API](acceso-admin-api.md).
 4. Autorizar la CLI de Shopify con la propia cuenta (paso 3 de [Acceso a la Admin API](acceso-admin-api.md)).
 5. Probar: pedir al agente "¿qué skills tienes disponibles?" y luego resolver un ticket ya cerrado con la skill `borgatta-ticket` para comprobar que no hace falta preguntar nada fuera de la documentación.

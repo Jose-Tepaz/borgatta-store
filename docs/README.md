@@ -18,7 +18,7 @@ Base de conocimiento para ayudar con la operación de la tienda y el mantenimien
 - [Análisis del catálogo](analisis-catalogo.md): pestañas, campos, fórmulas verificadas y hallazgos de la consulta del archivo.
 - [Plantilla de documento](plantilla.md): formato para registrar procesos, reglas y decisiones.
 - [Documentación del odontograma](../assets/odontograma-doc.md): referencia técnica del selector de variantes.
-- [CLAUDE.md](../CLAUDE.md): reglas del repositorio, despliegue y skills (`CLAUDE.md` es un enlace a este archivo para Codex).
+- [CLAUDE.md](../CLAUDE.md): reglas del repositorio, despliegue y skills (`AGENTS.md` es un enlace a este archivo para Codex).
 
 ## Cómo organizar la información
 

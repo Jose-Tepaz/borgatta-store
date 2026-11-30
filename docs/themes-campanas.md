@@ -46,6 +46,6 @@ La configuración del editor puede estar en `config/settings_data.json`, templat
 
 ## Referencias
 
-- [Instrucciones del repositorio](../CLAUDE.md) (`CLAUDE.md` es un enlace para Codex).
+- [Instrucciones del repositorio](../CLAUDE.md) (`AGENTS.md` es un enlace a este archivo para Codex).
 - Skills [borgatta-promociones](../.agents/skills/borgatta-promociones/SKILL.md) y [borgatta-theme](../.agents/skills/borgatta-theme/SKILL.md).
 - [Cierre de promociones anteriores](promociones-finalizadas.md).
