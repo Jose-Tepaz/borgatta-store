@@ -13,9 +13,13 @@
   assign linea_producto = ''
   assign lineas = settings.lineas_comerciales | split: ','
   for linea in lineas
-    assign linea = linea | strip
-    if linea != blank and product.tags contains linea
-      assign linea_producto = linea
+    comment
+      No reasignar la variable del for: Liquid sigue leyendo el valor original
+      (con el espacio tras la coma) y solo coincidiría la primera línea.
+    endcomment
+    assign nombre_linea = linea | strip
+    if nombre_linea != blank and product.tags contains nombre_linea
+      assign linea_producto = nombre_linea
       break
     endif
   endfor
