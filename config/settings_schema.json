@@ -341,6 +341,13 @@
     "name": "Products grid",
     "settings": [
       {
+        "type": "text",
+        "id": "lineas_comerciales",
+        "label": "Líneas comerciales",
+        "info": "Tags que se muestran como línea comercial en las tarjetas de producto, separados por comas. Ningún otro tag se muestra.",
+        "default": "Borgatta, Black, iLine, Prizma, Glint"
+      },
+      {
         "type": "checkbox",
         "id": "show_vendor",
         "label": "Show vendor",
