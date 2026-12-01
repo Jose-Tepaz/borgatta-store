@@ -193,20 +193,7 @@
   mUESTRA LA ETIQUETA EN EL PRODUCTO
 {% endcomment %}
   
-  {% if product.tags.size > 0 %}
-  <div class="product-tags">
-    {% for tag in product.tags limit: 1%}
-      <span>{{ tag }}</span>  
-    
-    {% endfor %}
-  {% comment %}
-  {% if product.tags contains 'BUENFIN10' %}
-    <p class="decount-porcent">HOLA</p>
-  {% endif %}
-    {% endcomment %}
-    
-  </div>
-{% endif %}
+  {% render 'product-linea-comercial', product: product %}
 
 
       
@@ -579,13 +566,7 @@
   mUESTRA LA ETIQUETA EN EL PRODUCTO
 {% endcomment %}
   
-  {% if product.tags.size > 0 %}
-    <div class="product-tags">
-      {% for tag in product.tags limit: 1%}
-        <span>{{ tag }}</span>  
-      {% endfor %}
-    </div>
-  {% endif %}
+  {% render 'product-linea-comercial', product: product %}
 
   
 

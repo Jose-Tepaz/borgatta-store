@@ -1,0 +1,27 @@
+{% comment %}
+  Línea comercial de la tarjeta de producto (PRO-2532).
+
+  Muestra solo el tag que coincide con una línea de settings.lineas_comerciales
+  (lista separada por comas, editable en Theme settings > Products grid).
+  Nunca muestra otros tags (eventos, promociones, familias, odontograma…).
+  Si el producto no tiene ningún tag de línea, no muestra nada.
+  Si tiene varios, gana el que aparece primero en la lista.
+
+  Uso: {% render 'product-linea-comercial', product: product %}
+{% endcomment %}
+{%- liquid
+  assign linea_producto = ''
+  assign lineas = settings.lineas_comerciales | split: ','
+  for linea in lineas
+    assign linea = linea | strip
+    if linea != blank and product.tags contains linea
+      assign linea_producto = linea
+      break
+    endif
+  endfor
+-%}
+{%- if linea_producto != blank -%}
+  <div class="product-tags">
+    <span>{{ linea_producto }}</span>
+  </div>
+{%- endif -%}
