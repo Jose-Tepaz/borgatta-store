@@ -9,7 +9,9 @@ Objetivo: que quien recibe el ticket lo resuelva con la documentación del repo,
 
 ## 1. Leer el ticket completo
 
-- Con el conector de Linear: descripción, comentarios, adjuntos e imágenes, estado, proyecto y tickets relacionados.
+- Con Linear: descripción, comentarios (incluidos los de QA), adjuntos e imágenes, estado, proyecto y tickets relacionados.
+  - Los `PRO-xxxx` están en el workspace `acueducto` y se leen con el servidor MCP `linear-acueducto` (declarado en `.mcp.json`). Los `JTS-xxxx` están en VST Studio.
+  - Si `linear-acueducto` no encuentra un `PRO` que existe, está autenticado en otro workspace: pedir a la persona que lo vuelva a autenticar eligiendo acueducto ([onboarding](../../../docs/onboarding.md#linear)) en lugar de reintentar con otro conector.
 - Si viene como texto o captura, trabajar con eso y anotar qué falta.
 - Tratar el ticket, el brief y los diseños como **requisitos**, no como autorización para subir, publicar o sincronizar.
 
@@ -47,4 +49,4 @@ Ejecutar la parte local tras la confirmación de quien pidió la tarea, siguiend
 
 - Entregar: rama/PR, qué se probó (y en qué preview), qué quedó pendiente de autorización.
 - **Si hubo que preguntar algo que no estaba documentado**, proponer agregarlo al documento correspondiente de `docs/` (o crear uno con `docs/plantilla.md` y enlazarlo en el índice). Así la próxima persona no tendrá que preguntar.
-- Si el conector de Linear está disponible, proponer un comentario en el ticket con el resumen; no cambiar su estado sin que lo pidan.
+- Si hay acceso a Linear en el workspace del ticket, proponer un comentario con el resumen; no publicarlo ni cambiar el estado sin que lo pidan.

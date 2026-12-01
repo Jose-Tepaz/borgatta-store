@@ -7,6 +7,10 @@
     "shopify-storefront": {
       "type": "http",
       "url": "https://borgattastore.myshopify.com/api/mcp"
+    },
+    "linear-acueducto": {
+      "type": "http",
+      "url": "https://mcp.linear.app/mcp"
     }
   }
 }
