@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "shopify-discounts-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jose-Tepaz/shopify-discounts-skill"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "shopify-discounts@shopify-discounts-skill": true,
+    "linear@anthropic-plugin-directory": true
+  }
+}

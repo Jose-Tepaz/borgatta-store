@@ -341,6 +341,13 @@
     "name": "Products grid",
     "settings": [
       {
+        "type": "text",
+        "id": "lineas_comerciales",
+        "label": "Líneas comerciales",
+        "info": "Tags que se muestran como línea comercial en las tarjetas de producto, separados por comas. Ningún otro tag se muestra.",
+        "default": "Borgatta, Black, iLine, Prizma, Glint"
+      },
+      {
         "type": "checkbox",
         "id": "show_vendor",
         "label": "Show vendor",
@@ -582,5 +589,1265 @@
         "info": "96 x 96px .png recommended"
       }
     ]
-  }
+  },
+{
+  "name": "t:fixed_discount_badge.rules_heading",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "collection_discount_enabled",
+      "label": "t:fixed_discount_badge.enabled",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "t:fixed_discount_badge.rules_info"
+    },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_1"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_2"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_2",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_2",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_2",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_2",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_2",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_2",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_3"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_3",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_3",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_3",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_3",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_3",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_3",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_4"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_4",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_4",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_4",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_4",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_4",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_4",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_5"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_5",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_5",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_5",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_5",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_5",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_5",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_6"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_6",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_6",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_6",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_6",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_6",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_6",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_7"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_7",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_7",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_7",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_7",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_7",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_7",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_8"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_8",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_8",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_8",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_8",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_8",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_8",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_9"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_9",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_9",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_9",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_9",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_9",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_9",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      },
+    {
+      "type": "header",
+      "content": "t:fixed_discount_badge.rule_10"
+    },
+    {
+      "type": "collection",
+      "id": "fixed_discount_collection_10",
+      "label": "t:fixed_discount_badge.collection",
+      "info": "t:fixed_discount_badge.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "fixed_discount_percentage_10",
+      "label": "t:fixed_discount_badge.percentage",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_label_10",
+      "label": "t:fixed_discount_badge.label",
+      "info": "t:fixed_discount_badge.label_info"
+    },
+    {
+      "type": "text",
+      "id": "fixed_discount_campaign_10",
+      "label": "t:fixed_discount_badge.campaign",
+      "info": "t:fixed_discount_badge.campaign_info"
+    },
+      {
+        "type": "color",
+        "id": "fixed_discount_background_10",
+        "label": "t:fixed_discount_badge.background_color",
+        "default": "#e18a38"
+      },
+      {
+        "type": "color",
+        "id": "fixed_discount_text_10",
+        "label": "t:fixed_discount_badge.text_color",
+        "default": "#ffffff"
+      }
+  ]
+},
+{
+  "name": "t:collection_notice.heading",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "collection_notice_enabled",
+      "label": "t:collection_notice.enabled",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "t:collection_notice.info"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_1"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_1_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_1_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_1_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_1_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_1_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_1_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_1_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_1_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_2"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_2_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_2_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_2_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_2_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_2_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_2_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_2_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_2_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_3"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_3_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_3_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_3_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_3_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_3_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_3_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_3_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_3_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_4"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_4_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_4_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_4_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_4_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_4_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_4_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_4_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_4_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_5"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_5_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_5_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_5_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_5_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_5_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_5_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_5_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_5_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_6"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_6_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_6_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_6_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_6_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_6_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_6_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_6_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_6_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_7"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_7_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_7_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_7_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_7_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_7_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_7_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_7_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_7_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_8"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_8_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_8_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_8_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_8_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_8_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_8_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_8_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_8_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_9"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_9_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_9_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_9_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_9_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_9_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_9_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_9_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_9_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    },
+    {
+      "type": "header",
+      "content": "t:collection_notice.rule_10"
+    },
+    {
+      "type": "collection",
+      "id": "collection_notice_10_collection",
+      "label": "t:collection_notice.collection"
+    },
+    {
+      "type": "product",
+      "id": "collection_notice_10_product",
+      "label": "t:collection_notice.product",
+      "info": "t:collection_notice.product_info"
+    },
+    {
+      "type": "textarea",
+      "id": "collection_notice_10_message",
+      "label": "t:collection_notice.message"
+    },
+      {
+        "type": "textarea",
+        "id": "collection_notice_10_secondary_message",
+        "label": "t:collection_notice.secondary_message",
+        "info": "t:collection_notice.secondary_message_info"
+      },
+      {
+        "type": "color",
+        "id": "collection_notice_10_secondary_color",
+        "label": "t:collection_notice.secondary_color"
+      },
+    {
+      "type": "select",
+      "id": "collection_notice_10_icon",
+      "label": "t:collection_notice.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:collection_notice.none"
+        },
+        {
+          "value": "discount",
+          "label": "t:collection_notice.discount"
+        },
+        {
+          "value": "information",
+          "label": "t:collection_notice.information"
+        },
+        {
+          "value": "time",
+          "label": "t:collection_notice.time"
+        },
+        {
+          "value": "delivery",
+          "label": "t:collection_notice.delivery"
+        },
+        {
+          "value": "gift",
+          "label": "t:collection_notice.gift"
+        },
+        {
+          "value": "check",
+          "label": "t:collection_notice.check"
+        }
+      ],
+      "default": "information"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_10_background",
+      "label": "t:collection_notice.background",
+      "default": "#f0fdf4"
+    },
+    {
+      "type": "color",
+      "id": "collection_notice_10_foreground",
+      "label": "t:collection_notice.foreground",
+      "default": "#016630"
+    }
+  ]
+}
 ]

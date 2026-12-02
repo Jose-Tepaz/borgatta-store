@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "fixed_discount_badge": {
+    "campaign": "Campanha (opcional)",
+    "campaign_info": "Valor exato do campo Campanhas do produto. Quando preenchido, substitui a condição de coleção.",
+    "label": "Texto do selo (opcional)",
+    "label_info": "Por exemplo: 5+1 ou 1+1. Deixe vazio para mostrar a porcentagem configurada.",
+    "heading": "Selo de desconto fixo",
+    "enabled": "Mostrar selo",
+    "collection": "Coleção",
+    "collection_info": "Apenas produtos desta coleção exibem o selo. Deixe vazio para ocultar.",
+    "percentage": "Percentual de desconto",
+    "info": "Exibe apenas um selo promocional; não altera os preços.",
+    "rules_heading": "Descontos por coleção",
+    "rules_info": "As regras são compartilhadas entre cartões e detalhes dos produtos. A primeira correspondência é usada. Coleções vazias são ignoradas. Os selos não alteram os preços.",
+    "shared_info": "Configure coleções e percentuais em Configurações do tema → Descontos por coleção.",
+    "rule_1": "Regra 1",
+    "rule_2": "Regra 2",
+    "rule_3": "Regra 3",
+    "rule_4": "Regra 4",
+    "rule_5": "Regra 5",
+    "rule_6": "Regra 6",
+    "rule_7": "Regra 7",
+    "rule_8": "Regra 8",
+    "rule_9": "Regra 9",
+    "rule_10": "Regra 10",
+    "background_color": "Cor de fundo",
+    "text_color": "Cor do texto"
+  },
+  "collection_notice": {
+    "heading": "Avisos por coleção",
+    "enabled": "Mostrar avisos",
+    "info": "Apenas nos detalhes do produto, abaixo do preço. A primeira regra correspondente com texto é usada. Coleções ou mensagens vazias são ignoradas.",
+    "collection": "Coleção",
+    "product": "Produto",
+    "product_info": "Opcional. Quando selecionado, o aviso aparece apenas neste produto; a coleção é ignorada.",
+    "message": "Mensagem",
+    "icon": "Ícone",
+    "background": "Cor de fundo",
+    "foreground": "Cor do texto e ícone",
+    "none": "Nenhum",
+    "discount": "Desconto",
+    "information": "Informação",
+    "time": "Reserva / prazo",
+    "delivery": "Entrega",
+    "gift": "Presente",
+    "check": "Confirmação",
+    "rule_1": "Regra 1",
+    "rule_2": "Regra 2",
+    "rule_3": "Regra 3",
+    "rule_4": "Regra 4",
+    "rule_5": "Regra 5",
+    "rule_6": "Regra 6",
+    "rule_7": "Regra 7",
+    "rule_8": "Regra 8",
+    "rule_9": "Regra 9",
+    "rule_10": "Regra 10",
+    "secondary_message": "Texto secundário",
+    "secondary_message_info": "Opcional. Exibido abaixo da mensagem principal.",
+    "secondary_color": "Cor do texto secundário"
+  },
+  "cyber_monday": {
+    "enable_cards": "Mostrar cartões Cyber Monday",
+    "pliers_video": "Vídeo de alicates (MP4)"
+  },
+  "collection_promo_title": "Título do cartão (opcional)"
+}

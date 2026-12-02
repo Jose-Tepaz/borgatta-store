@@ -18,128 +18,6 @@
         "liquid": "<script>\nvar url = \"https://borgattastore.myshopify.com/?contact_posted=true#contact_form\";\nvar LocationActual=window.location;\nconsole.log(LocationActual);\n\n\nif  (LocationActual == url) {\n//alert(\"correcto\");\n\nSwal.fire({\nicon: 'success',\nhtml: '<h4 class=\"title-2\">Factura solicitada correctamente<br><br> Te enviaremos tu factura en 3 días hábiless <br><br> Cualquier duda contacta a <a href=\"mailto:facturacion@borgatta.com.mx\"style=\"color: #426FCD;\">facturacion@borgatta.com.mx</a> </h4>',\nconfirmButtonColor:'#3792E6',               buttonsStyling: false,\ncustomClass: {\nconfirmButton: 'shopify-payment-button__button--unbranded',\npopup: 'popAlert',\n}\n})\n}else {\n\n\n}\n\n\n</script>"
       }
     },
-    "banner_grid_axpdqw": {
-      "type": "banner-grid",
-      "blocks": {
-        "celda_EzAPMt": {
-          "type": "celda",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/NOVA.jpg",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        },
-        "celda_EAQTHr": {
-          "type": "celda",
-          "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/Splash 01-1 (1).mp4",
-            "video_url": "",
-            "label": "Ofertas -13%",
-            "link": "shopify://collections/amic",
-            "open_new_tab": false
-          }
-        },
-        "celda_MqQqgk": {
-          "type": "celda",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/afb54a82c67f012a16f9b269b4376ccb97f3594e.jpg",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        },
-        "celda_xRidek": {
-          "type": "celda",
-          "settings": {
-            "media_type": "video",
-            "image": "shopify://shop_images/e6422381b2fb7fe7f499c1328aa97ff2ef7f3246.png",
-            "video": "shopify://files/videos/loop Master Zirconia seg46 al 48.mp4",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        },
-        "celda_kqwmLe": {
-          "type": "celda",
-          "settings": {
-            "media_type": "video",
-            "image": "shopify://shop_images/b0d5e530c9ca31f28705895a8882d4f4fe20d7c4.png",
-            "video": "shopify://files/videos/Pinzas 02-1.mp4",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        },
-        "celda_y4QQgt": {
-          "type": "celda",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/0e9d3d9446698763090f17716e9f7ebfd22e033c.jpg",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        },
-        "celda_FKiy7C": {
-          "type": "celda",
-          "settings": {
-            "media_type": "video",
-            "image": "shopify://shop_images/17f1fd530355abcbab305ede113bc51549f64b1f.png",
-            "video": "shopify://files/videos/Impresora 04-1.mp4",
-            "video_url": "",
-            "label": "Kits OD",
-            "link": "shopify://pages/bundles-amic",
-            "open_new_tab": false
-          }
-        },
-        "celda_zL6N7h": {
-          "type": "celda",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/d203a578138839a63e5fa5eb07609efa3cc38a3f.jpg",
-            "video_url": "",
-            "label": "",
-            "link": "",
-            "open_new_tab": false
-          }
-        }
-      },
-      "block_order": [
-        "celda_EzAPMt",
-        "celda_EAQTHr",
-        "celda_MqQqgk",
-        "celda_xRidek",
-        "celda_kqwmLe",
-        "celda_y4QQgt",
-        "celda_FKiy7C",
-        "celda_zL6N7h"
-      ],
-      "disabled": true,
-      "name": "Banner Cuadrícula",
-      "settings": {
-        "full_width": true,
-        "size_mode_desktop": "fixed",
-        "aspect_ratio_desktop": "1 / 1",
-        "height_desktop": 420,
-        "size_mode_mobile": "ratio",
-        "aspect_ratio_mobile": "1 / 1",
-        "height_mobile": 240,
-        "gap": 4,
-        "gap_mobile": 2,
-        "mobile_columns": "2",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "banner_slider_section_ntADpD": {
       "type": "banner-slider-section",
       "blocks": {
@@ -327,6 +205,128 @@
         "autoplay_speed": 4500,
         "transition": "fade",
         "height": "medium"
+      }
+    },
+    "banner_grid_kryfCd": {
+      "type": "banner-grid",
+      "blocks": {
+        "celda_EzAPMt": {
+          "type": "celda",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F2IM3-1.png",
+            "video_url": "",
+            "label": "",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "celda_EAQTHr": {
+          "type": "celda",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/F2IM3-2.png",
+            "video": "shopify://files/videos/Splash 01-1.mp4",
+            "video_url": "",
+            "label": "Ofertas -15%",
+            "link": "shopify://collections/15-amic",
+            "open_new_tab": false
+          }
+        },
+        "celda_MqQqgk": {
+          "type": "celda",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F2IM3-3.png",
+            "video_url": "",
+            "label": "Ofertas -5%",
+            "link": "shopify://collections/5-amic",
+            "open_new_tab": false
+          }
+        },
+        "celda_xRidek": {
+          "type": "celda",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/F2IM3-4.png",
+            "video": "shopify://files/videos/Banner AMIC.mp4",
+            "video_url": "",
+            "label": "Kits fresado",
+            "link": "shopify://pages/combos",
+            "open_new_tab": false
+          }
+        },
+        "celda_kqwmLe": {
+          "type": "celda",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F2IM3-5.png",
+            "video_url": "",
+            "label": "Compra 5+1",
+            "link": "shopify://pages/5-1",
+            "open_new_tab": false
+          }
+        },
+        "celda_y4QQgt": {
+          "type": "celda",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F2IM3-6.png",
+            "video_url": "",
+            "label": "Compra 1+1",
+            "link": "shopify://products/disco-de-circonia-multicapa-sht-ml",
+            "open_new_tab": false
+          }
+        },
+        "celda_FKiy7C": {
+          "type": "celda",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/F2IM3-7.png",
+            "video": "shopify://files/videos/Impresora 04-1_609558ff-53e3-441a-823a-08a566a9826f.mp4",
+            "video_url": "",
+            "label": "Kits Impresión 3D",
+            "link": "shopify://pages/bundles-amic",
+            "open_new_tab": false
+          }
+        },
+        "celda_zL6N7h": {
+          "type": "celda",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F2IM3-8.png",
+            "video_url": "",
+            "label": "",
+            "link": "",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "celda_EzAPMt",
+        "celda_EAQTHr",
+        "celda_MqQqgk",
+        "celda_xRidek",
+        "celda_kqwmLe",
+        "celda_y4QQgt",
+        "celda_FKiy7C",
+        "celda_zL6N7h"
+      ],
+      "disabled": true,
+      "name": "Banner Cuadrícula",
+      "settings": {
+        "full_width": true,
+        "size_mode_desktop": "fixed",
+        "aspect_ratio_desktop": "1 / 1",
+        "height_desktop": 420,
+        "size_mode_mobile": "ratio",
+        "aspect_ratio_mobile": "1 / 1",
+        "height_mobile": 240,
+        "gap": 4,
+        "gap_mobile": 2,
+        "mobile_columns": "2",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "slideshow_c3iYUP": {
@@ -651,8 +651,8 @@
   },
   "order": [
     "a2c88842-8e45-4511-ab7e-ba1746b6a8dc",
-    "banner_grid_axpdqw",
     "banner_slider_section_ntADpD",
+    "banner_grid_kryfCd",
     "slideshow_c3iYUP",
     "featured-collection",
     "0357e0ce-909a-4520-9dfe-9df7dbab125e",

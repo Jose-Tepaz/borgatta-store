@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "fixed_discount_badge": {
+    "campaign": "Campagne (facultatif)",
+    "campaign_info": "Valeur exacte du champ Campagnes du produit. Remplace la condition de collection si renseignée.",
+    "label": "Texte du badge (facultatif)",
+    "label_info": "Par exemple : 5+1 ou 1+1. Laissez vide pour afficher le pourcentage configuré.",
+    "heading": "Badge de remise fixe",
+    "enabled": "Afficher le badge",
+    "collection": "Collection",
+    "collection_info": "Uniquement pour les produits de cette collection. Laissez vide pour le masquer.",
+    "percentage": "Pourcentage de remise",
+    "info": "Affiche uniquement une étiquette promotionnelle ; ne modifie pas les prix.",
+    "rules_heading": "Remises par collection",
+    "rules_info": "Ces règles sont communes aux cartes et aux fiches produit. La première correspondance est utilisée. Les collections vides sont ignorées. Les étiquettes ne modifient pas les prix.",
+    "shared_info": "Configurez les collections et pourcentages dans Paramètres du thème → Remises par collection.",
+    "rule_1": "Règle 1",
+    "rule_2": "Règle 2",
+    "rule_3": "Règle 3",
+    "rule_4": "Règle 4",
+    "rule_5": "Règle 5",
+    "rule_6": "Règle 6",
+    "rule_7": "Règle 7",
+    "rule_8": "Règle 8",
+    "rule_9": "Règle 9",
+    "rule_10": "Règle 10",
+    "background_color": "Couleur de fond",
+    "text_color": "Couleur du texte"
+  },
+  "collection_notice": {
+    "heading": "Avis par collection",
+    "enabled": "Afficher les avis",
+    "info": "Uniquement sur les fiches produit, sous le prix. La première règle correspondante avec un message est utilisée. Les collections ou messages vides sont ignorés.",
+    "collection": "Collection",
+    "product": "Produit",
+    "product_info": "Facultatif. Si un produit est sélectionné, l’avis apparaît uniquement sur ce produit ; la collection est ignorée.",
+    "message": "Message",
+    "icon": "Icône",
+    "background": "Couleur de fond",
+    "foreground": "Couleur du texte et de l’icône",
+    "none": "Aucune",
+    "discount": "Remise",
+    "information": "Information",
+    "time": "Réservation / délai",
+    "delivery": "Livraison",
+    "gift": "Cadeau",
+    "check": "Confirmation",
+    "rule_1": "Règle 1",
+    "rule_2": "Règle 2",
+    "rule_3": "Règle 3",
+    "rule_4": "Règle 4",
+    "rule_5": "Règle 5",
+    "rule_6": "Règle 6",
+    "rule_7": "Règle 7",
+    "rule_8": "Règle 8",
+    "rule_9": "Règle 9",
+    "rule_10": "Règle 10",
+    "secondary_message": "Texte secondaire",
+    "secondary_message_info": "Facultatif. Affiché sous le message principal.",
+    "secondary_color": "Couleur du texte secondaire"
+  },
+  "cyber_monday": {
+    "enable_cards": "Afficher les cartes Cyber Monday",
+    "pliers_video": "Vidéo des pinces (MP4)"
+  },
+  "collection_promo_title": "Titre de la carte (facultatif)"
+}
