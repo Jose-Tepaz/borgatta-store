@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "fixed_discount_badge": {
+    "campaign": "Kampagne (optional)",
+    "campaign_info": "Exakter Wert im Kampagnenfeld des Produkts. Ersetzt die Kollektionsbedingung, wenn ausgefüllt.",
+    "label": "Badge-Text (optional)",
+    "label_info": "Zum Beispiel: 5+1 oder 1+1. Leer lassen, um den eingestellten Prozentsatz anzuzeigen.",
+    "heading": "Fester Rabatt-Badge",
+    "enabled": "Badge anzeigen",
+    "collection": "Kollektion",
+    "collection_info": "Nur für Produkte dieser Kollektion. Zum Ausblenden leer lassen.",
+    "percentage": "Rabatt in Prozent",
+    "info": "Zeigt nur einen Aktionshinweis an; ändert keine Preise.",
+    "rules_heading": "Rabatte nach Kollektion",
+    "rules_info": "Diese Regeln gelten für Produktkarten und Produktdetails. Der erste Treffer gilt. Leere Kollektionen werden ignoriert. Die Hinweise ändern keine Preise.",
+    "shared_info": "Kollektionen und Prozentsätze unter Theme-Einstellungen → Rabatte nach Kollektion festlegen.",
+    "rule_1": "Regel 1",
+    "rule_2": "Regel 2",
+    "rule_3": "Regel 3",
+    "rule_4": "Regel 4",
+    "rule_5": "Regel 5",
+    "rule_6": "Regel 6",
+    "rule_7": "Regel 7",
+    "rule_8": "Regel 8",
+    "rule_9": "Regel 9",
+    "rule_10": "Regel 10",
+    "background_color": "Hintergrundfarbe",
+    "text_color": "Textfarbe"
+  },
+  "collection_notice": {
+    "heading": "Hinweise nach Kollektion",
+    "enabled": "Hinweise anzeigen",
+    "info": "Nur auf Produktseiten unter dem Preis. Die erste passende Regel mit Text gilt. Leere Kollektionen oder Nachrichten werden ignoriert.",
+    "collection": "Kollektion",
+    "product": "Produkt",
+    "product_info": "Optional. Wenn ausgewählt, erscheint der Hinweis nur bei diesem Produkt; die Kollektion wird ignoriert.",
+    "message": "Nachricht",
+    "icon": "Symbol",
+    "background": "Hintergrundfarbe",
+    "foreground": "Text- und Symbolfarbe",
+    "none": "Keines",
+    "discount": "Rabatt",
+    "information": "Information",
+    "time": "Reservierung / Zeit",
+    "delivery": "Versand",
+    "gift": "Geschenk",
+    "check": "Bestätigung",
+    "rule_1": "Regel 1",
+    "rule_2": "Regel 2",
+    "rule_3": "Regel 3",
+    "rule_4": "Regel 4",
+    "rule_5": "Regel 5",
+    "rule_6": "Regel 6",
+    "rule_7": "Regel 7",
+    "rule_8": "Regel 8",
+    "rule_9": "Regel 9",
+    "rule_10": "Regel 10",
+    "secondary_message": "Zusätzlicher Text",
+    "secondary_message_info": "Optional. Wird unter der Hauptnachricht angezeigt.",
+    "secondary_color": "Farbe des zusätzlichen Textes"
+  },
+  "cyber_monday": {
+    "enable_cards": "Cyber-Monday-Karten anzeigen",
+    "pliers_video": "Zangenvideo (MP4)"
+  },
+  "collection_promo_title": "Kartentitel (optional)"
+}

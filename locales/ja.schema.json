@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "fixed_discount_badge": {
+    "campaign": "キャンペーン（任意）",
+    "campaign_info": "商品のキャンペーンフィールドの正確な値。設定するとコレクション条件に優先します。",
+    "label": "バッジのテキスト（任意）",
+    "label_info": "例：5+1、1+1。空欄の場合は設定した割引率を表示します。",
+    "heading": "固定割引バッジ",
+    "enabled": "バッジを表示",
+    "collection": "コレクション",
+    "collection_info": "このコレクションの商品にのみ表示します。空欄にすると非表示になります。",
+    "percentage": "割引率",
+    "info": "販促ラベルのみを表示し、価格は変更しません。",
+    "rules_heading": "コレクション別の割引",
+    "rules_info": "商品カードと商品詳細で共通のルールです。最初に一致したルールを使用します。空のコレクションは無視されます。ラベルは価格を変更しません。",
+    "shared_info": "テーマ設定 → コレクション別の割引でコレクションと割引率を設定してください。",
+    "rule_1": "ルール 1",
+    "rule_2": "ルール 2",
+    "rule_3": "ルール 3",
+    "rule_4": "ルール 4",
+    "rule_5": "ルール 5",
+    "rule_6": "ルール 6",
+    "rule_7": "ルール 7",
+    "rule_8": "ルール 8",
+    "rule_9": "ルール 9",
+    "rule_10": "ルール 10",
+    "background_color": "背景色",
+    "text_color": "文字色"
+  },
+  "collection_notice": {
+    "heading": "コレクション別のお知らせ",
+    "enabled": "お知らせを表示",
+    "info": "商品詳細の価格の下にのみ表示します。テキストがあり最初に一致したルールを使用します。コレクションやメッセージが空のルールは無視されます。",
+    "collection": "コレクション",
+    "product": "商品",
+    "product_info": "任意。選択すると、この商品にのみお知らせが表示され、コレクションは無視されます。",
+    "message": "メッセージ",
+    "icon": "アイコン",
+    "background": "背景色",
+    "foreground": "文字とアイコンの色",
+    "none": "なし",
+    "discount": "割引",
+    "information": "情報",
+    "time": "予約・時間",
+    "delivery": "配送",
+    "gift": "ギフト",
+    "check": "確認",
+    "rule_1": "ルール 1",
+    "rule_2": "ルール 2",
+    "rule_3": "ルール 3",
+    "rule_4": "ルール 4",
+    "rule_5": "ルール 5",
+    "rule_6": "ルール 6",
+    "rule_7": "ルール 7",
+    "rule_8": "ルール 8",
+    "rule_9": "ルール 9",
+    "rule_10": "ルール 10",
+    "secondary_message": "補足テキスト",
+    "secondary_message_info": "任意。メインメッセージの下に表示します。",
+    "secondary_color": "補足テキストの色"
+  },
+  "cyber_monday": {
+    "enable_cards": "サイバーマンデーカードを表示",
+    "pliers_video": "プライヤーの動画（MP4）"
+  },
+  "collection_promo_title": "カードのタイトル（任意）"
+}

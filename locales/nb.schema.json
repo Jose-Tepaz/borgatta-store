@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "fixed_discount_badge": {
+    "campaign": "Kampanje (valgfritt)",
+    "campaign_info": "Nøyaktig verdi i produktets kampanjefelt. Erstatter samlingsvilkåret når angitt.",
+    "label": "Merketekst (valgfritt)",
+    "label_info": "For eksempel: 5+1 eller 1+1. La stå tomt for å vise den angitte prosenten.",
+    "heading": "Merke for fast rabatt",
+    "enabled": "Vis merke",
+    "collection": "Samling",
+    "collection_info": "Vises bare for produkter i denne samlingen. La stå tomt for å skjule.",
+    "percentage": "Rabattprosent",
+    "info": "Viser bare et kampanjemerke; endrer ikke prisene.",
+    "rules_heading": "Rabatter per samling",
+    "rules_info": "Reglene deles mellom produktkort og produktdetaljer. Første treff brukes. Tomme samlinger ignoreres. Merkene endrer ikke prisene.",
+    "shared_info": "Velg samlinger og prosenter i Temainnstillinger → Rabatter per samling.",
+    "rule_1": "Regel 1",
+    "rule_2": "Regel 2",
+    "rule_3": "Regel 3",
+    "rule_4": "Regel 4",
+    "rule_5": "Regel 5",
+    "rule_6": "Regel 6",
+    "rule_7": "Regel 7",
+    "rule_8": "Regel 8",
+    "rule_9": "Regel 9",
+    "rule_10": "Regel 10",
+    "background_color": "Bakgrunnsfarge",
+    "text_color": "Tekstfarge"
+  },
+  "collection_notice": {
+    "heading": "Varsler per samling",
+    "enabled": "Vis varsler",
+    "info": "Vises bare på produktsider under prisen. Første samsvarende regel med tekst brukes. Tomme samlinger eller meldinger ignoreres.",
+    "collection": "Samling",
+    "product": "Produkt",
+    "product_info": "Valgfritt. Når valgt, vises meldingen bare på dette produktet; kolleksjonen ignoreres.",
+    "message": "Melding",
+    "icon": "Ikon",
+    "background": "Bakgrunnsfarge",
+    "foreground": "Tekst- og ikonfarge",
+    "none": "Ingen",
+    "discount": "Rabatt",
+    "information": "Informasjon",
+    "time": "Reservasjon / tid",
+    "delivery": "Levering",
+    "gift": "Gave",
+    "check": "Bekreftelse",
+    "rule_1": "Regel 1",
+    "rule_2": "Regel 2",
+    "rule_3": "Regel 3",
+    "rule_4": "Regel 4",
+    "rule_5": "Regel 5",
+    "rule_6": "Regel 6",
+    "rule_7": "Regel 7",
+    "rule_8": "Regel 8",
+    "rule_9": "Regel 9",
+    "rule_10": "Regel 10",
+    "secondary_message": "Sekundærtekst",
+    "secondary_message_info": "Valgfritt. Vises under hovedmeldingen.",
+    "secondary_color": "Farge på sekundærtekst"
+  },
+  "cyber_monday": {
+    "enable_cards": "Vis Cyber Monday-kort",
+    "pliers_video": "Video av tenger (MP4)"
+  },
+  "collection_promo_title": "Korttittel (valgfritt)"
+}

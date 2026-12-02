@@ -1,0 +1,16 @@
+{%- case notice_icon -%}
+  {%- when 'discount' -%}
+<svg focusable="false" aria-hidden="true" width="17" height="21" viewBox="0 0 17 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.16675 12.6667L11.1667 6.66669M15.6667 3.17367V20.1667L11.9167 18.6667L8.16675 20.1667L4.41675 18.6667L0.666748 20.1667V3.17367C0.666748 2.06569 1.47283 1.11682 2.57343 0.989096C4.40831 0.776153 6.27474 0.666687 8.16675 0.666687C10.0588 0.666687 11.9252 0.776153 13.7601 0.989096C14.8607 1.11682 15.6667 2.06569 15.6667 3.17367ZM5.91675 7.41669H5.92425V7.42419H5.91675V7.41669ZM6.29175 7.41669C6.29175 7.62379 6.12385 7.79169 5.91675 7.79169C5.70964 7.79169 5.54175 7.62379 5.54175 7.41669C5.54175 7.20958 5.70964 7.04169 5.91675 7.04169C6.12385 7.04169 6.29175 7.20958 6.29175 7.41669ZM10.4167 11.9167H10.4242V11.9242H10.4167V11.9167ZM10.7917 11.9167C10.7917 12.1238 10.6239 12.2917 10.4167 12.2917C10.2096 12.2917 10.0417 12.1238 10.0417 11.9167C10.0417 11.7096 10.2096 11.5417 10.4167 11.5417C10.6239 11.5417 10.7917 11.7096 10.7917 11.9167Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>
+  {%- when 'information' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".75" fill="currentColor" stroke="none"/></svg>
+  {%- when 'time' -%}
+    {%- render 'icon', icon: 'bi-time' -%}
+  {%- when 'delivery' -%}
+    {%- render 'icon', icon: 'bi-fast-delivery' -%}
+  {%- when 'gift' -%}
+    {%- render 'icon', icon: 'bi-gift-box' -%}
+  {%- when 'check' -%}
+    {%- render 'icon', icon: 'check' -%}
+{%- endcase -%}
