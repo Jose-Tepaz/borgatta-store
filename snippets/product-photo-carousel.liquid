@@ -1,0 +1,59 @@
+{%- comment -%}
+  Carrusel de fotos del producto, para brackets pieza suelta (PRO-2367).
+
+  Diseño Figma: tarjeta aparte DEBAJO de la tarjeta del producto (odontograma,
+  precio, cantidad y botones), con 3 fotos cuadradas en fila y una línea de
+  ayuda para ampliar con el cursor.
+
+  Solo se renderiza en el template "odontograma" (ver sections/main-product.liquid).
+
+  IMPORTANTE: este componente es autónomo a propósito. NO usa clases
+  product-gallery* ni el markup de la galería nativa: ProductGallery (theme.js)
+  cuenta todos los .product-gallery__carousel-item de la sección para el
+  lightbox móvil, y duplicaría o desalinearía las imágenes. El zoom lo hace
+  assets/odontograma-carousel.js. No toca el odontograma ni sus reglas A–F
+  (assets/odontograma-doc.md §3).
+
+  Si el producto no tiene imágenes no renderiza nada (no deja una tarjeta vacía).
+
+  Parámetros:
+    product - el producto actual
+{%- endcomment -%}
+
+{%- assign photos = product.media | where: 'media_type', 'image' -%}
+
+{%- if photos.size > 0 -%}
+  <div class="product-block-list__item product-block-list__item--photos">
+    <div class="card odo-carousel">
+      <div class="card__section">
+        <div class="odo-carousel__track" role="region" aria-label="{{ product.title | escape }}" tabindex="0">
+          {%- for media in photos -%}
+            {%- comment -%} El alt puede traer "texto # grupo": solo se usa la parte del texto {%- endcomment -%}
+            {%- assign photo_alt = media.alt | split: '#' | first | strip -%}
+
+            <div class="odo-carousel__frame" data-odo-zoom="{{ media | image_url: width: 1600 }}">
+              <img
+                class="odo-carousel__img"
+                src="{{ media | image_url: width: 800 }}"
+                srcset="{{ media | image_url: width: 400 }} 400w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 1000px) 411px, (min-width: 600px) 45vw, 85vw"
+                width="{{ media.width }}"
+                height="{{ media.height }}"
+                alt="{{ photo_alt | default: product.title | escape }}"
+                loading="lazy"
+              >
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Solo se muestra en dispositivos con cursor (ver odontograma.css) {%- endcomment -%}
+        <p class="odo-carousel__hint">
+          {%- render 'icon', icon: 'zoom' -%}
+          <span>{{ 'product.general.zoom' | t }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ 'odontograma-carousel.js' | asset_url }}" defer></script>
+{%- endif -%}
