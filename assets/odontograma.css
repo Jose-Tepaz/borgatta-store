@@ -328,3 +328,101 @@
   flex: 0 0 auto;
   margin-left: auto;
 }
+
+/* ============================================================================
+   CARRUSEL DE FOTOS — brackets pieza suelta (PRO-2367)
+   Tarjeta aparte debajo de la tarjeta del producto (Figma 5227-648): 3 fotos
+   cuadradas en fila, 32px de separación y 32px de padding.
+   Markup: snippets/product-photo-carousel.liquid
+   Zoom con cursor: assets/odontograma-carousel.js
+
+   Es independiente del odontograma: no comparte contenedor con .odo ni con
+   .block-swatch, así que no afecta las reglas A–F de odontograma-doc.md.
+   ============================================================================ */
+.product-block-list__item--photos{
+  margin-top: 32px;
+}
+
+.odo-carousel > .card__section{
+  padding: 32px;
+}
+
+.odo-carousel__track{
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* 3 fotos por vista: (ancho - 2 separaciones) / 3 */
+.odo-carousel__frame{
+  position: relative;
+  flex: 0 0 calc((100% - 64px) / 3);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.odo-carousel__img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  transition: transform .2s ease-out;
+}
+
+/* Línea de ayuda: solo tiene sentido con cursor */
+.odo-carousel__hint{
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .odo-carousel__frame{
+    cursor: zoom-in;
+  }
+
+  .odo-carousel__frame:hover .odo-carousel__img{
+    transform: scale(2);
+  }
+
+  .odo-carousel__hint{
+    display: flex;
+  }
+}
+
+/* Tablet: 2 fotos por vista */
+@media (max-width: 999px){
+  .odo-carousel__frame{
+    flex-basis: calc((100% - 32px) / 2);
+  }
+}
+
+/* Móvil: 1 foto por vista, con un borde de la siguiente a la vista para que
+   se note que se desliza */
+@media (max-width: 599px){
+  .odo-carousel > .card__section{
+    padding: 16px;
+  }
+
+  .odo-carousel__track{
+    gap: 16px;
+  }
+
+  .product-block-list__item--photos{
+    margin-top: 24px;
+  }
+
+  .odo-carousel__frame{
+    flex-basis: 85%;
+  }
+}
