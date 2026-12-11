@@ -1,6 +1,6 @@
 # Acceso a la Admin API de Shopify (CLI)
 
-Última actualización: 2026-11-30
+Última actualización: 2026-12-11
 Fuente: sesión con José del 2026-11-24; consultas de lectura contra `borgattastore.myshopify.com`.
 
 ## Herramientas establecidas
@@ -62,6 +62,18 @@ shopify store execute --store borgattastore.myshopify.com --query 'query { shop 
 ```
 
 Si una consulta devuelve `ACCESS_DENIED ... requiredAccess`, falta ese scope: agregarlo a la lista y repetir el login. Para quitar escritura, repetir el login solo con los `read_*`.
+
+### Los permisos de staff limitan los scopes
+
+El token es online: Shopify le da solo los scopes que el usuario de staff que hizo el login puede usar en el admin. Pedir un scope no basta si la cuenta no tiene ese permiso. Para ver los scopes efectivos:
+
+```bash
+shopify store execute --store borgattastore.myshopify.com --query '{ currentAppInstallation { accessScopes { handle } } }'
+```
+
+Si falta un scope que se pidió, por ejemplo `write_products`, repetir el login no lo arregla. Alguien con permiso para gestionar usuarios debe dar el permiso en *Configuración → Usuarios* (por ejemplo, crear y editar productos); nadie puede cambiarse sus propios permisos. Después, repetir el login.
+
+El 2026-12-10 la sesión de José tenía solo `read_products` aunque se habían pedido los 11 scopes. El 2026-12-11, con el permiso de staff ya dado y tras repetir el login, quedó con los 11.
 
 Scopes que se pueden agregar si hace falta, con autorización de José: `write_discounts`, `write_customers`, `write_inventory`, `write_themes`, `read_online_store_pages` y `write_online_store_pages` (solo páginas).
 

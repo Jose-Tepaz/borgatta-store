@@ -62,6 +62,8 @@ Las columnas Shopify Guatemala, Panamá y España contienen valores vacíos y `N
 2. **56 filas con espacios en los extremos del SKU.** Ejemplo: `Master!A24` contiene `GCP-90-016-00 ` con espacio final. No se ha verificado si la importación normaliza estos valores.
 3. **14 valores `INLCUIDO` en Catálogo España**, diferentes de `INCLUIDO`: filas 74, 321–325 y 328–335. Pueden quedar fuera de filtros de igualdad exacta; el efecto real depende del mapeo.
 4. **Referencias rotas en pestañas auxiliares:** 1,122 celdas con `#REF!` repartidas en 282 filas de Almacen y 45 celdas en 9 filas de Envío de impresoras. Las celdas inspeccionadas de `Envío de impresoras!C2:G3` contienen literalmente la fórmula `=#REF!`. No se observaron valores de error en Master en la lectura completa; no se ha demostrado que estos errores afecten Shopify.
+
+   Actualización 2026-12-11: las columnas B, D y F de Almacen apuntan a filas concretas de Master (por ejemplo `=( Master!A581)`). Al borrar una fila de Master, su fila en Almacen queda en `#REF!`. Así pasó con las filas 692 y 696 al dar de baja `BOR-522` y `GCP-BOR-88001`. Es probable que la mayoría de los `#REF!` de Almacen tengan ese origen. Ver [Baja de un producto](baja-producto.md).
 5. **Revisar la última fila:** `Master!A1988` contiene `el fil de OD ` como SKU. Puede ser una nota o una carga incompleta; su intención está pendiente de confirmar.
 
 ## Siguiente verificación operativa
