@@ -8,7 +8,7 @@ Fuentes: explicación del usuario en esta conversación y consulta de lectura de
 
 Cliente carga y organiza productos en el archivo de catálogo → actualización automática diaria en Plytix → distribución diaria a Shopify → venta en Shopify.
 
-Para sacar un producto del catálogo, ver [Baja de un producto](baja-producto.md). La configuración del canal no tiene opción para los productos que salen de la lista: hay que archivarlos en Shopify aparte.
+Para sacar un producto del catálogo, ver [Baja de un producto](baja-producto.md). La configuración del canal no tiene opción para los productos que salen de la lista: hay que archivarlos (o borrarlos) en Shopify aparte.
 
 Excepción: los brackets de pieza suelta (productos con odontograma) no pasan por Plytix. Se cargan directo en Shopify desde su propio excel; ver [Brackets pieza suelta](brackets-pieza-suelta.md).
 
