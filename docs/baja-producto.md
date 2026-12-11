@@ -17,7 +17,7 @@ No cubre los brackets de pieza suelta: no pasan por Plytix y se administran dire
   - **Solo de un destino (reversible):** se cambia a `NO INCLUIDO` la columna del destino en Master (por ejemplo AO `Shopify México` y AP `Catálogo México`). El producto sigue en el Sheet y en Plytix, y en los demás destinos (por ejemplo `Test Products`).
   - **Total:** se borran las filas en Master y los productos en Plytix. El producto sale de todos los destinos. En Plytix no se puede deshacer.
 - **Shopify no se actualiza solo.** El canal `Shopify México` envía lo que está en la lista `Shop Mexico`. Su configuración no tiene una opción para los productos que salen de la lista, así que el producto queda en Shopify como estaba. Hay que archivarlo aparte.
-- **En Shopify se archiva, no se borra.** Archivar (`status: ARCHIVED`) lo quita de la tienda y del canal de venta, conserva el historial de pedidos y se puede revertir. Borrarlo en Shopify no se ha hecho ni decidido.
+- **En Shopify, primero se archiva; borrar es opcional.** Archivar (`status: ARCHIVED`) quita el producto de la tienda y de todos los canales, y se puede revertir. Borrar (`productDelete`) no se puede deshacer: los pedidos antiguos conservan nombre, SKU y precio, pero pierden el enlace al producto, y los reportes por producto quedan incompletos. Se borra solo si quien pide la baja lo decide expresamente. Así se hizo con BOR-522 el 2026-12-11.
 - **Si el SKU es la única variante, también se da de baja el padre.** Revisar en Master la columna `Variación de` y buscar las demás filas que apunten al mismo padre.
 - **Almacen depende de Master por número de fila.** Las columnas B, D y F de Almacen tienen fórmulas del tipo `=( Master!A581)`, `=( Master!F581)` y `=( Master!AC581)`. Al borrar una fila de Master, la fila de Almacen que la referencia queda en `#REF!`. Es probable que así se originaran los cientos de `#REF!` que ya hay en Almacen (ver [Análisis del catálogo](analisis-catalogo.md)). Almacen no se edita sin autorización expresa.
 - **Cada paso es una escritura autorizada.** Editar el Sheet, borrar en Plytix y archivar en Shopify requieren autorización explícita de José para ese producto y ese destino, según las [restricciones de operación](../CLAUDE.md). La baja total es irreversible en Plytix: confirmarla aparte, nombrando los SKU.
@@ -40,7 +40,7 @@ No cubre los brackets de pieza suelta: no pasan por Plytix y se administran dire
 1. En Master, cambiar a `NO INCLUIDO` las columnas de los destinos acordados, en la fila de la variante y en la del padre. No tocar las demás columnas.
 2. En Plytix, poner el mismo valor en los atributos equivalentes de los dos productos, para no esperar a la importación de las 09:00.
 3. Comprobar que ninguno de los dos aparece en la Smart List `Shop Mexico`.
-4. Archivar en Shopify (paso 4).
+4. Archivar en Shopify y, si se decidió, borrar (paso 4).
 
 ### 3. Baja total (irreversible en Plytix)
 
@@ -56,11 +56,11 @@ El orden importa: **primero el Sheet, después Plytix.** Si se borra antes en Pl
 2. **Borrar las filas en Master.** Ir al rango con el cuadro de nombre (por ejemplo `Master!A583:AB584`) y confirmar que las filas son las esperadas justo antes de borrar. Otra persona puede estar editando y las filas se mueven. Luego, clic derecho → *Eliminar filas seleccionadas*. Master suele tener un filtro activo; seleccionar solo filas visibles y contiguas.
 3. **Comprobar el CSV que lee el feed.** Abrir la URL del feed (ver [Revisión de Plytix](plytix.md)) y confirmar que ya no contiene los SKU.
 4. **Borrar en Plytix.** En la vista de productos, buscar el SKU, marcar la casilla y usar el ícono de papelera de la barra inferior. El diálogo «Delete 1 product» avisa que se borran también las variantes vinculadas y que no se puede deshacer. Pide escribir `DELETE`. Borrar la variante y después el padre. Confirmar que el buscador no los encuentra y que el total de productos bajó.
-5. Archivar en Shopify (paso 4).
+5. Archivar en Shopify y, si se decidió, borrar (paso 4).
 
 Para recuperar un producto borrado habría que restaurar las filas desde el historial de versiones del Sheet y esperar la importación del día siguiente. Los datos que solo existían en Plytix, como imágenes subidas allí, no se recuperan.
 
-### 4. Archivar en Shopify
+### 4. Archivar o borrar en Shopify
 
 1. Comprobar que la sesión de la CLI tiene `write_products` efectivo (ver [Acceso a la Admin API](acceso-admin-api.md)):
 
@@ -75,6 +75,13 @@ Para recuperar un producto borrado habría que restaurar las filas desde el hist
    ```
 
 3. Releer el producto y confirmar `ARCHIVED`.
+4. **Solo si se decidió borrar** (no se puede deshacer): antes, revisar si tiene pedidos. `read_orders` solo muestra los últimos 60 días. Después, validar la mutation, mostrarla y ejecutarla tras la autorización:
+
+   ```bash
+   shopify store execute --store borgattastore.myshopify.com --allow-mutations --query 'mutation { productDelete(input: { id: "gid://shopify/Product/<ID>" }, synchronous: true) { deletedProductId userErrors { field message } } }'
+   ```
+
+   Releer: `product(id: …)` debe devolver `null`, y buscar el SKU en `productVariants` no debe dar resultados. El 2026-12-11 bastó la sesión con `write_products`.
 
 ## Excepciones y validación
 
@@ -86,12 +93,12 @@ Para recuperar un producto borrado habría que restaurar las filas desde el hist
 
 - Si la importación del feed crea productos nuevos en Plytix o solo actualiza los existentes. Esto confirmaría el orden Sheet → Plytix.
 - Si conviene limpiar los `#REF!` de Almacen o cambiar sus fórmulas para que no dependan del número de fila. Requiere autorización: el 2026-12-11 José pidió no tocar Almacen.
-- Si en algún caso se debe borrar el producto en Shopify en lugar de archivarlo.
 
 ## Decisiones e historial
 
 - 2026-12-10: `BOR-522` (Posicionador de brackets) y su padre `GCP-BOR-88001` (Instrumentos para brackets de autoligado) pasan a `NO INCLUIDO` en Shopify México y Catálogo México, en el Sheet y en Plytix. `Test Products` se dejó `INCLUIDO`. La primera reautorización de la CLI no bastó: el usuario de staff solo tenía permiso para ver productos.
 - 2026-12-11: se archiva el producto en Shopify, después de que José recibiera el permiso de staff. José pide la baja total: se borran las filas 583 y 584 de Master y los dos productos en Plytix. Las filas 692 y 696 de Almacen quedan en `#REF!`. Tras la corrida del canal, el producto sigue archivado.
+- 2026-12-11: José decide borrar también el producto en Shopify. No había pedidos con BOR-522 en los últimos 60 días; los anteriores no se pudieron consultar. Se ejecuta `productDelete` y la relectura confirma que el producto ya no existe.
 
 ## Referencias
 
