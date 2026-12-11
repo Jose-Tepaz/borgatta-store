@@ -1,12 +1,14 @@
 # Gestión del catálogo: Excel, Plytix y Shopify
 
 Estado: flujo general confirmado por el usuario; detalles técnicos pendientes.
-Última actualización: 2026-11-26.
+Última actualización: 2026-12-11.
 Fuentes: explicación del usuario en esta conversación y consulta de lectura del archivo enlazado. La configuración de Plytix se revisó en su interfaz; ver [Revisión de Plytix](plytix.md) para evidencias y límites.
 
 ## Flujo general
 
 Cliente carga y organiza productos en el archivo de catálogo → actualización automática diaria en Plytix → distribución diaria a Shopify → venta en Shopify.
+
+Para sacar un producto del catálogo, ver [Baja de un producto](baja-producto.md). La configuración del canal no tiene opción para los productos que salen de la lista: hay que archivarlos en Shopify aparte.
 
 Excepción: los brackets de pieza suelta (productos con odontograma) no pasan por Plytix. Se cargan directo en Shopify desde su propio excel; ver [Brackets pieza suelta](brackets-pieza-suelta.md).
 
@@ -46,7 +48,7 @@ Shopify México es actualmente la única tienda con ventas, según confirmó el 
 - Hora exacta y zona horaria configuradas del canal; el feed ya se verificó a las 09:00 en America - Mexico City.
 - Resolución de la pestaña Hoja1 en la URL CSV del feed frente a Master en el archivo, y rangos efectivamente utilizados.
 - Mapeo de importación detallado del feed; el criterio de la lista global ya está confirmado.
-- Mapeo de campos, identificación de productos y variantes, y tratamiento de altas, bajas y valores vacíos.
+- Mapeo de campos, identificación de productos y variantes, y tratamiento de altas y valores vacíos. Las bajas están en [Baja de un producto](baja-producto.md), salvo si la importación crea productos nuevos en Plytix.
 - Qué campos se administran en cada sistema y cuáles puede sobrescribir la sincronización.
 - Listas para objetivos específicos: propósito, filtros y canales de destino.
 - Cómo se revisan los resultados, errores y reintentos, y quién es responsable.
