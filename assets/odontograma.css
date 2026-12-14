@@ -331,10 +331,12 @@
 
 /* ============================================================================
    CARRUSEL DE FOTOS — brackets pieza suelta (PRO-2367)
-   Tarjeta aparte debajo de la tarjeta del producto (Figma 5227-648): 3 fotos
-   cuadradas en fila, 32px de separación y 32px de padding.
+   Tarjeta aparte debajo de la tarjeta del producto. El acomodo depende de
+   cuántas fotos hay (data-odo-layout en .odo-carousel: 1, 2, 3 o many).
+   Figma: 1 foto 6533-10126, 2 fotos 6545-10402, 3 fotos 5227-638,
+   más de 3 6533-9824, móvil 6553-33450.
    Markup: snippets/product-photo-carousel.liquid
-   Zoom con cursor: assets/odontograma-carousel.js
+   Zoom y miniaturas: assets/odontograma-carousel.js
 
    Es independiente del odontograma: no comparte contenedor con .odo ni con
    .block-swatch, así que no afecta las reglas A–F de odontograma-doc.md.
@@ -343,24 +345,46 @@
   margin-top: 32px;
 }
 
+.odo-carousel{
+  --odo-photo-gap: 32px;
+  --odo-photo-max: 411px;
+  --odo-thumb-size: 70px;
+  --odo-thumb-active: #1796EB;
+}
+
 .odo-carousel > .card__section{
   padding: 32px;
 }
 
-.odo-carousel__track{
+.odo-carousel__body{
   display: flex;
-  gap: 32px;
+  gap: var(--odo-photo-gap);
+}
+
+.odo-carousel__main{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* El carrusel se navega con las miniaturas, el dedo o el trackpad: sin barra */
+.odo-carousel__track{
+  position: relative;
+  display: flex;
+  gap: var(--odo-photo-gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
-/* 3 fotos por vista: (ancho - 2 separaciones) / 3 */
+.odo-carousel__track::-webkit-scrollbar{
+  display: none;
+}
+
 .odo-carousel__frame{
   position: relative;
-  flex: 0 0 calc((100% - 64px) / 3);
+  flex: 0 0 calc((100% - 2 * var(--odo-photo-gap)) / 3);
   aspect-ratio: 1 / 1;
   overflow: hidden;
   scroll-snap-align: start;
@@ -386,6 +410,40 @@
   line-height: 1.2;
 }
 
+/* Miniaturas: se muestran según el acomodo (ver los bloques de abajo) */
+.odo-carousel__thumbs{
+  display: none;
+}
+
+.odo-carousel__thumb-list{
+  display: flex;
+  gap: 8px;
+}
+
+.odo-carousel__thumb{
+  flex: 0 0 auto;
+  width: var(--odo-thumb-size);
+  height: var(--odo-thumb-size);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.odo-carousel__thumb img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.odo-carousel__thumb:focus-visible{
+  outline: 2px solid var(--odo-thumb-active);
+  outline-offset: 2px;
+}
+
 @media (hover: hover) and (pointer: fine){
   .odo-carousel__frame{
     cursor: zoom-in;
@@ -398,31 +456,85 @@
   .odo-carousel__hint{
     display: flex;
   }
+
+  .odo-carousel__thumb:hover{
+    border-color: var(--odo-thumb-active);
+  }
 }
 
-/* Tablet: 2 fotos por vista */
+/* ── Escritorio ──────────────────────────────────────────────────────────── */
+@media (min-width: 1000px){
+  /* 1 y 2 fotos: tamaño fijo y centradas */
+  .odo-carousel[data-odo-layout="1"] .odo-carousel__track,
+  .odo-carousel[data-odo-layout="2"] .odo-carousel__track{
+    justify-content: center;
+  }
+
+  .odo-carousel[data-odo-layout="1"] .odo-carousel__frame,
+  .odo-carousel[data-odo-layout="2"] .odo-carousel__frame{
+    flex: 0 1 var(--odo-photo-max);
+  }
+
+  /* Más de 3: columna de miniaturas a la derecha, del alto de las fotos.
+     Solo muestra las fotos que no están a la vista en la fila. */
+  .odo-carousel[data-odo-layout="many"] .odo-carousel__thumbs{
+    display: block;
+    position: relative;
+    flex: 0 0 var(--odo-thumb-size);
+  }
+
+  .odo-carousel[data-odo-layout="many"] .odo-carousel__thumb-list{
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .odo-carousel[data-odo-layout="many"] .odo-carousel__thumb.is-in-view{
+    display: none;
+  }
+}
+
+/* ── Móvil y tablet: una foto grande y las miniaturas debajo ─────────────── */
 @media (max-width: 999px){
+  .odo-carousel{
+    --odo-photo-gap: 16px;
+    --odo-thumb-size: 50px;
+  }
+
+  .odo-carousel__body{
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .odo-carousel__main{
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
   .odo-carousel__frame{
-    flex-basis: calc((100% - 32px) / 2);
+    flex-basis: 100%;
+  }
+
+  .odo-carousel:not([data-odo-layout="1"]) .odo-carousel__thumbs{
+    display: block;
+  }
+
+  .odo-carousel__thumb-list{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .odo-carousel__thumb.is-active{
+    border-color: var(--odo-thumb-active);
   }
 }
 
-/* Móvil: 1 foto por vista, con un borde de la siguiente a la vista para que
-   se note que se desliza */
 @media (max-width: 599px){
-  .odo-carousel > .card__section{
-    padding: 16px;
-  }
-
-  .odo-carousel__track{
-    gap: 16px;
-  }
-
   .product-block-list__item--photos{
     margin-top: 24px;
-  }
-
-  .odo-carousel__frame{
-    flex-basis: 85%;
   }
 }
