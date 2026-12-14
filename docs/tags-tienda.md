@@ -35,7 +35,7 @@ Los 15 códigos de asesor de la tabla están confirmados por Borgatta (2026-12-1
 
 **Reapareció `asesor:Acueducto`:** el 2026-12-14 lo tenía 1 cliente real (suscripción activa de Appstle, 12 pedidos desde 2024) y su pedido recurrente #13776 del 2026-12-03, pagado. El 2026-11-30 ningún cliente ni pedido lo tenía, así que algo lo volvió a asignar. Se quitó el mismo día, sin agregar `acueducto-test` porque es una venta real. No se sabe qué lo asignó; José decidió dejarlo así y no preguntarlo a Borgatta (2026-12-14).
 
-### Clientes: 38 tags
+### Clientes: 37 tags
 
 | Tipo | Tags (clientes) |
 | --- | --- |
