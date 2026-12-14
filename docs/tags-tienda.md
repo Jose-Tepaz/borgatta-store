@@ -1,6 +1,6 @@
 # Tags de la tienda: inventario y limpieza
 
-Estado: limpieza ejecutada el 2026-11-30. El 2026-12-14 se quitaron los códigos ODI, a pedido de Borgatta, y un `asesor:Acueducto` que había reaparecido. Quedan preguntas abiertas para Borgatta.
+Estado: cerrado el 2026-12-14 (PRO-2527). La limpieza principal se hizo el 2026-11-30. El 2026-12-14 se quitaron los códigos ODI, a pedido de Borgatta, y un `asesor:Acueducto` que había reaparecido; `SCN` se corrigió a `SNC`. José cerró las preguntas abiertas: lo demás se deja como está.
 Última actualización: 2026-12-14.
 Fuente: consultas de solo lectura con `shopify store execute` contra `borgattastore.myshopify.com` el 2026-11-30 (ticket PRO-2527) y revisión del código del theme.
 Responsable: pendiente de confirmar.
@@ -29,11 +29,11 @@ Conteos del 2026-11-30 sobre todo el historial: 12.622 pedidos desde 2023-05-30 
 | Apps | `appstle_subscription_recurring_order` (1.043), `appstle_subscription_first_order` (651), `Joy assisted` (372), `Joy Referral` (47) |
 | Asesores | `asesor:CDMEX-002` (750), `asesor:CDMEX-001` (365), `asesor:CDMEX-05` (96), `asesor:CDMEX-03` (86), `asesor:CDMEX-02` (55), `asesor:CDMEX-08` (45), `asesor:GDL-01` (32), `asesor:CDMEX-01` (31), `asesor:CDMEX-06` (25), `asesor:CDMEX-07` (23), `asesor:GDL-00` (13), `asesor:GDL-03` (9), `asesor:MTY-01` (6), `asesor:MTY-02` (5), `asesor:MTY-001` (2) |
 | Eventos de Borgatta | `AMIC` (1.477), `ALTATECNICA` (4), `AMOP` (1) |
-| Interno de Borgatta | `SNC` (13): se conserva (José, 2026-12-14). |
+| Interno de Borgatta | `SNC` (13): suscripción no concretada. Se conserva (José, 2026-12-14). |
 
 Los 15 códigos de asesor de la tabla están confirmados por Borgatta (2026-12-14); ver [Asesores](#asesores). Los ODI se quitaron el 2026-12-14 y la lista de tags de pedidos quedó en 24.
 
-**Reapareció `asesor:Acueducto`:** el 2026-12-14 lo tenía 1 cliente real (suscripción activa de Appstle, 12 pedidos desde 2024) y su pedido recurrente #13776 del 2026-12-03, pagado. El 2026-11-30 ningún cliente ni pedido lo tenía, así que algo lo volvió a asignar. Se quitó el mismo día, sin agregar `acueducto-test` porque es una venta real. Falta saber qué lo asignó (pregunta 4).
+**Reapareció `asesor:Acueducto`:** el 2026-12-14 lo tenía 1 cliente real (suscripción activa de Appstle, 12 pedidos desde 2024) y su pedido recurrente #13776 del 2026-12-03, pagado. El 2026-11-30 ningún cliente ni pedido lo tenía, así que algo lo volvió a asignar. Se quitó el mismo día, sin agregar `acueducto-test` porque es una venta real. No se sabe qué lo asignó; José decidió dejarlo así y no preguntarlo a Borgatta (2026-12-14).
 
 ### Clientes: 38 tags
 
@@ -45,8 +45,9 @@ Los 15 códigos de asesor de la tabla están confirmados por Borgatta (2026-12-1
 | Shop y newsletter | `Login with Shop` (1.427), `Shop` (1.427), `newsletter` (33) |
 | Asesores | `asesor:CDMEX-002` (294), `asesor:CDMEX-001` (143), `asesor:CDMEX-05` (51), `asesor:CDMEX-03` (42), `asesor:CDMEX-01` (26), `asesor:CDMEX-02` (26), `asesor:CDMEX-08` (23), `asesor:GDL-01` (22), `asesor:CDMEX-06` (15), `asesor:CDMEX-07` (12), `asesor:GDL-03` (6), `asesor:MTY-01` (4), `asesor:GDL-00` (3), `asesor:MTY-02` (2), `asesor:MTY-001` (1) |
 | Eventos de Borgatta | `AMIC` (6) |
-| Interno de Borgatta | `SNC` (27): se conserva (José, 2026-12-14). |
-| En duda | `academy-member` (4), `cyber-monday-2026-testers` (2), `BON_esmeralda` (1), `esmeralda-email-send-again` (1), `SCN` (1), `VIP` (0) |
+| Interno de Borgatta | `SNC` (33 el 2026-12-14): suscripción no concretada. Se conserva (José, 2026-12-14). Incluye los 5 clientes que tenían `SCN`, ver [SCN](#scn). |
+| Se dejan como están | `academy-member` (4), `BON_esmeralda` (1), `esmeralda-email-send-again` (1), `VIP` (0): José decidió no tocarlos (2026-12-14). |
+| En duda | `cyber-monday-2026-testers` (2) |
 
 La lista de sugerencias de clientes todavía muestra los 85 tags borrados, aunque ningún cliente los tiene.
 
@@ -72,27 +73,34 @@ Respuesta de Borgatta del 2026-12-14, con un Excel de códigos y nombres. El Exc
 
 La referencia previa del equipo de Acueducto (2026-12-04) era la [lista de asesores en Airtable](https://airtable.com/appYA4rupLuHAuyXt/tblrOrLCUnZDG2TuD/viwXTrpyFNcdvEjrs?blocks=hide) junto con el Controlador de órdenes, donde sí aparecen los ODI.
 
+## SCN
+
+`SNC` es un tag interno de Borgatta: **suscripción no concretada**. José confirmó el 2026-12-14 que `SCN` es `SNC` mal escrito y pidió dejar solo `SNC`.
+
+El 2026-11-30 lo tenía 1 cliente; el 2026-12-14 ya eran 5, ninguno con `SNC`. Los 5 tienen el mismo perfil que los 28 clientes con `SNC`: suscripción de Appstle (activa o inactiva) y un nivel de Joy. Ningún pedido tiene `SCN`. Como sigue apareciendo, lo más probable es que alguien lo escriba a mano en lugar de `SNC`; no está confirmado.
+
+Corrección del 2026-12-14, autorizada por José: en los 5 clientes se agregó `SNC` y se quitó `SCN` (`tagsAdd` y `tagsRemove`). Se releyeron los 5 y tienen los tags esperados. Quedan 0 clientes con `SCN` y 33 con `SNC`. Si `SCN` reaparece, se corrige igual.
+
 ## Preguntas abiertas
 
 ### Para Borgatta
 
-Enviadas el 2026-12-04. El 2026-12-14 se respondieron la 2, la 3 y la parte de `SNC` de la 1.
+Enviadas el 2026-12-04. El 2026-12-14 Borgatta respondió la 2 y la 3, y José cerró las demás: ninguna queda pendiente.
 
-1. **SCN:** ¿`SCN` (1 cliente) es un error de `SNC`? `SNC` ya está respondida: es un tag interno de Borgatta y se conserva (José, 2026-12-14).
+1. ~~**SCN y SNC**~~: `SNC` es un tag interno de Borgatta (suscripción no concretada) y se conserva; `SCN` era un error de `SNC` y se corrigió (José, 2026-12-14). Ver [SCN](#scn).
 2. ~~**Códigos ODI**~~: respondida. Son asesores de odontología digital; se quitaron el 2026-12-14 (ver [Asesores](#asesores)).
 3. ~~**Asesores**~~: respondida. Los códigos parecidos son personas distintas y `GDL-00` es real (ver [Asesores](#asesores)).
-4. **Origen de los tags de asesor:** ¿quién o qué pone `asesor:*` en clientes y pedidos (Flow, una app o un portal)? Hace falta saberlo para que no vuelvan a aparecer asesores de prueba. Es más urgente desde el 2026-12-14: `asesor:Acueducto` volvió a aparecer en un cliente real después de la limpieza.
-5. **Academy:** ¿sigue vigente la función de Academy en la cuenta del cliente? Hoy solo 4 clientes tienen `academy-member`.
-6. **VIP:** ningún cliente tiene `VIP`, así que la colección "Miembros VIP" y los productos VIP quedan ocultos para todos. ¿Se retira la función?
-7. **Esmeralda:** ¿se pueden quitar `esmeralda-email-send-again` (1 cliente, usado por el segmento "Reenvio correo esmeralda") y `BON_esmeralda` (1 cliente, de 2024), junto con el segmento?
-8. **Joy:** hay 9.446 clientes en Esmeralda pero solo 3.609 con `joy_tag_member`. ¿Cuál se usa para contar miembros del programa?
-9. **Catálogo:** ¿`Refacciones` y `Refacciones y complementos` son la misma familia? ¿`Horquilla doblado con pin` es una familia o un producto?
-10. **Colecciones vacías:** "Descuentos", las tres de "Más vendidos", "Buen Fin", "Pinzas e instrumentos Buen Fin" y "Latapi - Rootmate - Borgatta" apuntan a tags que ya no existen. ¿Se eliminan o se reactivan?
+4. ~~**Origen de los tags de asesor**~~: no se sabe quién o qué pone `asesor:*`. José decidió dejarlo así y no preguntarlo a Borgatta (2026-12-14).
+5. ~~**Academy**~~: se deja como está (José, 2026-12-14). 4 clientes tienen `academy-member`.
+6. ~~**VIP**~~: se deja como está (José, 2026-12-14). Ningún cliente tiene `VIP`, así que la colección "Miembros VIP" y los productos VIP siguen ocultos para todos.
+7. ~~**Esmeralda**~~: se dejan como están `esmeralda-email-send-again`, `BON_esmeralda` y el segmento "Reenvio correo esmeralda" (José, 2026-12-14).
+8. ~~**Joy**~~: se deja como está (José, 2026-12-14). Hay 9.446 clientes en Esmeralda y 3.609 con `joy_tag_member`; no se definió cuál cuenta a los miembros.
+9. ~~**Catálogo**~~: se deja como está (José, 2026-12-14): no se unifican `Refacciones` y `Refacciones y complementos`, ni se cambia `Horquilla doblado con pin`.
+10. ~~**Colecciones vacías**~~: se dejan como están (José, 2026-12-14): "Descuentos", las tres de "Más vendidos", "Buen Fin", "Pinzas e instrumentos Buen Fin" y "Latapi - Rootmate - Borgatta".
 
 ### Internas (Acueducto)
 
 - `cyber-monday-2026-testers` se creó antes de la regla de `acueducto-test`. Lo usa el segmento de pruebas del descuento de Cyber Monday, que venció el 2026-12-01. Decidir si se quita ahora que la campaña cerró.
-- Averiguar qué volvió a poner `asesor:Acueducto` en un cliente después de la limpieza (pregunta 4) y revisar cada tanto que no reaparezca.
 - Volver a la lista estándar de scopes del CLI ([Acceso a la Admin API](acceso-admin-api.md)): desde el 2026-12-14 la sesión vuelve a tener `write_customers`, `write_orders` y `read_all_orders`.
 - Comprobar si las listas de sugerencias de clientes y productos se depuran solas.
 
@@ -171,7 +179,7 @@ Confirmado por José el 2026-11-30: `AMIC`, `ALTATECNICA` y `AMOP` son eventos d
 | `AMIC` | 494 | 2026-10-23 → 2026-11-08 | Pedidos web sin código de descuento y con productos comunes. En Plytix hay una lista "AMIC NOV 2026". Confirmar qué es AMIC y cómo se aplica el tag. Si es una campaña, sirve para el dashboard. |
 | `ALTATECNICA` | 4 | 2026-10-06 → 2026-10-12 | Ventas de POS. ¿Evento o distribuidor? |
 | `AMOP` | 1 | 2026-10-10 | Venta de POS. ¿Evento? |
-| `SNC` | 1 | 2026-10-14 | También en 27 clientes, todos con pedidos. Tag interno de Borgatta: se conserva (José, 2026-12-14). |
+| `SNC` | 1 | 2026-10-14 | También en 27 clientes, todos con pedidos. Tag interno de Borgatta (suscripción no concretada): se conserva (José, 2026-12-14). |
 | `ODI-000001`, `ODI-000002`, `ODI-000005`, `ODI-000006` | 0 | — | Mismos códigos que los `asesor:ODI-*`, pero sin prefijo. Odontología digital: se quitó el 2026-12-14, a pedido de Borgatta. |
 
 #### Operación (empaque, fraude, devoluciones): confirmar si algún proceso sigue vivo
@@ -227,8 +235,8 @@ Variantes de prueba sin prefijo `asesor:` y sin clientes: `aseor12345`, `Asesor 
 | `esmeralda-email-send-again` | 1 | Lo usa el segmento "Reenvio correo esmeralda". Envío puntual de 2025. Eliminar junto con el segmento si ya no se usa. |
 | `BON_esmeralda` | 1 | Bono Esmeralda de 2024. Confirmar y eliminar. |
 | `AMIC` | 6 | Clientes de 2025. Confirmar con lo de pedidos. |
-| `SNC` | 27 | Todos con pedidos. Tag interno de Borgatta: se conserva (José, 2026-12-14). |
-| `SCN` | 1 | Probable error de `SNC`. |
+| `SNC` | 27 | Todos con pedidos. Tag interno de Borgatta (suscripción no concretada): se conserva (José, 2026-12-14). |
+| `SCN` | 1 | Error de `SNC`; se corrigió a `SNC` el 2026-12-14. |
 | `ODI-000001`, `ODI-000002`, `ODI-000005`, `ODI-000006` | 1, 3, 2, 1 | Solo en 2024. Odontología digital: se quitó el 2026-12-14, a pedido de Borgatta. |
 
 #### Cuentas de prueba de Acueducto: excluir del dashboard
@@ -308,7 +316,7 @@ Verificación: se releyeron los 723 registros uno por uno y todos tienen los tag
 
 Las listas de sugerencias de **clientes y productos** siguen mostrando los tags borrados, aunque ningún registro los tiene. Shopify no ofrece una API para depurarlas. Volver a revisar si desaparecen solas; no afectan las métricas.
 
-Quedan en duda: `asesor:ODI-000001`, `asesor:ODI-000005`, `asesor:0D1-000001` (pedidos) y `academy-member`, `VIP`, `cyber-monday-2026-testers`, `esmeralda-email-send-again`, `BON_esmeralda`, `SNC`, `SCN` y los `ODI-*` (clientes). José confirmó después que `AMIC`, `ALTATECNICA` y `AMOP` son eventos de Borgatta y se conservan, también `AMIC` en el producto. El 2026-12-14 Borgatta pidió quitar los ODI (ver [Asesores](#asesores)).
+Quedan en duda: `asesor:ODI-000001`, `asesor:ODI-000005`, `asesor:0D1-000001` (pedidos) y `academy-member`, `VIP`, `cyber-monday-2026-testers`, `esmeralda-email-send-again`, `BON_esmeralda`, `SNC`, `SCN` y los `ODI-*` (clientes). José confirmó después que `AMIC`, `ALTATECNICA` y `AMOP` son eventos de Borgatta y se conservan, también `AMIC` en el producto. El 2026-12-14 Borgatta pidió quitar los ODI (ver [Asesores](#asesores)) y José cerró el resto (ver [Preguntas abiertas](#preguntas-abiertas)).
 
 **Para el dashboard:** excluir los pedidos con `acueducto-test` y los clientes con `acueducto-test`.
 
@@ -334,6 +342,8 @@ Autorizada por José el 2026-12-14, a pedido de Borgatta. Se hizo con el CLI (`t
 - 2026-12-04: respuesta del equipo de Acueducto: no hay lista oficial de asesores (referencia: Airtable y Controlador de órdenes); los `ODI-*` no están en el Airtable; `asesor:0D1-000001` sería un error de captura de `ODI-000001`; nadie sabe qué es `SNC`. Se pregunta a Borgatta.
 - 2026-12-14: respuesta de Borgatta: los códigos CDMEX, GDL y MTY son correctos (los parecidos son personas de zonas distintas); los ODI son asesores de odontología digital que ya no atienden la tienda y piden quitarlos. José indica que `SNC` es un tag interno de Borgatta y se conserva. Revisión de solo lectura: 12 tags ODI en 9 clientes y `asesor:Acueducto` de vuelta en 1 cliente y 1 pedido (#13776).
 - 2026-12-14: con autorización de José se quitaron los tags ODI de 25 pedidos y 9 clientes, y `asesor:Acueducto` del pedido #13776 y de su cliente (ver "Limpieza de ODI y asesor:Acueducto").
+- 2026-12-14: José cierra las preguntas abiertas. `SCN` es un error de `SNC` y solo debe quedar `SNC`. El origen de los tags de asesor, Academy, VIP, Esmeralda, Joy, las familias del catálogo y las colecciones vacías se dejan como están, sin preguntarlo a Borgatta. Revisión de solo lectura: `SCN` ya está en 5 clientes.
+- 2026-12-14: José explica que `SNC` significa "suscripción no concretada". Con su autorización, `SCN` se cambió por `SNC` en los 5 clientes. Ticket PRO-2527 cerrado.
 
 ## Referencias
 
