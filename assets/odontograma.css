@@ -437,6 +437,10 @@
   cursor: pointer;
 }
 
+.odo-carousel__thumb.is-active{
+  border-color: var(--odo-thumb-active);
+}
+
 .odo-carousel__thumb img{
   display: block;
   width: 100%;

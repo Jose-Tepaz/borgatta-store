@@ -2,8 +2,7 @@
  * Fotos de brackets pieza suelta (PRO-2367).
  * Markup: snippets/product-photo-carousel.liquid · Estilos: assets/odontograma.css
  *
- * No es un slider: nada se desliza. Cada clic o toque solo cambia qué fotos
- * se ven.
+ * No es un slider con arrastre: cada clic o toque cambia qué fotos se ven.
  *
  * Zoom al pasar el cursor, dentro del propio recuadro de la foto:
  *  - el punto de ampliación sigue al cursor;
@@ -16,8 +15,10 @@
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
  *    fila muestra 3 y la columna las demás. Al elegir una miniatura, la
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
- *    elegida entra por la derecha. La foto que salió pasa a ser siempre la
- *    primera miniatura.
+ *    elegida entra por la derecha. Las miniaturas son fijas y llevan borde
+ *    azul las fotos que se ven en la fila; tocar una con azul deshace el
+ *    último paso. La fila se desliza hacia la izquierda con una
+ *    animación corta (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -195,8 +196,11 @@
 
     // "shown": fotos a la vista (de izquierda a derecha). "side": fotos de la
     // columna (de arriba abajo). Los números son el data-odo-index de cada foto.
+    // "removed": fotos que salieron por la izquierda, en orden (la última en
+    // salir es la primera en volver).
     var shown = [];
     var side = [];
+    var removed = [];
 
     function indexOf(el) {
       return Number(el.getAttribute('data-odo-index'));
@@ -216,7 +220,8 @@
       thumbs.forEach(function (thumb) {
         var index = indexOf(thumb);
         var pos = side.indexOf(index);
-        var active = mode === 'single' && shown[0] === index;
+        // Un solo foto grande (móvil): la elegida. Escritorio: las que se ven en la fila.
+        var active = mode === 'single' ? shown[0] === index : mode === 'swap' && shown.indexOf(index) > -1;
         thumb.classList.toggle('is-side', pos > -1);
         thumb.style.order = pos > -1 ? pos : '';
         thumb.classList.toggle('is-active', active);
@@ -241,6 +246,7 @@
 
       shown = [];
       side = [];
+      removed = [];
       if (mode === 'swap') {
         shown = [0, 1, 2];
         for (var i = 3; i < frames.length; i++) {
@@ -250,6 +256,57 @@
         shown = [0];
       }
       render();
+    }
+
+    // Desliza la fila de fotos. dir = 1: las que se quedan avanzan un lugar a la
+    // izquierda, la que sale se va por el borde izquierdo y la nueva entra por
+    // la derecha. dir = -1: al revés (se deshace un paso). Las miniaturas no se
+    // mueven; solo cambia cuáles llevan el borde azul.
+    var SLIDE_MS = 350;
+
+    function slideRow(dir, before, outgoingFrame, outgoingLeft, entering) {
+      if (reduceMotion.matches) {
+        return;
+      }
+      var trackLeft = track.getBoundingClientRect().left;
+      var width = frames[shown[0]].getBoundingClientRect().width; // la que sale está oculta: se mide una visible
+      var step = width + parseFloat(window.getComputedStyle(track).columnGap || 0);
+      var ease = 'transform ' + SLIDE_MS + 'ms ease, opacity ' + SLIDE_MS + 'ms ease';
+
+      var ghost = outgoingFrame.cloneNode(true);
+      ghost.removeAttribute('data-odo-index');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.classList.remove('is-shown');
+      ghost.style.cssText = 'position:absolute;top:0;display:block;pointer-events:none;' +
+        'width:' + width + 'px;left:' + (outgoingLeft - trackLeft) + 'px;' +
+        'transition:' + ease + ';';
+      track.appendChild(ghost);
+
+      var moving = [];
+      shown.forEach(function (i) {
+        var frame = frames[i];
+        var dx = i === entering ? dir * step : before[i] - frame.getBoundingClientRect().left;
+        frame.style.transition = 'none';
+        frame.style.transform = 'translateX(' + dx + 'px)';
+        frame.style.opacity = i === entering ? '0' : '';
+        moving.push(frame);
+      });
+
+      track.getBoundingClientRect(); // fuerza el reflujo antes de animar
+      ghost.style.transform = 'translateX(' + (-dir * step) + 'px)';
+      ghost.style.opacity = '0';
+      moving.forEach(function (frame) {
+        frame.style.transition = ease;
+        frame.style.transform = '';
+        frame.style.opacity = '';
+      });
+
+      window.setTimeout(function () {
+        ghost.remove();
+        moving.forEach(function (frame) {
+          frame.style.transition = '';
+        });
+      }, SLIDE_MS + 50);
     }
 
     thumbs.forEach(function (thumb) {
@@ -263,20 +320,40 @@
         }
 
         if (mode === 'swap') {
-          // La primera foto de la fila sale por la izquierda, las otras se
-          // recorren y la elegida entra por la derecha. La que salió pasa a
-          // ser la primera miniatura y las demás bajan un lugar.
-          var outgoing = shown[0];
-          shown = shown.slice(1).concat(index);
-          side = [outgoing].concat(side.filter(function (i) {
-            return i !== index;
-          }));
-          render();
-          // La miniatura pulsada se oculta; el foco pasa a la primera.
-          var replacement = thumbFor(outgoing);
-          if (replacement) {
-            replacement.focus();
+          // Las miniaturas son fijas. Las que se ven en la fila llevan borde azul.
+          //  - Miniatura sin azul: su foto entra por la derecha y la primera de la
+          //    fila sale por la izquierda.
+          //  - Miniatura con azul: su foto sale por la derecha y vuelve la última
+          //    que había salido por la izquierda.
+          var before = {};
+          shown.forEach(function (i) {
+            before[i] = frames[i].getBoundingClientRect().left;
+          });
+          var dir;
+          var leaving;
+          var arriving = index;
+
+          if (shown.indexOf(index) > -1) {
+            if (!removed.length) {
+              return;
+            }
+            dir = -1;
+            leaving = index;
+            arriving = removed.pop();
+            shown = [arriving].concat(shown.filter(function (i) {
+              return i !== index;
+            }));
+          } else {
+            dir = 1;
+            leaving = shown[0];
+            removed.push(leaving);
+            shown = shown.slice(1).concat(index);
           }
+
+          var leavingFrame = frames[leaving];
+          var leavingLeft = before[leaving];
+          render();
+          slideRow(dir, before, leavingFrame, leavingLeft, arriving);
         }
       });
     });
