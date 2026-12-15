@@ -17,8 +17,7 @@
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
  *    elegida entra por la derecha. Las miniaturas son fijas y la elegida lleva
  *    borde azul. Cada miniatura posterior corre la fila un lugar (o más) hacia
- *    la izquierda; tocar la elegida corre la fila un lugar hacia la derecha (y el
- *    azul pasa a la miniatura anterior) hasta volver a las 3 primeras fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha, un lugar por toque (sin ella si el sistema pide reducir movimiento).
+ *    la izquierda; tocar la elegida la quita y devuelve la fila a las 3 primeras fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -340,19 +339,16 @@
         if (mode === 'swap') {
           // Las miniaturas son fijas. La fila muestra 3 fotos seguidas que
           // terminan en la miniatura elegida. Una miniatura posterior corre la
-          // fila hacia la izquierda; tocar la elegida la hace retroceder un lugar
-          // hacia la derecha (y la elegida pasa a ser la miniatura anterior),
-          // así hasta volver a las 3 primeras fotos.
+          // fila hacia la izquierda; una miniatura anterior la regresa hasta ella.
+          // Tocar la elegida (quitarla) devuelve la fila a las 3 primeras fotos,
+          // deslizándola hacia la derecha.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
           });
           var oldShown = shown.slice();
           var oldEnd = oldShown[oldShown.length - 1];
-          var end = marked === index ? index - 1 : index;
-          if (end < 2) {
-            end = 2;
-          }
+          var end = marked === index ? 2 : index;
           marked = end === 2 ? null : end;
           shown = [end - 2, end - 1, end];
           render();
