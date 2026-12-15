@@ -19,7 +19,8 @@
  *    borde azul. Cada miniatura posterior corre la fila un lugar (o más) hacia
  *    la izquierda; tocar la elegida la quita y devuelve la fila a las 3 primeras fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
- *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
+ *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active). También se
+ *    puede deslizar el dedo sobre la foto a la izquierda o a la derecha.
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
  *
  * No toca ProductGallery ni nada de theme.js.
@@ -356,6 +357,41 @@
         }
       });
     });
+
+    // Móvil y tablet: deslizar el dedo sobre la foto a la izquierda pasa a la
+    // siguiente; a la derecha, a la anterior (se detiene en la primera y la última).
+    var touchStart = null;
+
+    track.addEventListener('touchstart', function (event) {
+      var touch = event.touches[0];
+      touchStart = event.touches.length === 1 && mode === 'single' ?
+        { x: touch.clientX, y: touch.clientY } : null;
+    }, { passive: true });
+
+    track.addEventListener('touchend', function (event) {
+      if (!touchStart || mode !== 'single') {
+        return;
+      }
+      var touch = event.changedTouches[0];
+      var dx = touch.clientX - touchStart.x;
+      var dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) {
+        return;
+      }
+
+      var current = shown[0];
+      var target = Math.max(0, Math.min(frames.length - 1, current + (dx < 0 ? 1 : -1)));
+      if (target === current) {
+        return;
+      }
+      var before = {};
+      before[current] = frames[current].getBoundingClientRect().left;
+      var oldShown = shown.slice();
+      shown = [target];
+      render();
+      slideBy(before, oldShown, dx < 0 ? 1 : -1);
+    }, { passive: true });
 
     syncMode();
     if (desktop.addEventListener) {

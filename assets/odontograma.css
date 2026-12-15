@@ -541,6 +541,10 @@
   }
 
   /* Modo "una foto" (ver odontograma-carousel.js): solo se ve la elegida */
+  .odo-carousel.is-single .odo-carousel__track{
+    touch-action: pan-y;
+  }
+
   .odo-carousel.is-single .odo-carousel__frame:not(.is-shown){
     display: none;
   }
