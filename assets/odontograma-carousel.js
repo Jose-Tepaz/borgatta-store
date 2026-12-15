@@ -335,11 +335,12 @@
         return;
       }
       var trackLeft = track.getBoundingClientRect().left;
-      // Cambio suave: la fila vieja se desvanece desplazándose un poco hacia la
-      // izquierda y la nueva aparece desde la derecha, sin recorrer todo el ancho.
-      var distance = 70;
-      var turnMs = 550;
-      var ease = 'transform ' + turnMs + 'ms ease-in-out, opacity ' + turnMs + 'ms ease-in-out';
+      // Slide sin fundido: la fila vieja sale hacia la izquierda y la nueva entra
+      // desde la derecha, ambas con opacidad completa.
+      var distance = track.getBoundingClientRect().width +
+        parseFloat(window.getComputedStyle(track).columnGap || 0);
+      var turnMs = 450;
+      var ease = 'transform ' + turnMs + 'ms ease-in-out';
 
       var ghosts = oldShown.map(function (i) {
         var ghost = frames[i].cloneNode(true);
@@ -357,19 +358,16 @@
         var frame = frames[i];
         frame.style.transition = 'none';
         frame.style.transform = 'translateX(' + distance + 'px)';
-        frame.style.opacity = '0';
       });
 
       track.getBoundingClientRect(); // fuerza el reflujo antes de animar
       ghosts.forEach(function (ghost) {
         ghost.style.transform = 'translateX(' + -distance + 'px)';
-        ghost.style.opacity = '0';
       });
       shown.forEach(function (i) {
         var frame = frames[i];
         frame.style.transition = ease;
         frame.style.transform = '';
-        frame.style.opacity = '';
       });
 
       window.setTimeout(function () {
