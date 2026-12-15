@@ -18,7 +18,7 @@
  *    elegida entra por la derecha. Las miniaturas son fijas y la elegida lleva
  *    borde azul. Cada miniatura posterior corre la fila un lugar (o más) hacia
  *    la izquierda; tocar la elegida la quita y la fila vuelve a las 3 primeras
- *    fotos. Animación corta, siempre hacia la izquierda (sin ella si el sistema pide reducir movimiento).
+ *    fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -326,17 +326,17 @@
       }, SLIDE_MS + 50);
     }
 
-    // Cambio de "página": toda la fila sale hacia la izquierda y la nueva fila
-    // entra desde la derecha. Se usa cuando la fila tiene que retroceder (tocar
-    // una miniatura anterior o quitar la elegida), para que el movimiento sea
-    // siempre hacia la izquierda.
+    // Retroceso: toda la fila sale hacia la derecha y la nueva fila entra desde
+    // la izquierda. Se usa cuando la fila tiene que volver atrás (tocar una
+    // miniatura anterior o quitar la elegida). Al avanzar el movimiento es hacia
+    // la izquierda; al regresar, hacia la derecha.
     function pageTurn(oldShown, before) {
       if (reduceMotion.matches) {
         return;
       }
       var trackLeft = track.getBoundingClientRect().left;
-      // Slide sin fundido: la fila vieja sale hacia la izquierda y la nueva entra
-      // desde la derecha, ambas con opacidad completa.
+      // Slide sin fundido: la fila vieja sale hacia la derecha y la nueva entra
+      // desde la izquierda, ambas con opacidad completa.
       var distance = track.getBoundingClientRect().width +
         parseFloat(window.getComputedStyle(track).columnGap || 0);
       var turnMs = 650;
@@ -357,12 +357,12 @@
       shown.forEach(function (i) {
         var frame = frames[i];
         frame.style.transition = 'none';
-        frame.style.transform = 'translateX(' + distance + 'px)';
+        frame.style.transform = 'translateX(' + -distance + 'px)';
       });
 
       track.getBoundingClientRect(); // fuerza el reflujo antes de animar
       ghosts.forEach(function (ghost) {
-        ghost.style.transform = 'translateX(' + -distance + 'px)';
+        ghost.style.transform = 'translateX(' + distance + 'px)';
       });
       shown.forEach(function (i) {
         var frame = frames[i];
