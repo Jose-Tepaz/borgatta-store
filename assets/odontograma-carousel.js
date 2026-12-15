@@ -17,8 +17,8 @@
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
  *    elegida entra por la derecha. Las miniaturas son fijas y la elegida lleva
  *    borde azul. Cada miniatura posterior corre la fila un lugar (o más) hacia
- *    la izquierda; tocar la elegida la quita y la fila vuelve a las 3 primeras
- *    fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha (sin ella si el sistema pide reducir movimiento).
+ *    la izquierda; tocar la elegida corre la fila un lugar hacia la derecha (y el
+ *    azul pasa a la miniatura anterior) hasta volver a las 3 primeras fotos. Animación corta: al avanzar va hacia la izquierda y al regresar hacia la derecha, un lugar por toque (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -268,9 +268,10 @@
       render();
     }
 
-    // Corre la fila "steps" lugares hacia la izquierda: las fotos que salen se
-    // van hacia la izquierda y se desvanecen, las que se quedan se corren y las
-    // nuevas entran por la derecha. Las miniaturas no se mueven.
+    // Corre la fila "steps" lugares (positivo: hacia la izquierda, al avanzar;
+    // negativo: hacia la derecha, al regresar). Las fotos que salen se van en esa
+    // dirección y se desvanecen, las que se quedan se corren y las nuevas entran
+    // por el lado contrario. Las miniaturas no se mueven.
     var SLIDE_MS = 350;
 
     function slideBy(before, oldShown, steps) {
@@ -326,60 +327,6 @@
       }, SLIDE_MS + 50);
     }
 
-    // Retroceso: toda la fila sale hacia la derecha y la nueva fila entra desde
-    // la izquierda. Se usa cuando la fila tiene que volver atrás (tocar una
-    // miniatura anterior o quitar la elegida). Al avanzar el movimiento es hacia
-    // la izquierda; al regresar, hacia la derecha.
-    function pageTurn(oldShown, before) {
-      if (reduceMotion.matches) {
-        return;
-      }
-      var trackLeft = track.getBoundingClientRect().left;
-      // Slide sin fundido: la fila vieja sale hacia la derecha y la nueva entra
-      // desde la izquierda, ambas con opacidad completa.
-      var distance = track.getBoundingClientRect().width +
-        parseFloat(window.getComputedStyle(track).columnGap || 0);
-      var turnMs = 650;
-      var ease = 'transform ' + turnMs + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)';
-
-      var ghosts = oldShown.map(function (i) {
-        var ghost = frames[i].cloneNode(true);
-        ghost.removeAttribute('data-odo-index');
-        ghost.setAttribute('aria-hidden', 'true');
-        ghost.classList.remove('is-shown');
-        ghost.style.cssText = 'position:absolute;top:0;display:block;pointer-events:none;' +
-          'width:' + frames[shown[0]].getBoundingClientRect().width + 'px;' +
-          'left:' + (before[i] - trackLeft) + 'px;transition:' + ease + ';';
-        track.appendChild(ghost);
-        return ghost;
-      });
-
-      shown.forEach(function (i) {
-        var frame = frames[i];
-        frame.style.transition = 'none';
-        frame.style.transform = 'translateX(' + -distance + 'px)';
-      });
-
-      track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      ghosts.forEach(function (ghost) {
-        ghost.style.transform = 'translateX(' + distance + 'px)';
-      });
-      shown.forEach(function (i) {
-        var frame = frames[i];
-        frame.style.transition = ease;
-        frame.style.transform = '';
-      });
-
-      window.setTimeout(function () {
-        ghosts.forEach(function (ghost) {
-          ghost.remove();
-        });
-        shown.forEach(function (i) {
-          frames[i].style.transition = '';
-        });
-      }, turnMs + 50);
-    }
-
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var index = indexOf(thumb);
@@ -392,25 +339,24 @@
 
         if (mode === 'swap') {
           // Las miniaturas son fijas. La fila muestra 3 fotos seguidas que
-          // terminan en la miniatura elegida; cada miniatura posterior corre la
-          // fila hacia la izquierda (una o más fotos). Tocar la elegida, o una
-          // anterior, hace retroceder la fila con un cambio de "página" que
-          // también sale hacia la izquierda.
+          // terminan en la miniatura elegida. Una miniatura posterior corre la
+          // fila hacia la izquierda; tocar la elegida la hace retroceder un lugar
+          // hacia la derecha (y la elegida pasa a ser la miniatura anterior),
+          // así hasta volver a las 3 primeras fotos.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
           });
           var oldShown = shown.slice();
           var oldEnd = oldShown[oldShown.length - 1];
-          var end = marked === index ? 2 : index;
+          var end = marked === index ? index - 1 : index;
+          if (end < 2) {
+            end = 2;
+          }
           marked = end === 2 ? null : end;
           shown = [end - 2, end - 1, end];
           render();
-          if (end > oldEnd) {
-            slideBy(before, oldShown, Math.min(end - oldEnd, 3));
-          } else {
-            pageTurn(oldShown, before);
-          }
+          slideBy(before, oldShown, Math.max(-3, Math.min(3, end - oldEnd)));
         }
       });
     });
