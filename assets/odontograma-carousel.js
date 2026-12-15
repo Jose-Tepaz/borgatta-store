@@ -17,7 +17,7 @@
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
  *    elegida entra por la derecha. Las miniaturas son fijas y solo la última
  *    elegida lleva borde azul (o ninguna); tocar una cuya foto ya se ve
- *    deshace un paso. La fila se desliza hacia la izquierda con una
+ *    la saca y devuelve la última que salió. La fila siempre se desliza hacia la izquierda con una
  *    animación corta (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
@@ -262,13 +262,13 @@
       render();
     }
 
-    // Desliza la fila de fotos. dir = 1: las que se quedan avanzan un lugar a la
-    // izquierda, la que sale se va por el borde izquierdo y la nueva entra por
-    // la derecha. dir = -1: al revés (se deshace un paso). Las miniaturas no se
-    // mueven; solo cambia cuáles llevan el borde azul.
+    // Desliza la fila de fotos siempre hacia la izquierda: las que se quedan se
+    // corren hacia la izquierda, la que sale se va hacia la izquierda y se
+    // desvanece, y la nueva entra por la derecha. Las miniaturas no se mueven;
+    // solo cambia cuál lleva el borde azul.
     var SLIDE_MS = 350;
 
-    function slideRow(dir, before, outgoingFrame, outgoingLeft, entering) {
+    function slideRow(before, outgoingFrame, outgoingLeft, entering) {
       if (reduceMotion.matches) {
         return;
       }
@@ -289,7 +289,7 @@
       var moving = [];
       shown.forEach(function (i) {
         var frame = frames[i];
-        var dx = i === entering ? dir * step : before[i] - frame.getBoundingClientRect().left;
+        var dx = i === entering ? step : before[i] - frame.getBoundingClientRect().left;
         frame.style.transition = 'none';
         frame.style.transform = 'translateX(' + dx + 'px)';
         frame.style.opacity = i === entering ? '0' : '';
@@ -297,7 +297,7 @@
       });
 
       track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      ghost.style.transform = 'translateX(' + (-dir * step) + 'px)';
+      ghost.style.transform = 'translateX(' + -step + 'px)';
       ghost.style.opacity = '0';
       moving.forEach(function (frame) {
         frame.style.transition = ease;
@@ -327,13 +327,13 @@
           // Las miniaturas son fijas y solo una lleva borde azul: la última elegida.
           //  - Miniatura cuya foto no está en la fila: entra por la derecha y la
           //    primera de la fila sale por la izquierda; queda en azul.
-          //  - Miniatura cuya foto ya está en la fila: sale por la derecha y vuelve
-          //    la última que había salido por la izquierda; ninguna queda en azul.
+          //  - Miniatura cuya foto ya está en la fila: esa foto sale hacia la
+          //    izquierda, las de su derecha se corren y vuelve por la derecha la
+          //    última que había salido; ninguna queda en azul.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
           });
-          var dir;
           var leaving;
           var arriving = index;
 
@@ -341,15 +341,13 @@
             if (!removed.length) {
               return;
             }
-            dir = -1;
             leaving = index;
             marked = null;
             arriving = removed.pop();
-            shown = [arriving].concat(shown.filter(function (i) {
+            shown = shown.filter(function (i) {
               return i !== index;
-            }));
+            }).concat(arriving);
           } else {
-            dir = 1;
             leaving = shown[0];
             marked = index;
             removed.push(leaving);
@@ -359,7 +357,7 @@
           var leavingFrame = frames[leaving];
           var leavingLeft = before[leaving];
           render();
-          slideRow(dir, before, leavingFrame, leavingLeft, arriving);
+          slideRow(before, leavingFrame, leavingLeft, arriving);
         }
       });
     });
