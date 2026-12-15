@@ -252,67 +252,6 @@
       render();
     }
 
-    // Anima el recorrido: las fotos que se quedan se mueven desde su lugar
-    // anterior y la que entra llega desde la derecha.
-    function slideIn(before) {
-      if (reduceMotion.matches) {
-        return;
-      }
-      var entering = shown[shown.length - 1];
-      var step = frames[shown[0]].getBoundingClientRect().width +
-        parseFloat(window.getComputedStyle(track).columnGap || 0);
-
-      shown.forEach(function (i) {
-        var frame = frames[i];
-        var dx = i === entering ? step : before[i] - frame.getBoundingClientRect().left;
-        frame.style.transition = 'none';
-        frame.style.transform = 'translateX(' + dx + 'px)';
-        frame.style.opacity = i === entering ? '0' : '';
-      });
-
-      track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      shown.forEach(function (i) {
-        var frame = frames[i];
-        frame.style.transition = 'transform .3s ease, opacity .3s ease';
-        frame.style.transform = '';
-        frame.style.opacity = '';
-      });
-      window.setTimeout(function () {
-        shown.forEach(function (i) {
-          frames[i].style.transition = '';
-        });
-      }, 350);
-    }
-
-    // La foto que sale se desliza hacia la izquierda y se achica hasta caer
-    // en la primera miniatura.
-    function flyToThumb(from, source, target) {
-      if (reduceMotion.matches || !source || !target) {
-        return;
-      }
-      var to = target.getBoundingClientRect();
-      var ghost = document.createElement('img');
-      ghost.src = source.currentSrc || source.src;
-      ghost.alt = '';
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.style.cssText = 'position:fixed;z-index:50;margin:0;pointer-events:none;object-fit:cover;' +
-        'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px;' +
-        'transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease,opacity .3s ease;';
-      target.style.opacity = '0';
-      document.body.appendChild(ghost);
-
-      ghost.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      ghost.style.left = to.left + 'px';
-      ghost.style.top = to.top + 'px';
-      ghost.style.width = to.width + 'px';
-      ghost.style.height = to.height + 'px';
-
-      window.setTimeout(function () {
-        target.style.opacity = '';
-        ghost.remove();
-      }, 330);
-    }
-
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var index = indexOf(thumb);
@@ -327,20 +266,12 @@
           // La primera foto de la fila sale por la izquierda, las otras se
           // recorren y la elegida entra por la derecha. La que salió pasa a
           // ser la primera miniatura y las demás bajan un lugar.
-          var before = {};
-          shown.forEach(function (i) {
-            before[i] = frames[i].getBoundingClientRect().left;
-          });
           var outgoing = shown[0];
-          var outgoingImg = frames[outgoing].querySelector('.odo-carousel__img');
-          var outgoingRect = outgoingImg.getBoundingClientRect();
           shown = shown.slice(1).concat(index);
           side = [outgoing].concat(side.filter(function (i) {
             return i !== index;
           }));
           render();
-          slideIn(before);
-          flyToThumb(outgoingRect, outgoingImg, thumbFor(outgoing));
           // La miniatura pulsada se oculta; el foco pasa a la primera.
           var replacement = thumbFor(outgoing);
           if (replacement) {
