@@ -15,10 +15,10 @@
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
  *    fila muestra 3 y la columna las demás. Al elegir una miniatura, la
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
- *    elegida entra por la derecha. Las miniaturas son fijas y funcionan como un
- *    selector: una u otra (borde azul) o ninguna. Tocar la elegida la quita y
- *    la fila vuelve a las 3 primeras fotos. Animación corta, siempre hacia la
- *    izquierda (sin ella si el sistema pide reducir movimiento).
+ *    elegida entra por la derecha. Las miniaturas son fijas y la elegida lleva
+ *    borde azul. Cada miniatura posterior corre la fila un lugar (o más) hacia
+ *    la izquierda; tocar la elegida la quita y la fila vuelve a las 3 primeras
+ *    fotos. Animación corta, siempre hacia la izquierda (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -197,8 +197,8 @@
     // "shown": fotos a la vista (de izquierda a derecha). "side": fotos de la
     // columna (de arriba abajo). Los números son el data-odo-index de cada foto.
     // "marked": la miniatura elegida en escritorio (con borde azul), o null si
-    // ninguna. Sin elegir, la fila muestra las 3 primeras fotos; con una elegida,
-    // muestra las fotos 2 y 3 y la elegida.
+    // ninguna. La fila siempre muestra 3 fotos seguidas que terminan en la
+    // elegida (sin elegir, las 3 primeras).
     var shown = [];
     var side = [];
     var marked = null;
@@ -259,60 +259,68 @@
       render();
     }
 
-    // Desliza la fila de fotos hacia la izquierda: las que se quedan se corren,
-    // la que sale se va hacia la izquierda y se desvanece, y la nueva entra por
-    // la derecha. Las miniaturas no se
-    // mueven; solo cambia cuál lleva el borde azul.
+    // Corre la fila "steps" lugares hacia la izquierda: las fotos que salen se
+    // van hacia la izquierda y se desvanecen, las que se quedan se corren y las
+    // nuevas entran por la derecha. Las miniaturas no se mueven.
     var SLIDE_MS = 350;
 
-    function slideRow(before, outgoingFrame, outgoingLeft, entering) {
+    function slideBy(before, oldShown, steps) {
       if (reduceMotion.matches) {
         return;
       }
       var trackLeft = track.getBoundingClientRect().left;
-      var width = frames[shown[0]].getBoundingClientRect().width; // la que sale está oculta: se mide una visible
-      var step = width + parseFloat(window.getComputedStyle(track).columnGap || 0);
+      var width = frames[shown[0]].getBoundingClientRect().width;
+      var distance = steps * (width + parseFloat(window.getComputedStyle(track).columnGap || 0));
       var ease = 'transform ' + SLIDE_MS + 'ms ease, opacity ' + SLIDE_MS + 'ms ease';
 
-      var ghost = outgoingFrame.cloneNode(true);
-      ghost.removeAttribute('data-odo-index');
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.classList.remove('is-shown');
-      ghost.style.cssText = 'position:absolute;top:0;display:block;pointer-events:none;' +
-        'width:' + width + 'px;left:' + (outgoingLeft - trackLeft) + 'px;' +
-        'transition:' + ease + ';';
-      track.appendChild(ghost);
+      var ghosts = oldShown.filter(function (i) {
+        return shown.indexOf(i) === -1;
+      }).map(function (i) {
+        var ghost = frames[i].cloneNode(true);
+        ghost.removeAttribute('data-odo-index');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.classList.remove('is-shown');
+        ghost.style.cssText = 'position:absolute;top:0;display:block;pointer-events:none;' +
+          'width:' + width + 'px;left:' + (before[i] - trackLeft) + 'px;transition:' + ease + ';';
+        track.appendChild(ghost);
+        return ghost;
+      });
 
-      var moving = [];
       shown.forEach(function (i) {
         var frame = frames[i];
-        var dx = i === entering ? step : before[i] - frame.getBoundingClientRect().left;
+        var entering = oldShown.indexOf(i) === -1;
+        var dx = entering ? distance : before[i] - frame.getBoundingClientRect().left;
         frame.style.transition = 'none';
         frame.style.transform = 'translateX(' + dx + 'px)';
-        frame.style.opacity = i === entering ? '0' : '';
-        moving.push(frame);
+        frame.style.opacity = entering ? '0' : '';
       });
 
       track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      ghost.style.transform = 'translateX(' + -step + 'px)';
-      ghost.style.opacity = '0';
-      moving.forEach(function (frame) {
+      ghosts.forEach(function (ghost) {
+        ghost.style.transform = 'translateX(' + -distance + 'px)';
+        ghost.style.opacity = '0';
+      });
+      shown.forEach(function (i) {
+        var frame = frames[i];
         frame.style.transition = ease;
         frame.style.transform = '';
         frame.style.opacity = '';
       });
 
       window.setTimeout(function () {
-        ghost.remove();
-        moving.forEach(function (frame) {
-          frame.style.transition = '';
+        ghosts.forEach(function (ghost) {
+          ghost.remove();
+        });
+        shown.forEach(function (i) {
+          frames[i].style.transition = '';
         });
       }, SLIDE_MS + 50);
     }
 
     // Cambio de "página": toda la fila sale hacia la izquierda y la nueva fila
-    // entra desde la derecha. Se usa al cambiar de miniatura o al quitar la
-    // elegida, para que el movimiento sea siempre hacia la izquierda.
+    // entra desde la derecha. Se usa cuando la fila tiene que retroceder (tocar
+    // una miniatura anterior o quitar la elegida), para que el movimiento sea
+    // siempre hacia la izquierda.
     function pageTurn(oldShown, before) {
       if (reduceMotion.matches) {
         return;
@@ -374,28 +382,23 @@
         }
 
         if (mode === 'swap') {
-          // Las miniaturas son fijas y funcionan como un selector: una u otra, o
-          // ninguna (borde azul en la elegida).
-          //  - Ninguna elegida -> elegir una: la primera foto sale por la
-          //    izquierda y la elegida entra por la derecha.
-          //  - Elegir otra, o tocar la ya elegida (la fila vuelve a las 3 primeras):
-          //    la fila entera sale hacia la izquierda y entra la nueva por la
-          //    derecha.
+          // Las miniaturas son fijas. La fila muestra 3 fotos seguidas que
+          // terminan en la miniatura elegida; cada miniatura posterior corre la
+          // fila hacia la izquierda (una o más fotos). Tocar la elegida, o una
+          // anterior, hace retroceder la fila con un cambio de "página" que
+          // también sale hacia la izquierda.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
           });
-          var previous = marked;
           var oldShown = shown.slice();
-          marked = marked === index ? null : index;
-          shown = marked === null ? [0, 1, 2] : [1, 2, marked];
-
-          var leaving = previous === null ? oldShown[0] : oldShown[oldShown.length - 1];
-          var leavingFrame = frames[leaving];
-          var leavingLeft = before[leaving];
+          var oldEnd = oldShown[oldShown.length - 1];
+          var end = marked === index ? 2 : index;
+          marked = end === 2 ? null : end;
+          shown = [end - 2, end - 1, end];
           render();
-          if (previous === null) {
-            slideRow(before, leavingFrame, leavingLeft, marked);
+          if (end > oldEnd) {
+            slideBy(before, oldShown, Math.min(end - oldEnd, 3));
           } else {
             pageTurn(oldShown, before);
           }
