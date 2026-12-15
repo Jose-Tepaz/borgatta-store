@@ -284,6 +284,35 @@
       }, 350);
     }
 
+    // La foto que sale se desliza hacia la izquierda y se achica hasta caer
+    // en la miniatura que ocupa su lugar.
+    function flyToThumb(from, source, target) {
+      if (reduceMotion.matches || !source || !target) {
+        return;
+      }
+      var to = target.getBoundingClientRect();
+      var ghost = document.createElement('img');
+      ghost.src = source.currentSrc || source.src;
+      ghost.alt = '';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.style.cssText = 'position:fixed;z-index:50;margin:0;pointer-events:none;object-fit:cover;' +
+        'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px;' +
+        'transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease,opacity .3s ease;';
+      target.style.visibility = 'hidden';
+      document.body.appendChild(ghost);
+
+      ghost.getBoundingClientRect(); // fuerza el reflujo antes de animar
+      ghost.style.left = to.left + 'px';
+      ghost.style.top = to.top + 'px';
+      ghost.style.width = to.width + 'px';
+      ghost.style.height = to.height + 'px';
+
+      window.setTimeout(function () {
+        target.style.visibility = '';
+        ghost.remove();
+      }, 330);
+    }
+
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var index = indexOf(thumb);
@@ -303,10 +332,13 @@
             before[i] = frames[i].getBoundingClientRect().left;
           });
           var outgoing = shown[0];
+          var outgoingImg = frames[outgoing].querySelector('.odo-carousel__img');
+          var outgoingRect = outgoingImg.getBoundingClientRect();
           shown = shown.slice(1).concat(index);
           side[side.indexOf(index)] = outgoing;
           render();
           slideIn(before);
+          flyToThumb(outgoingRect, outgoingImg, thumbFor(outgoing));
           // La miniatura pulsada se oculta; el foco pasa a la que ocupa su lugar.
           var replacement = thumbFor(outgoing);
           if (replacement) {
