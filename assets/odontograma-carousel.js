@@ -12,8 +12,9 @@
  *
  * Miniaturas (si hay más de una foto):
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
- *    fila muestra 3 y la columna las demás. Al elegir una miniatura, esa foto
- *    entra en el último lugar de la fila y la que salía ocupa el lugar de la
+ *    fila muestra 3 y la columna las demás. Al elegir una miniatura, la
+ *    primera foto de la fila sale por la izquierda, las otras se recorren y la
+ *    elegida entra por la derecha. La foto que salió ocupa el lugar de la
  *    miniatura, así que las miniaturas no se reacomodan.
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
@@ -25,6 +26,7 @@
   'use strict';
 
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function setupFrame(frame) {
     var img = frame.querySelector('.odo-carousel__img');
@@ -137,6 +139,38 @@
       render();
     }
 
+    // Anima el recorrido: las fotos que se quedan se mueven desde su lugar
+    // anterior y la que entra llega desde la derecha.
+    function slideIn(before) {
+      if (reduceMotion.matches) {
+        return;
+      }
+      var entering = shown[shown.length - 1];
+      var step = frames[shown[0]].getBoundingClientRect().width +
+        parseFloat(window.getComputedStyle(track).columnGap || 0);
+
+      shown.forEach(function (i) {
+        var frame = frames[i];
+        var dx = i === entering ? step : before[i] - frame.getBoundingClientRect().left;
+        frame.style.transition = 'none';
+        frame.style.transform = 'translateX(' + dx + 'px)';
+        frame.style.opacity = i === entering ? '0' : '';
+      });
+
+      track.getBoundingClientRect(); // fuerza el reflujo antes de animar
+      shown.forEach(function (i) {
+        var frame = frames[i];
+        frame.style.transition = 'transform .3s ease, opacity .3s ease';
+        frame.style.transform = '';
+        frame.style.opacity = '';
+      });
+      window.setTimeout(function () {
+        shown.forEach(function (i) {
+          frames[i].style.transition = '';
+        });
+      }, 350);
+    }
+
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var index = indexOf(thumb);
@@ -148,12 +182,18 @@
         }
 
         if (mode === 'swap') {
-          // La foto elegida entra en el último lugar de la fila y la que salía
-          // toma el lugar de esta miniatura.
-          var outgoing = shown[shown.length - 1];
-          shown[shown.length - 1] = index;
+          // La primera foto de la fila sale por la izquierda, las otras se
+          // recorren y la elegida entra por la derecha. La que salió toma el
+          // lugar de esta miniatura.
+          var before = {};
+          shown.forEach(function (i) {
+            before[i] = frames[i].getBoundingClientRect().left;
+          });
+          var outgoing = shown[0];
+          shown = shown.slice(1).concat(index);
           side[side.indexOf(index)] = outgoing;
           render();
+          slideIn(before);
           // La miniatura pulsada se oculta; el foco pasa a la que ocupa su lugar.
           var replacement = thumbFor(outgoing);
           if (replacement) {
