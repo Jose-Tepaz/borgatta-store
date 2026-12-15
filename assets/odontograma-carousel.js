@@ -96,7 +96,7 @@
         go(1);
       } else if (event.key === 'Tab') {
         // El foco se queda dentro del visor.
-        var buttons = box.querySelectorAll('button');
+        var buttons = box.querySelectorAll('button:not(:disabled)');
         var first = buttons[0];
         var last = buttons[buttons.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -109,15 +109,26 @@
       }
     }
 
-    track.addEventListener('scroll', function () {
-      if (current) {
-        current.textContent = index() + 1;
-      }
-    }, { passive: true });
-
-    box.querySelector('.odo-lightbox__close').addEventListener('click', close);
     var prev = box.querySelector('.odo-lightbox__prev');
     var next = box.querySelector('.odo-lightbox__next');
+
+    // En la primera y la última foto, la flecha correspondiente queda deshabilitada.
+    function sync() {
+      var i = index();
+      if (current) {
+        current.textContent = i + 1;
+      }
+      if (prev) {
+        prev.disabled = i <= 0;
+      }
+      if (next) {
+        next.disabled = i >= frames.length - 1;
+      }
+    }
+
+    track.addEventListener('scroll', sync, { passive: true });
+
+    box.querySelector('.odo-lightbox__close').addEventListener('click', close);
     if (prev) {
       prev.addEventListener('click', function () { go(-1); });
     }
@@ -125,9 +136,7 @@
       next.addEventListener('click', function () { go(1); });
     }
 
-    if (current) {
-      current.textContent = startIndex + 1;
-    }
+    sync();
     document.addEventListener('keydown', onKey);
     box.querySelector('.odo-lightbox__close').focus({ preventScroll: true });
   }
@@ -326,9 +335,11 @@
         return;
       }
       var trackLeft = track.getBoundingClientRect().left;
-      var distance = track.getBoundingClientRect().width +
-        parseFloat(window.getComputedStyle(track).columnGap || 0);
-      var ease = 'transform ' + SLIDE_MS + 'ms ease, opacity ' + SLIDE_MS + 'ms ease';
+      // Cambio suave: la fila vieja se desvanece desplazándose un poco hacia la
+      // izquierda y la nueva aparece desde la derecha, sin recorrer todo el ancho.
+      var distance = 70;
+      var turnMs = 550;
+      var ease = 'transform ' + turnMs + 'ms ease-in-out, opacity ' + turnMs + 'ms ease-in-out';
 
       var ghosts = oldShown.map(function (i) {
         var ghost = frames[i].cloneNode(true);
@@ -368,7 +379,7 @@
         shown.forEach(function (i) {
           frames[i].style.transition = '';
         });
-      }, SLIDE_MS + 50);
+      }, turnMs + 50);
     }
 
     thumbs.forEach(function (thumb) {
