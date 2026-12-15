@@ -15,9 +15,9 @@
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
  *    fila muestra 3 y la columna las demás. Al elegir una miniatura, la
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
- *    elegida entra por la derecha. Las miniaturas son fijas y llevan borde
- *    azul las fotos que se ven en la fila; tocar una con azul deshace el
- *    último paso. La fila se desliza hacia la izquierda con una
+ *    elegida entra por la derecha. Las miniaturas son fijas y solo la última
+ *    elegida lleva borde azul (o ninguna); tocar una cuya foto ya se ve
+ *    deshace un paso. La fila se desliza hacia la izquierda con una
  *    animación corta (sin ella si el sistema pide reducir movimiento).
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
@@ -198,9 +198,12 @@
     // columna (de arriba abajo). Los números son el data-odo-index de cada foto.
     // "removed": fotos que salieron por la izquierda, en orden (la última en
     // salir es la primera en volver).
+    // "marked": la miniatura con borde azul en escritorio (la última elegida), o
+    // null si ninguna.
     var shown = [];
     var side = [];
     var removed = [];
+    var marked = null;
 
     function indexOf(el) {
       return Number(el.getAttribute('data-odo-index'));
@@ -220,8 +223,8 @@
       thumbs.forEach(function (thumb) {
         var index = indexOf(thumb);
         var pos = side.indexOf(index);
-        // Un solo foto grande (móvil): la elegida. Escritorio: las que se ven en la fila.
-        var active = mode === 'single' ? shown[0] === index : mode === 'swap' && shown.indexOf(index) > -1;
+        // Una foto grande (móvil): la que se ve. Escritorio: solo la última elegida.
+        var active = mode === 'single' ? shown[0] === index : mode === 'swap' && marked === index;
         thumb.classList.toggle('is-side', pos > -1);
         thumb.style.order = pos > -1 ? pos : '';
         thumb.classList.toggle('is-active', active);
@@ -247,6 +250,7 @@
       shown = [];
       side = [];
       removed = [];
+      marked = null;
       if (mode === 'swap') {
         shown = [0, 1, 2];
         for (var i = 3; i < frames.length; i++) {
@@ -320,11 +324,11 @@
         }
 
         if (mode === 'swap') {
-          // Las miniaturas son fijas. Las que se ven en la fila llevan borde azul.
-          //  - Miniatura sin azul: su foto entra por la derecha y la primera de la
-          //    fila sale por la izquierda.
-          //  - Miniatura con azul: su foto sale por la derecha y vuelve la última
-          //    que había salido por la izquierda.
+          // Las miniaturas son fijas y solo una lleva borde azul: la última elegida.
+          //  - Miniatura cuya foto no está en la fila: entra por la derecha y la
+          //    primera de la fila sale por la izquierda; queda en azul.
+          //  - Miniatura cuya foto ya está en la fila: sale por la derecha y vuelve
+          //    la última que había salido por la izquierda; ninguna queda en azul.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
@@ -339,6 +343,7 @@
             }
             dir = -1;
             leaving = index;
+            marked = null;
             arriving = removed.pop();
             shown = [arriving].concat(shown.filter(function (i) {
               return i !== index;
@@ -346,6 +351,7 @@
           } else {
             dir = 1;
             leaving = shown[0];
+            marked = index;
             removed.push(leaving);
             shown = shown.slice(1).concat(index);
           }
