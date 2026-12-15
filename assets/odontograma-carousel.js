@@ -360,22 +360,25 @@
 
     // Móvil y tablet: deslizar el dedo sobre la foto a la izquierda pasa a la
     // siguiente; a la derecha, a la anterior (se detiene en la primera y la última).
-    var touchStart = null;
+    // Se usan eventos de puntero para que funcione con el dedo y también al
+    // arrastrar con el mouse en una ventana angosta.
+    var dragStart = null;
 
-    track.addEventListener('touchstart', function (event) {
-      var touch = event.touches[0];
-      touchStart = event.touches.length === 1 && mode === 'single' ?
-        { x: touch.clientX, y: touch.clientY } : null;
-    }, { passive: true });
-
-    track.addEventListener('touchend', function (event) {
-      if (!touchStart || mode !== 'single') {
+    track.addEventListener('pointerdown', function (event) {
+      if (mode !== 'single' || (event.pointerType === 'mouse' && event.button !== 0)) {
+        dragStart = null;
         return;
       }
-      var touch = event.changedTouches[0];
-      var dx = touch.clientX - touchStart.x;
-      var dy = touch.clientY - touchStart.y;
-      touchStart = null;
+      dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+
+    track.addEventListener('pointerup', function (event) {
+      if (!dragStart || dragStart.id !== event.pointerId || mode !== 'single') {
+        return;
+      }
+      var dx = event.clientX - dragStart.x;
+      var dy = event.clientY - dragStart.y;
+      dragStart = null;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) {
         return;
       }
@@ -391,7 +394,18 @@
       shown = [target];
       render();
       slideBy(before, oldShown, dx < 0 ? 1 : -1);
-    }, { passive: true });
+    });
+
+    track.addEventListener('pointercancel', function () {
+      dragStart = null;
+    });
+
+    // Evita que el navegador arrastre la imagen como archivo.
+    track.addEventListener('dragstart', function (event) {
+      if (mode === 'single') {
+        event.preventDefault();
+      }
+    });
 
     syncMode();
     if (desktop.addEventListener) {
