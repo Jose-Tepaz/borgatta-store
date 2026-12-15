@@ -390,15 +390,29 @@
   transition: transform .2s ease-out;
 }
 
-/* Línea de ayuda: solo tiene sentido con cursor */
+/* Línea de ayuda: con cursor dice "pasa el cursor"; en táctil, "toca para aumentar" */
 .odo-carousel__hint{
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   margin: 24px 0 0;
   font-size: 14px;
   line-height: 1.2;
+}
+
+.odo-carousel__hint-text--hover{
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .odo-carousel__hint-text--hover{
+    display: inline;
+  }
+
+  .odo-carousel__hint-text--touch{
+    display: none;
+  }
 }
 
 /* Miniaturas: se muestran según el acomodo (ver los bloques de abajo) */
@@ -442,10 +456,6 @@
 
   .odo-carousel__frame:hover .odo-carousel__img{
     transform: scale(2);
-  }
-
-  .odo-carousel__hint{
-    display: flex;
   }
 
   .odo-carousel__thumb:hover{
@@ -536,4 +546,93 @@
   .product-block-list__item--photos{
     margin-top: 24px;
   }
+}
+
+/* ── Vista en grande (pantallas táctiles) ────────────────────────────────── */
+.odo-lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--secondary-background, #fff);
+}
+
+.odo-lightbox__track{
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.odo-lightbox__track::-webkit-scrollbar{
+  display: none;
+}
+
+.odo-lightbox__slide{
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.odo-lightbox__slide img{
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.odo-lightbox__button{
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border-color, #e1e3e4);
+  border-radius: 100%;
+  background: var(--secondary-background, #fff);
+  cursor: pointer;
+}
+
+.odo-lightbox__button svg{
+  width: 12px;
+  height: 12px;
+}
+
+.odo-lightbox__close{
+  top: 20px;
+  right: 20px;
+}
+
+.odo-lightbox__prev,
+.odo-lightbox__next{
+  top: calc(50% - 16px);
+}
+
+.odo-lightbox__prev{
+  left: 20px;
+}
+
+.odo-lightbox__next{
+  right: 20px;
+}
+
+.odo-lightbox__pagination{
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  margin: 0;
+  padding: 1px 13px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border-color, #e1e3e4);
+  border-radius: 20px;
+  background: var(--secondary-background, #fff);
+  font-size: 12px;
 }

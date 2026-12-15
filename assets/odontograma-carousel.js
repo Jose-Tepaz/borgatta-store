@@ -8,7 +8,9 @@
  * Zoom al pasar el cursor, dentro del propio recuadro de la foto:
  *  - el punto de ampliación sigue al cursor;
  *  - la primera vez que se pasa el cursor se carga la versión grande.
- *  En pantallas táctiles no hay zoom.
+ *  En pantallas táctiles no hay zoom con el cursor: al tocar una foto se abre
+ *  en grande (visor a pantalla completa con X, flechas, contador y deslizar
+ *  entre todas las fotos).
  *
  * Miniaturas (si hay más de una foto):
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
@@ -28,11 +30,122 @@
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var openBox = null;
+
+  // Visor a pantalla completa para pantallas táctiles (imita el del theme).
+  function openLightbox(carousel, startIndex, opener) {
+    var template = carousel.querySelector('.odo-carousel__lightbox-template');
+    var frames = carousel.querySelectorAll('.odo-carousel__frame');
+    if (!template || !frames.length || openBox) {
+      return;
+    }
+
+    var box = template.content.firstElementChild.cloneNode(true);
+    var track = box.querySelector('.odo-lightbox__track');
+    var current = box.querySelector('.odo-lightbox__current');
+    var smooth = reduceMotion.matches ? 'auto' : 'smooth';
+
+    frames.forEach(function (frame, index) {
+      var thumb = frame.querySelector('.odo-carousel__img');
+      var slide = document.createElement('div');
+      var big = document.createElement('img');
+      slide.className = 'odo-lightbox__slide';
+      big.src = frame.getAttribute('data-odo-zoom') || (thumb && thumb.currentSrc) || '';
+      big.alt = thumb ? thumb.alt : '';
+      big.draggable = false;
+      if (index !== startIndex) {
+        big.loading = 'lazy';
+      }
+      slide.appendChild(big);
+      track.appendChild(slide);
+    });
+
+    var previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(box);
+    openBox = box;
+
+    track.scrollLeft = startIndex * track.clientWidth;
+
+    function index() {
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    function go(delta) {
+      var target = Math.max(0, Math.min(frames.length - 1, index() + delta));
+      track.scrollTo({ left: target * track.clientWidth, behavior: smooth });
+    }
+
+    function close() {
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.style.overflow = previousOverflow;
+      box.remove();
+      openBox = null;
+      if (opener && opener.focus) {
+        opener.focus({ preventScroll: true });
+      }
+    }
+
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        close();
+      } else if (event.key === 'ArrowLeft') {
+        go(-1);
+      } else if (event.key === 'ArrowRight') {
+        go(1);
+      } else if (event.key === 'Tab') {
+        // El foco se queda dentro del visor.
+        var buttons = box.querySelectorAll('button');
+        var first = buttons[0];
+        var last = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    track.addEventListener('scroll', function () {
+      if (current) {
+        current.textContent = index() + 1;
+      }
+    }, { passive: true });
+
+    box.querySelector('.odo-lightbox__close').addEventListener('click', close);
+    var prev = box.querySelector('.odo-lightbox__prev');
+    var next = box.querySelector('.odo-lightbox__next');
+    if (prev) {
+      prev.addEventListener('click', function () { go(-1); });
+    }
+    if (next) {
+      next.addEventListener('click', function () { go(1); });
+    }
+
+    if (current) {
+      current.textContent = startIndex + 1;
+    }
+    document.addEventListener('keydown', onKey);
+    box.querySelector('.odo-lightbox__close').focus({ preventScroll: true });
+  }
+
   function setupFrame(frame) {
     var img = frame.querySelector('.odo-carousel__img');
     if (!img) {
       return;
     }
+
+    frame.addEventListener('click', function () {
+      if (canHover.matches) {
+        return;
+      }
+      var carousel = frame.closest('.odo-carousel');
+      if (carousel) {
+        openLightbox(carousel, Number(frame.getAttribute('data-odo-index')) || 0, frame);
+      }
+    });
 
     var swapped = false;
 
