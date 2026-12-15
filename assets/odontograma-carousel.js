@@ -1,18 +1,23 @@
 /**
- * Carrusel de fotos de brackets pieza suelta (PRO-2367).
+ * Fotos de brackets pieza suelta (PRO-2367).
  * Markup: snippets/product-photo-carousel.liquid · Estilos: assets/odontograma.css
+ *
+ * No es un slider: nada se desliza. Cada clic o toque solo cambia qué fotos
+ * se ven.
  *
  * Zoom al pasar el cursor, dentro del propio recuadro de la foto:
  *  - el punto de ampliación sigue al cursor;
  *  - la primera vez que se pasa el cursor se carga la versión grande.
- * En pantallas táctiles no hay zoom: ahí el carrusel solo se desliza.
+ *  En pantallas táctiles no hay zoom.
  *
  * Miniaturas (si hay más de una foto):
- *  - al hacer clic en una, el carrusel desplaza la fila hasta esa foto;
- *  - .is-in-view marca las fotos que se ven completas (en escritorio esas
- *    miniaturas se ocultan, así la columna solo muestra las que no caben);
- *  - .is-active marca la foto que más se ve (en móvil lleva el borde azul).
- * El desplazamiento en sí es CSS (scroll-snap); aquí solo se observa.
+ *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
+ *    fila muestra 3 y la columna las demás. Al elegir una miniatura, esa foto
+ *    entra en el último lugar de la fila y la que salía ocupa el lugar de la
+ *    miniatura, así que las miniaturas no se reacomodan.
+ *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
+ *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
+ *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
  *
  * No toca ProductGallery ni nada de theme.js.
  */
@@ -20,7 +25,6 @@
   'use strict';
 
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function setupFrame(frame) {
     var img = frame.querySelector('.odo-carousel__img');
@@ -64,27 +68,42 @@
 
   function setupThumbs(carousel) {
     var track = carousel.querySelector('.odo-carousel__track');
+    var frames = carousel.querySelectorAll('.odo-carousel__frame');
     var thumbs = carousel.querySelectorAll('.odo-carousel__thumb');
-    if (!track || !thumbs.length) {
+    if (!track || frames.length < 2 || !thumbs.length) {
       return;
     }
 
-    var frames = track.querySelectorAll('.odo-carousel__frame');
-    var ratios = [];
+    var isMany = carousel.getAttribute('data-odo-layout') === 'many';
+    var desktop = window.matchMedia('(min-width: 1000px)');
+    var mode = 'none';
+
+    // "shown": fotos a la vista (de izquierda a derecha). "side": fotos de la
+    // columna (de arriba abajo). Los números son el data-odo-index de cada foto.
+    var shown = [];
+    var side = [];
+
+    function indexOf(el) {
+      return Number(el.getAttribute('data-odo-index'));
+    }
 
     function thumbFor(index) {
       return carousel.querySelector('.odo-carousel__thumb[data-odo-index="' + index + '"]');
     }
 
-    function markActive() {
-      var best = 0;
-      for (var i = 1; i < ratios.length; i++) {
-        if ((ratios[i] || 0) > (ratios[best] || 0)) {
-          best = i;
-        }
-      }
+    function render() {
+      frames.forEach(function (frame) {
+        var pos = shown.indexOf(indexOf(frame));
+        frame.classList.toggle('is-shown', pos > -1);
+        frame.style.order = pos > -1 ? pos : '';
+      });
+
       thumbs.forEach(function (thumb) {
-        var active = Number(thumb.getAttribute('data-odo-index')) === best;
+        var index = indexOf(thumb);
+        var pos = side.indexOf(index);
+        var active = mode === 'single' && shown[0] === index;
+        thumb.classList.toggle('is-side', pos > -1);
+        thumb.style.order = pos > -1 ? pos : '';
         thumb.classList.toggle('is-active', active);
         if (active) {
           thumb.setAttribute('aria-current', 'true');
@@ -94,68 +113,62 @@
       });
     }
 
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var index = Number(entry.target.getAttribute('data-odo-index'));
-          ratios[index] = entry.intersectionRatio;
-          var thumb = thumbFor(index);
-          if (thumb) {
-            thumb.classList.toggle('is-in-view', entry.intersectionRatio >= 0.98);
-          }
-        });
-        markActive();
-      }, { root: track, threshold: [0, 0.25, 0.5, 0.75, 0.98, 1] });
+    function syncMode() {
+      var previous = mode;
+      mode = desktop.matches ? (isMany ? 'swap' : 'none') : 'single';
 
-      frames.forEach(function (frame) {
-        observer.observe(frame);
-      });
-    }
+      carousel.classList.toggle('is-swap', mode === 'swap');
+      carousel.classList.toggle('is-single', mode === 'single');
 
-    // Con scroll-snap obligatorio, algunos navegadores cortan o anulan el
-    // desplazamiento suave hecho por código. Se apaga el snap mientras dura y
-    // se vuelve a encender al terminar (scrollend, o un tiempo de respaldo
-    // donde no existe ese evento).
-    var restoreTimer;
-
-    function restoreSnap() {
-      clearTimeout(restoreTimer);
-      track.removeEventListener('scrollend', restoreSnap);
-      track.style.scrollSnapType = '';
-    }
-
-    function scrollTrack(left) {
-      if (reduceMotion.matches) {
-        track.scrollTo({ left: left });
+      if (mode === previous) {
         return;
       }
-      restoreSnap();
-      track.style.scrollSnapType = 'none';
-      track.addEventListener('scrollend', restoreSnap);
-      restoreTimer = setTimeout(restoreSnap, 1000);
-      track.scrollTo({ left: left, behavior: 'smooth' });
+
+      shown = [];
+      side = [];
+      if (mode === 'swap') {
+        shown = [0, 1, 2];
+        for (var i = 3; i < frames.length; i++) {
+          side.push(i);
+        }
+      } else if (mode === 'single') {
+        shown = [0];
+      }
+      render();
     }
 
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
-        var frame = frames[Number(thumb.getAttribute('data-odo-index'))];
-        if (!frame) {
+        var index = indexOf(thumb);
+
+        if (mode === 'single') {
+          shown = [index];
+          render();
           return;
         }
 
-        // Desplaza solo lo necesario para que la foto quede completa a la vista.
-        var start = frame.offsetLeft;
-        var end = start + frame.offsetWidth;
-        var left = track.scrollLeft;
-        if (start < left) {
-          left = start;
-        } else if (end > left + track.clientWidth) {
-          left = end - track.clientWidth;
+        if (mode === 'swap') {
+          // La foto elegida entra en el último lugar de la fila y la que salía
+          // toma el lugar de esta miniatura.
+          var outgoing = shown[shown.length - 1];
+          shown[shown.length - 1] = index;
+          side[side.indexOf(index)] = outgoing;
+          render();
+          // La miniatura pulsada se oculta; el foco pasa a la que ocupa su lugar.
+          var replacement = thumbFor(outgoing);
+          if (replacement) {
+            replacement.focus();
+          }
         }
-
-        scrollTrack(left);
       });
     });
+
+    syncMode();
+    if (desktop.addEventListener) {
+      desktop.addEventListener('change', syncMode);
+    } else if (desktop.addListener) {
+      desktop.addListener(syncMode);
+    }
   }
 
   function init() {

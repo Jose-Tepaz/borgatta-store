@@ -10,11 +10,13 @@
       2        dos fotos de 411px, centradas
       3        tres fotos que llenan el ancho
       many     tres fotos a la vista y, a la derecha, una columna de miniaturas
-               con las fotos que no caben; al hacer clic en una, el carrusel
-               la trae a la fila
+               con las demás; al elegir una, entra en el último lugar de la
+               fila y la que salía ocupa su lugar
     Móvil y tablet (< 1000px)
       una foto grande y debajo las miniaturas de todas las fotos (si hay más de
       una); la activa lleva borde azul y al tocar otra se muestra en grande
+
+  No es un slider: nada se desliza. Ver assets/odontograma-carousel.js.
 
   Solo se renderiza en el template "odontograma" (ver sections/main-product.liquid).
 
@@ -45,7 +47,7 @@
       <div class="card__section">
         <div class="odo-carousel__body">
           <div class="odo-carousel__main">
-            <div class="odo-carousel__track" role="region" aria-label="{{ product.title | escape }}" tabindex="0">
+            <div class="odo-carousel__track" role="region" aria-label="{{ product.title | escape }}">
               {%- for media in photos -%}
                 {%- comment -%} El alt puede traer "texto # grupo": solo se usa la parte del texto {%- endcomment -%}
                 {%- assign photo_alt = media.alt | split: '#' | first | strip -%}

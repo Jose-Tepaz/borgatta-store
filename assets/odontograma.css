@@ -366,20 +366,12 @@
   min-width: 0;
 }
 
-/* El carrusel se navega con las miniaturas, el dedo o el trackpad: sin barra */
+/* No es un slider: nada se desliza, las miniaturas cambian qué fotos se ven */
 .odo-carousel__track{
   position: relative;
   display: flex;
   gap: var(--odo-photo-gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.odo-carousel__track::-webkit-scrollbar{
-  display: none;
+  overflow: hidden;
 }
 
 .odo-carousel__frame{
@@ -387,7 +379,6 @@
   flex: 0 0 calc((100% - 2 * var(--odo-photo-gap)) / 3);
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  scroll-snap-align: start;
 }
 
 .odo-carousel__img{
@@ -491,7 +482,10 @@
     scrollbar-width: none;
   }
 
-  .odo-carousel[data-odo-layout="many"] .odo-carousel__thumb.is-in-view{
+  /* Modo intercambio (ver odontograma-carousel.js): la fila muestra 3 fotos y
+     la columna las demás; no se desplaza nada. */
+  .odo-carousel.is-swap .odo-carousel__frame:not(.is-shown),
+  .odo-carousel.is-swap .odo-carousel__thumb:not(.is-side){
     display: none;
   }
 }
@@ -530,6 +524,11 @@
 
   .odo-carousel__thumb.is-active{
     border-color: var(--odo-thumb-active);
+  }
+
+  /* Modo "una foto" (ver odontograma-carousel.js): solo se ve la elegida */
+  .odo-carousel.is-single .odo-carousel__frame:not(.is-shown){
+    display: none;
   }
 }
 
