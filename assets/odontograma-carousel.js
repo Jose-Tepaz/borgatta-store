@@ -339,8 +339,8 @@
       // desde la derecha, ambas con opacidad completa.
       var distance = track.getBoundingClientRect().width +
         parseFloat(window.getComputedStyle(track).columnGap || 0);
-      var turnMs = 450;
-      var ease = 'transform ' + turnMs + 'ms ease-in-out';
+      var turnMs = 650;
+      var ease = 'transform ' + turnMs + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)';
 
       var ghosts = oldShown.map(function (i) {
         var ghost = frames[i].cloneNode(true);
