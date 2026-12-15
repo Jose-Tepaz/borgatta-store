@@ -260,12 +260,12 @@
     }
 
     // Desliza la fila de fotos hacia la izquierda: las que se quedan se corren,
-    // la que sale se va hacia la izquierda y se desvanece (o solo se desvanece
-    // si stayInPlace), y la nueva entra por la derecha. Las miniaturas no se
+    // la que sale se va hacia la izquierda y se desvanece, y la nueva entra por
+    // la derecha. Las miniaturas no se
     // mueven; solo cambia cuál lleva el borde azul.
     var SLIDE_MS = 350;
 
-    function slideRow(before, outgoingFrame, outgoingLeft, entering, stayInPlace) {
+    function slideRow(before, outgoingFrame, outgoingLeft, entering) {
       if (reduceMotion.matches) {
         return;
       }
@@ -294,7 +294,7 @@
       });
 
       track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-      ghost.style.transform = stayInPlace ? '' : 'translateX(' + -step + 'px)';
+      ghost.style.transform = 'translateX(' + -step + 'px)';
       ghost.style.opacity = '0';
       moving.forEach(function (frame) {
         frame.style.transition = ease;
@@ -310,27 +310,57 @@
       }, SLIDE_MS + 50);
     }
 
-    // Al quitar la elección no hay desplazamiento (iría hacia la derecha): la
-    // fila se vuelve a mostrar con un fundido corto.
-    function fadeRow(previousShown) {
+    // Cambio de "página": toda la fila sale hacia la izquierda y la nueva fila
+    // entra desde la derecha. Se usa al cambiar de miniatura o al quitar la
+    // elegida, para que el movimiento sea siempre hacia la izquierda.
+    function pageTurn(oldShown, before) {
       if (reduceMotion.matches) {
         return;
       }
-      var ease = 'opacity ' + SLIDE_MS + 'ms ease';
+      var trackLeft = track.getBoundingClientRect().left;
+      var distance = track.getBoundingClientRect().width +
+        parseFloat(window.getComputedStyle(track).columnGap || 0);
+      var ease = 'transform ' + SLIDE_MS + 'ms ease, opacity ' + SLIDE_MS + 'ms ease';
+
+      var ghosts = oldShown.map(function (i) {
+        var ghost = frames[i].cloneNode(true);
+        ghost.removeAttribute('data-odo-index');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.classList.remove('is-shown');
+        ghost.style.cssText = 'position:absolute;top:0;display:block;pointer-events:none;' +
+          'width:' + frames[shown[0]].getBoundingClientRect().width + 'px;' +
+          'left:' + (before[i] - trackLeft) + 'px;transition:' + ease + ';';
+        track.appendChild(ghost);
+        return ghost;
+      });
+
       shown.forEach(function (i) {
-        if (previousShown.indexOf(i) !== -1 && previousShown.indexOf(i) === shown.indexOf(i)) {
-          return;
-        }
         var frame = frames[i];
         frame.style.transition = 'none';
+        frame.style.transform = 'translateX(' + distance + 'px)';
         frame.style.opacity = '0';
-        track.getBoundingClientRect(); // fuerza el reflujo antes de animar
-        frame.style.transition = ease;
-        frame.style.opacity = '';
-        window.setTimeout(function () {
-          frame.style.transition = '';
-        }, SLIDE_MS + 50);
       });
+
+      track.getBoundingClientRect(); // fuerza el reflujo antes de animar
+      ghosts.forEach(function (ghost) {
+        ghost.style.transform = 'translateX(' + -distance + 'px)';
+        ghost.style.opacity = '0';
+      });
+      shown.forEach(function (i) {
+        var frame = frames[i];
+        frame.style.transition = ease;
+        frame.style.transform = '';
+        frame.style.opacity = '';
+      });
+
+      window.setTimeout(function () {
+        ghosts.forEach(function (ghost) {
+          ghost.remove();
+        });
+        shown.forEach(function (i) {
+          frames[i].style.transition = '';
+        });
+      }, SLIDE_MS + 50);
     }
 
     thumbs.forEach(function (thumb) {
@@ -348,10 +378,9 @@
           // ninguna (borde azul en la elegida).
           //  - Ninguna elegida -> elegir una: la primera foto sale por la
           //    izquierda y la elegida entra por la derecha.
-          //  - Elegir otra: la foto elegida antes se desvanece y la nueva entra
-          //    por la derecha.
-          //  - Tocar la que ya está elegida: se quita y la fila vuelve a las 3
-          //    primeras fotos.
+          //  - Elegir otra, o tocar la ya elegida (la fila vuelve a las 3 primeras):
+          //    la fila entera sale hacia la izquierda y entra la nueva por la
+          //    derecha.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
@@ -365,10 +394,10 @@
           var leavingFrame = frames[leaving];
           var leavingLeft = before[leaving];
           render();
-          if (marked === null) {
-            fadeRow(oldShown);
+          if (previous === null) {
+            slideRow(before, leavingFrame, leavingLeft, marked);
           } else {
-            slideRow(before, leavingFrame, leavingLeft, marked, previous !== null);
+            pageTurn(oldShown, before);
           }
         }
       });
