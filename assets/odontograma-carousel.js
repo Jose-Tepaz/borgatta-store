@@ -16,8 +16,8 @@
  *  - Escritorio con más de 3 fotos (modo "intercambio", clase .is-swap): la
  *    fila muestra 3 y la columna las demás. Al elegir una miniatura, la
  *    primera foto de la fila sale por la izquierda, las otras se recorren y la
- *    elegida entra por la derecha. La foto que salió ocupa el lugar de la
- *    miniatura, así que las miniaturas no se reacomodan.
+ *    elegida entra por la derecha. La foto que salió pasa a ser siempre la
+ *    primera miniatura.
  *  - Móvil y tablet (modo "una foto", clase .is-single): se ve una foto grande
  *    y debajo todas las miniaturas; la elegida lleva el borde azul (.is-active).
  *  - Escritorio con 1 a 3 fotos: todas a la vista, sin miniaturas.
@@ -285,7 +285,7 @@
     }
 
     // La foto que sale se desliza hacia la izquierda y se achica hasta caer
-    // en la miniatura que ocupa su lugar.
+    // en la primera miniatura.
     function flyToThumb(from, source, target) {
       if (reduceMotion.matches || !source || !target) {
         return;
@@ -298,7 +298,7 @@
       ghost.style.cssText = 'position:fixed;z-index:50;margin:0;pointer-events:none;object-fit:cover;' +
         'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px;' +
         'transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease,opacity .3s ease;';
-      target.style.visibility = 'hidden';
+      target.style.opacity = '0';
       document.body.appendChild(ghost);
 
       ghost.getBoundingClientRect(); // fuerza el reflujo antes de animar
@@ -308,7 +308,7 @@
       ghost.style.height = to.height + 'px';
 
       window.setTimeout(function () {
-        target.style.visibility = '';
+        target.style.opacity = '';
         ghost.remove();
       }, 330);
     }
@@ -325,8 +325,8 @@
 
         if (mode === 'swap') {
           // La primera foto de la fila sale por la izquierda, las otras se
-          // recorren y la elegida entra por la derecha. La que salió toma el
-          // lugar de esta miniatura.
+          // recorren y la elegida entra por la derecha. La que salió pasa a
+          // ser la primera miniatura y las demás bajan un lugar.
           var before = {};
           shown.forEach(function (i) {
             before[i] = frames[i].getBoundingClientRect().left;
@@ -335,11 +335,13 @@
           var outgoingImg = frames[outgoing].querySelector('.odo-carousel__img');
           var outgoingRect = outgoingImg.getBoundingClientRect();
           shown = shown.slice(1).concat(index);
-          side[side.indexOf(index)] = outgoing;
+          side = [outgoing].concat(side.filter(function (i) {
+            return i !== index;
+          }));
           render();
           slideIn(before);
           flyToThumb(outgoingRect, outgoingImg, thumbFor(outgoing));
-          // La miniatura pulsada se oculta; el foco pasa a la que ocupa su lugar.
+          // La miniatura pulsada se oculta; el foco pasa a la primera.
           var replacement = thumbFor(outgoing);
           if (replacement) {
             replacement.focus();
