@@ -1,0 +1,626 @@
+<section data-section-id="{{ section.id }}" data-section-type="register" class="borgatta-register-section">
+  <!-- Stepper de Registro Borgatta (Figma: #1111:2409) -->
+  <div class="borgatta-stepper-container">
+    <div class="borgatta-stepper-inner">
+      <!-- Paso 1: Activo -->
+      <div class="borgatta-step-item is-active">
+        <svg class="borgatta-step-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="9" cy="9" r="8.25" stroke="#3792E6" stroke-width="1.5"/>
+          <path d="M5.5 9.25L7.75 11.5L12.5 6.75" stroke="#3792E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="borgatta-step-label is-active">Datos de perfil</span>
+      </div>
+
+      <!-- Conexión 1 -->
+      <div class="borgatta-step-line"></div>
+
+      <!-- Paso 2: Datos adicionales -->
+      <div class="borgatta-step-item" id="stepper_step_2">
+        <div class="borgatta-step-badge" id="stepper_badge_2">
+          <span>2</span>
+        </div>
+        <span class="borgatta-step-label" id="stepper_label_2">Datos adicionales</span>
+      </div>
+
+      <!-- Conexión 2 -->
+      <div class="borgatta-step-line" id="stepper_line_2"></div>
+
+      <!-- Paso 3: Shop -->
+      <div class="borgatta-step-item" id="stepper_step_3">
+        <div class="borgatta-step-badge">
+          <span>3</span>
+        </div>
+        <span class="borgatta-step-label">Shop</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="borgatta-register-card">
+    <header class="borgatta-register-header">
+      <h1 class="borgatta-register-title">Crea tu cuenta</h1>
+      <p class="borgatta-register-subtitle">Completa tus datos para comenzar a comprar.</p>
+    </header>
+
+    {%- form 'create_customer', name: 'create', class: 'borgatta-register-form', id: 'create_customer' -%}
+      {%- if form.errors -%}
+        <div class="alert alert--error" id="register-form-error" style="margin-bottom: 20px; text-align: left; border-radius: 8px;">
+          <ul class="alert__error-list" role="list">
+            {%- for field in form.errors -%}
+              {%- if field == 'form' -%}
+                {%- if form.errors.messages[field] contains '#recover' -%}
+                  <li class="alert__error-item">Esta dirección de e-mail ya está asociada con una cuenta. Si es tuya, puedes <a href="/account/login#recover" style="text-decoration: underline; color: inherit;">restablecer tu contraseña aquí</a>.</li>
+                {%- else -%}
+                  <li class="alert__error-item">{{ form.errors.messages[field] }}</li>
+                {%- endif -%}
+              {%- else -%}
+                <li class="alert__error-item"><strong>{{ form.errors.translated_fields[field] }}</strong> {{ form.errors.messages[field] }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="borgatta-input-group">
+        {%- if request.locale.iso_code == 'ja' -%}
+          <div class="borgatta-field-wrapper">
+            <input type="text" id="customer[last_name]" class="borgatta-input" name="customer[last_name]" placeholder="Apellidos" autocomplete="family-name" required="required">
+          </div>
+          <div class="borgatta-field-wrapper">
+            <input type="text" id="customer[first_name]" class="borgatta-input" name="customer[first_name]" placeholder="Nombre" autocomplete="given-name" required="required">
+          </div>
+        {%- else -%}
+          <div class="borgatta-field-wrapper">
+            <input type="text" id="customer[first_name]" class="borgatta-input" name="customer[first_name]" placeholder="Nombre" autocomplete="given-name" required="required">
+          </div>
+          <div class="borgatta-field-wrapper">
+            <input type="text" id="customer[last_name]" class="borgatta-input" name="customer[last_name]" placeholder="Apellidos" autocomplete="family-name" required="required">
+          </div>
+        {%- endif -%}
+
+        <div class="borgatta-field-wrapper">
+          <input type="email" id="customer[email]" class="borgatta-input" name="customer[email]" placeholder="Email" required="required" {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="register-form-error"{% endif %}>
+        </div>
+
+        <div class="borgatta-field-wrapper">
+          <input type="tel" name="customer[note][Telefono]" class="borgatta-input" required="required" id="RegisterForm-Number" placeholder="Número de teléfono" {% if form.last_name %}value="{{ form.last_name }}"{% endif %} autocomplete="tel">
+        </div>
+
+        <div class="borgatta-field-wrapper">
+          <input type="password" id="customer[password]" class="borgatta-input" name="customer[password]" placeholder="Contraseña" required="required" autocomplete="new-password" {% if form.errors contains 'password' %}aria-invalid="true" aria-describedby="register-form-error"{% endif %}>
+        </div>
+      </div>
+
+      <!-- Selector de Perfil Borgatta (PRO-2402) -->
+      <div class="borgatta-profile-section">
+        <label class="borgatta-section-label">Selecciona tu perfil</label>
+        
+        <input type="hidden" name="customer[note][Perfil]" id="customer_profile_input" value="" required="required">
+        <input type="hidden" name="customer[note][Especialidad]" id="customer_specialty_input" value="">
+        <input type="hidden" name="return_to" id="register_return_to" value="/account">
+
+        <div class="borgatta-profile-chips">
+          <button type="button" class="borgatta-profile-chip" data-profile="Especialista">
+            <svg class="borgatta-chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Especialista</span>
+          </button>
+          <button type="button" class="borgatta-profile-chip" data-profile="Paciente">
+            <svg class="borgatta-chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Paciente</span>
+          </button>
+          <button type="button" class="borgatta-profile-chip" data-profile="Estudiante">
+            <svg class="borgatta-chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Estudiante</span>
+          </button>
+        </div>
+        <p id="profile_validation_error" class="borgatta-inline-error">Por favor selecciona un perfil para continuar.</p>
+
+        <!-- Selector de Especialidades tipo Box de Figma -->
+        <div id="specialty_container" class="borgatta-specialty-section" style="display: none;">
+          <label class="borgatta-section-label">Selecciona tu especialidad</label>
+          <div class="borgatta-specialty-box">
+            <div class="borgatta-specialty-item" data-value="Odontología">
+              <span>Odontología</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Ortodoncia">
+              <span>Ortodoncia</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Odontopediatría">
+              <span>Odontopediatría</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Implantología">
+              <span>Implantología</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Rehabilitación">
+              <span>Rehabilitación</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Cirugía maxilofacial">
+              <span>Cirugía maxilofacial</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Endodoncia">
+              <span>Endodoncia</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Prótesis">
+              <span>Prótesis</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Patología">
+              <span>Patología</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="borgatta-specialty-item" data-value="Técnico dental">
+              <span>Técnico dental</span>
+              <svg class="borgatta-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+          <p id="specialty_validation_error" class="borgatta-inline-error">Por favor selecciona tu especialidad.</p>
+        </div>
+      </div>
+
+      <button type="submit" class="borgatta-submit-btn">Crear cuenta</button>
+    {%- endform -%}
+  </div>
+
+  <style>
+    .borgatta-register-section {
+      background-color: #FBFBFD;
+      padding: 60px 16px 120px;
+      min-height: calc(100vh - 120px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: "Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .borgatta-stepper-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .borgatta-stepper-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .borgatta-step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .borgatta-step-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #D4D4D4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: #525252;
+      line-height: 1;
+    }
+
+    .borgatta-step-label {
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #525252;
+      line-height: 20px;
+    }
+
+    .borgatta-step-label.is-active {
+      font-weight: 600;
+      color: #3792E6;
+    }
+
+    .borgatta-step-line {
+      width: 48px;
+      height: 1px;
+      background-color: #D4D4D4;
+    }
+
+    .borgatta-register-card {
+      width: 100%;
+      max-width: 441px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .borgatta-register-header {
+      margin-bottom: 24px;
+    }
+
+    .borgatta-register-title {
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 36px;
+      color: #191F22;
+      margin: 0 0 8px 0;
+    }
+
+    .borgatta-register-subtitle {
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      color: #636363;
+      letter-spacing: 0.025em;
+      margin: 0;
+    }
+
+    .borgatta-register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .borgatta-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .borgatta-field-wrapper {
+      width: 100%;
+    }
+
+    .borgatta-input {
+      width: 100%;
+      height: 48px;
+      background: #FFFFFF;
+      border: 1px solid #D8D8D8;
+      border-radius: 24px;
+      padding: 0 22px;
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.025em;
+      color: #191F22;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .borgatta-input::placeholder {
+      color: #636363;
+    }
+
+    .borgatta-input:focus {
+      border-color: #3792E6;
+    }
+
+    .borgatta-profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .borgatta-section-label {
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.025em;
+      color: #636363;
+      margin: 0;
+    }
+
+    .borgatta-profile-chips {
+      display: flex;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .borgatta-profile-chip {
+      flex: 1;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      color: #262626;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .borgatta-profile-chip .borgatta-chip-icon {
+      color: #636363;
+    }
+
+    .borgatta-profile-chip:hover {
+      border-color: #3792E6 !important;
+      color: #FFFFFF !important;
+      background: #3792E6 !important;
+    }
+
+    .borgatta-profile-chip:hover .borgatta-chip-icon {
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+
+    .borgatta-profile-chip.is-selected {
+      background: #3792E6 !important;
+      border-color: #3792E6 !important;
+      color: #FFFFFF !important;
+    }
+
+    .borgatta-profile-chip.is-selected .borgatta-chip-icon {
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+
+    .borgatta-profile-chip.is-selected:hover {
+      background: #2871C5 !important;
+      border-color: #2871C5 !important;
+      color: #FFFFFF !important;
+    }
+
+    .borgatta-profile-chip.is-selected:hover .borgatta-chip-icon {
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+
+    .borgatta-specialty-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .borgatta-specialty-box {
+      width: 100%;
+      height: 212px;
+      max-height: 212px;
+      background: #FFFFFF;
+      border: 1px solid #D9D9DC;
+      border-radius: 12px;
+      padding: 4px;
+      overflow-y: auto;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .borgatta-specialty-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .borgatta-specialty-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .borgatta-specialty-box::-webkit-scrollbar-thumb {
+      background: #D9D9DC;
+      border-radius: 9999px;
+    }
+
+    .borgatta-specialty-box::-webkit-scrollbar-thumb:hover {
+      background: #B0B0B4;
+    }
+
+    .borgatta-specialty-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #636363;
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.025em;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .borgatta-specialty-item:hover:not(.is-selected) {
+      background: #F5F5F5;
+      color: #191F22;
+      border-color: transparent;
+    }
+
+    .borgatta-specialty-item .borgatta-check-icon {
+      display: none;
+      color: #3792E6;
+    }
+
+    .borgatta-specialty-item.is-selected {
+      background: #F0F6FF;
+      border: 1px solid #3792E6;
+      border-radius: 12px;
+      color: #3792E6;
+      font-weight: 500;
+    }
+
+    .borgatta-specialty-item.is-selected:hover {
+      background: #E8F2FE;
+      border-color: #3792E6;
+      color: #3792E6;
+    }
+
+    .borgatta-specialty-item.is-selected .borgatta-check-icon {
+      display: block;
+    }
+
+    .borgatta-inline-error {
+      display: none;
+      color: #DC2626;
+      font-size: 13px;
+      margin: 4px 0 0 0;
+      text-align: left;
+    }
+
+    .borgatta-submit-btn {
+      width: 100%;
+      height: 52px;
+      background: #3792E6;
+      border: none;
+      border-radius: 28px;
+      color: #FFFFFF;
+      font-family: "Neue Montreal", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .borgatta-submit-btn:hover {
+      background: #2871C5;
+    }
+
+    @media (max-width: 600px) {
+      .borgatta-stepper-inner {
+        gap: 8px;
+      }
+      .borgatta-step-line {
+        width: 24px;
+      }
+      .borgatta-step-label {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const profileChips = document.querySelectorAll('.borgatta-profile-chip');
+      const profileInput = document.getElementById('customer_profile_input');
+      const specialtyInput = document.getElementById('customer_specialty_input');
+      const returnToInput = document.getElementById('register_return_to');
+      const specialtyContainer = document.getElementById('specialty_container');
+      const specialtyItems = document.querySelectorAll('.borgatta-specialty-item');
+      const profileError = document.getElementById('profile_validation_error');
+      const specialtyError = document.getElementById('specialty_validation_error');
+      const registerForm = document.getElementById('create_customer');
+
+      profileChips.forEach(chip => {
+        chip.addEventListener('click', function() {
+          const selectedProfile = this.getAttribute('data-profile');
+          profileInput.value = selectedProfile;
+          if (profileError) profileError.style.display = 'none';
+
+          profileChips.forEach(c => c.classList.remove('is-selected'));
+          this.classList.add('is-selected');
+
+          if (selectedProfile === 'Estudiante') {
+            if (returnToInput) {
+              returnToInput.value = '/pages/vinculacion-educativa?flow=register';
+            }
+            if (specialtyContainer) specialtyContainer.style.display = 'none';
+            if (specialtyError) specialtyError.style.display = 'none';
+            specialtyInput.value = '';
+            specialtyItems.forEach(item => item.classList.remove('is-selected'));
+          } else if (selectedProfile === 'Especialista') {
+            if (returnToInput) {
+              returnToInput.value = '/account';
+            }
+            if (specialtyContainer) specialtyContainer.style.display = 'flex';
+          } else {
+            if (returnToInput) {
+              returnToInput.value = '/account';
+            }
+            if (specialtyContainer) specialtyContainer.style.display = 'none';
+            if (specialtyError) specialtyError.style.display = 'none';
+            specialtyInput.value = '';
+            specialtyItems.forEach(item => item.classList.remove('is-selected'));
+          }
+        });
+      });
+
+      specialtyItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const val = this.getAttribute('data-value');
+          specialtyInput.value = val;
+          specialtyItems.forEach(i => i.classList.remove('is-selected'));
+          this.classList.add('is-selected');
+          if (specialtyError) specialtyError.style.display = 'none';
+        });
+      });
+
+      if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+          let hasError = false;
+          if (!profileInput.value) {
+            e.preventDefault();
+            if (profileError) profileError.style.display = 'block';
+            hasError = true;
+          }
+          if (profileInput.value === 'Especialista' && !specialtyInput.value) {
+            e.preventDefault();
+            if (specialtyError) specialtyError.style.display = 'block';
+            hasError = true;
+          }
+          if (hasError) return false;
+        });
+      }
+    });
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Register"
+}
+{% endschema %}

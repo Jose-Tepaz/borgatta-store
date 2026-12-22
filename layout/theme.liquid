@@ -190,5 +190,19 @@
 
 
           
+      {%- if customer -%}
+      {%- capture customer_has_profile_tag -%}{%- render 'student-benefit-state', output: 'has_profile' -%}{%- endcapture -%}
+      {%- if customer_has_profile_tag == blank -%}
+        {% render 'modal-perfil-cliente' %}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if customer -%}
+      {%- capture customer_is_student -%}{%- render 'student-benefit-state', output: 'student' -%}{%- endcapture -%}
+      {%- capture customer_benefit_state -%}{%- render 'student-benefit-state', output: 'state' -%}{%- endcapture -%}
+      {%- if customer_is_student != blank and customer_benefit_state == blank -%}
+        {% render 'modal-beneficios-pendientes' %}
+      {%- endif -%}
+    {%- endif -%}
   </body>
 </html>
