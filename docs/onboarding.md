@@ -51,6 +51,8 @@ Los tickets de Borgatta llegan en dos workspaces de Linear:
 
 Las reglas de [CLAUDE.md](../CLAUDE.md) exigen autorización explícita para subir themes (también a QA), publicar, sincronizar Plytix y escribir datos en Shopify. Hoy esa autorización la da José.
 
+Para marcar clientes, pedidos o productos de prueba en la tienda, Acueducto usa solo el tag `acueducto-test` ([CLAUDE.md](../CLAUDE.md#tags-de-acueducto-en-shopify)).
+
 **Pendiente de confirmar:** si algún miembro del equipo podrá autorizar por sí mismo acciones acotadas (por ejemplo, `theme push` al theme de QA). Hasta que se registre aquí, toda escritura fuera del repo local requiere autorización de José.
 
 ## Pendientes

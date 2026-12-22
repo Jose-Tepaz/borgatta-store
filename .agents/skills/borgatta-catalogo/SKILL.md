@@ -14,6 +14,7 @@ Leer al empezar [las reglas de Borgatta](../../../CLAUDE.md), sección de catál
 - [gestion-catalogo](../../../docs/gestion-catalogo.md): flujo, enlace al Sheet y pendientes.
 - [analisis-catalogo](../../../docs/analisis-catalogo.md): estructura, fórmulas y hallazgos del archivo.
 - [plytix](../../../docs/plytix.md): IDs y enlaces de feed, lista y canal; mapeos observados.
+- [baja-producto](../../../docs/baja-producto.md): sacar un producto del catálogo, de un destino o del todo.
 - [odontograma](../../../assets/odontograma-doc.md): si se tocan etiquetas o atributos que usa el selector (tag `odontograma`).
 - [recetas de diagnóstico](references/diagnostico.md): procedimientos para los casos frecuentes.
 - [plantilla](../../../docs/plantilla.md): solo si hay que documentar.
