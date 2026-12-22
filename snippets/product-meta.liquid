@@ -59,6 +59,7 @@
 
 
 <div class="product-meta">
+  {%- render 'student-benefit-price-badge', product: product, base_price: product.price, display: 'title' -%}
   {%- assign is_odontograma = false -%}
   {%- if product.template_suffix == 'odontograma' -%}
     {%- assign is_odontograma = true -%}

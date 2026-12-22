@@ -1,0 +1,324 @@
+{% comment %}
+  Snippet: modal-perfil-cliente.liquid
+  Modal obligatorio de identificación de perfil para clientes existentes sin perfil (PRO-2402-06/09/10/11).
+{% endcomment %}
+
+<style>
+  .especialidad-item {
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+  }
+  .especialidad-item:not(.active):hover {
+    background: #F5F5F5 !important;
+    border-color: transparent !important;
+  }
+  .especialidad-item:not(.active):hover span {
+    color: #191F22 !important;
+  }
+  .especialidad-item.active {
+    background: #F0F6FF !important;
+    border: 1px solid #3792E6 !important;
+    border-radius: 12px !important;
+  }
+  .especialidad-item.active:hover {
+    background: #E8F2FE !important;
+  }
+  #btn-guardar-perfil-accion:disabled {
+    opacity: 0.55;
+    cursor: not-allowed !important;
+  }
+</style>
+
+<div id="ModalPerfilCliente" class="modal-perfil-overlay" style="display: none; position: fixed; inset: 0; background: rgba(38, 38, 38, 0.6); z-index: 999999; align-items: center; justify-content: center; padding: 16px;">
+  <div class="modal-perfil-card" style="background: #FFFFFF; border-radius: 12px; width: 100%; max-width: 452px; padding: 24px; box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 10px 10px -5px rgba(0, 0, 0, 0.04); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box; position: relative;">
+    <input type="hidden" id="modal-customer-id" value="{{ customer.id }}">
+
+    <!-- Header obligatorio (sin botón de cerrar) -->
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px;">
+      <h2 style="font-family: 'Inter', sans-serif; font-style: normal; font-weight: 600; font-size: 24px; line-height: 32px; color: #262626; margin: 0;">
+        Ayúdanos a conocerte mejor
+      </h2>
+      <p style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: 0.025em; color: #636363; margin: 0;">
+        Responde a esta única pregunta para seguir comprando.
+      </p>
+    </div>
+
+    <!-- Selector de perfil -->
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+      <label style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: 0.025em; color: #636363; margin: 0;">
+        Selecciona tu perfil
+      </label>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn-perfil-chip" data-profile="Especialista" style="flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chip-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="chip-text" style="font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; color: #262626;">Especialista</span>
+        </button>
+
+        <button type="button" class="btn-perfil-chip" data-profile="Paciente" style="flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chip-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="chip-text" style="font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; color: #262626;">Paciente</span>
+        </button>
+
+        <button type="button" class="btn-perfil-chip" data-profile="Estudiante" style="flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chip-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="chip-text" style="font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; color: #262626;">Estudiante</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN ESPECIALISTA -->
+    <div id="container-especialidad" style="display: none; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+      <label style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: 0.025em; color: #636363; margin: 0;">
+        Selecciona tu especialidad
+      </label>
+
+      <div style="display: flex; flex-direction: column; height: 212px; overflow-y: auto; padding: 4px; background: #FFFFFF; border: 1px solid #D9D9DC; border-radius: 12px; box-sizing: border-box; gap: 2px;">
+        {% assign specialties = 'Odontología,Ortodoncia,Odontopediatría,Implantología,Rehabilitación,Cirugía maxilofacial,Endodoncia,Prótesis,Patología,Técnico dental' | split: ',' %}
+        {% for spec in specialties %}
+          <div class="especialidad-item" data-value="{{ spec }}" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; cursor: pointer;">
+            <span style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-size: 16px; letter-spacing: 0.025em; color: #636363; font-weight: 400;">{{ spec }}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- SECCIÓN ESTUDIANTE -->
+    <div id="card-estado-estudiante" style="display: none; flex-direction: column; padding: 16px; gap: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05); border-radius: 8px; margin-bottom: 20px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: #3792E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -0.0045em; color: #262626;">Estudiante</span>
+        </div>
+      </div>
+
+      <p style="font-family: 'Inter', sans-serif; font-weight: 400; font-size: 14px; line-height: 20px; color: #404040; margin: 0;">
+        Obtén un <strong style="font-weight: 600; color: #3792E6;">5% de descuento</strong> en toda la tienda, envíos gratis y más.
+      </p>
+
+      <button type="button" id="btn-obtener-descuento" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; background: #3792E6; border: none; border-radius: 28px; cursor: pointer; transition: opacity 0.2s;">
+        <span style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.025em; color: #FFFFFF;">Obtener descuento</span>
+      </button>
+    </div>
+
+    <!-- Leyenda y Privacidad -->
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px;">
+      <p style="font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: #636363; margin: 0;">
+        Nos ayudará a ofrecerte mejores beneficios acorde a tu perfil.
+      </p>
+      <p style="font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: #737373; margin: 0;">
+        Ver <a href="/policies/privacy-policy" target="_blank" style="color: #737373; text-decoration: underline;">Aviso de privacidad.</a>
+      </p>
+    </div>
+
+    <p id="modal-perfil-error" style="display: none; color: #dc2626; font-size: 13px; margin: 0 0 12px 0;"></p>
+
+    <button type="button" id="btn-guardar-perfil-accion" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border: none; border-radius: 28px; cursor: pointer; transition: all 0.2s; background: #3792E6;">
+      <span id="btn-guardar-perfil-texto" style="font-family: 'Neue Montreal', 'Inter', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.025em; color: #FFFFFF;">Guardar mi perfil</span>
+    </button>
+  </div>
+</div>
+
+<!-- Toast de éxito para clientes existentes (Paciente / Especialista, Figma #5242-10456) -->
+<div id="ModalPerfilToast" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 1000000; background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 12px; padding: 14px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); align-items: center; gap: 10px; font-family: 'Inter', sans-serif;">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#118610" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+  <div>
+    <div style="font-size: 14px; font-weight: 600; color: #118610;">¡Perfil guardado!</div>
+    <div style="font-size: 13px; color: #525252;">Gracias por completar tu perfil.</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var modal = document.getElementById('ModalPerfilCliente');
+    if (!modal) return;
+
+    var selectedProfile = '';
+    var selectedSpecialty = '';
+
+    var chips = modal.querySelectorAll('.btn-perfil-chip');
+    var cardEstudiante = document.getElementById('card-estado-estudiante');
+    var containerEspecialidad = document.getElementById('container-especialidad');
+    var especialidadItems = modal.querySelectorAll('.especialidad-item');
+    var errorText = document.getElementById('modal-perfil-error');
+    var btnObtenerDescuento = document.getElementById('btn-obtener-descuento');
+    var btnAccion = document.getElementById('btn-guardar-perfil-accion');
+    var btnAccionTexto = document.getElementById('btn-guardar-perfil-texto');
+    var toastEl = document.getElementById('ModalPerfilToast');
+    var customerId = document.getElementById('modal-customer-id') ? document.getElementById('modal-customer-id').value : '';
+
+    if (
+      window.location.pathname.indexOf('/pages/vinculacion-educativa') !== -1 ||
+      window.location.pathname.indexOf('/pages/descuento-estudiantes') !== -1 ||
+      window.location.pathname.indexOf('/apps/beneficios') !== -1
+    ) {
+      return;
+    }
+
+    // Alta reciente: el perfil ya se eligió en el registro y la etiqueta perfil:* aún no llega (hasta 10 min).
+    try {
+      var pendiente = JSON.parse(window.localStorage.getItem('borgatta_perfil_pendiente') || 'null');
+      if (pendiente && pendiente.ts && Date.now() - pendiente.ts < 10 * 60 * 1000) return;
+    } catch (err) {}
+
+    modal.style.display = 'flex';
+
+    function updateSubmitState() {
+      if (!btnAccion) return;
+      var canSave = Boolean(selectedProfile) && (selectedProfile !== 'Especialista' || Boolean(selectedSpecialty));
+      btnAccion.disabled = !canSave;
+    }
+
+    especialidadItems.forEach(function(item) {
+      item.addEventListener('click', function() {
+        selectedSpecialty = this.getAttribute('data-value') || '';
+        especialidadItems.forEach(function(el) {
+          el.classList.remove('active');
+          el.style.background = '#FFFFFF';
+          el.style.border = '1px solid transparent';
+          var label = el.querySelector('span');
+          var check = el.querySelector('.check-icon');
+          if (label) label.style.color = '#636363';
+          if (check) check.style.display = 'none';
+        });
+
+        this.classList.add('active');
+        this.style.background = '#F0F6FF';
+        this.style.border = '1px solid #3792E6';
+        var activeLabel = this.querySelector('span');
+        var activeCheck = this.querySelector('.check-icon');
+        if (activeLabel) activeLabel.style.color = '#3792E6';
+        if (activeCheck) activeCheck.style.display = 'block';
+        errorText.style.display = 'none';
+        updateSubmitState();
+      });
+    });
+
+    function updateProfileView() {
+      chips.forEach(function(chip) {
+        var profile = chip.getAttribute('data-profile');
+        var icon = chip.querySelector('.chip-icon');
+        var text = chip.querySelector('.chip-text');
+
+        if (profile === selectedProfile) {
+          chip.style.background = '#F0F9FF';
+          chip.style.borderColor = '#3792E6';
+          if (icon) icon.setAttribute('stroke', '#3792E6');
+          if (text) text.style.color = '#3792E6';
+        } else {
+          chip.style.background = '#FFFFFF';
+          chip.style.borderColor = '#E5E7EB';
+          if (icon) icon.setAttribute('stroke', '#636363');
+          if (text) text.style.color = '#262626';
+        }
+      });
+
+      if (selectedProfile === 'Estudiante') {
+        cardEstudiante.style.display = 'flex';
+        containerEspecialidad.style.display = 'none';
+        btnAccion.style.background = '#F5F5F5';
+        btnAccionTexto.style.color = '#262626';
+        btnAccionTexto.textContent = 'Solo guardar mi perfil';
+      } else if (selectedProfile === 'Especialista') {
+        cardEstudiante.style.display = 'none';
+        containerEspecialidad.style.display = 'flex';
+        btnAccion.style.background = '#3792E6';
+        btnAccionTexto.style.color = '#FFFFFF';
+        btnAccionTexto.textContent = 'Guardar mi perfil';
+      } else {
+        cardEstudiante.style.display = 'none';
+        containerEspecialidad.style.display = 'none';
+        btnAccion.style.background = '#3792E6';
+        btnAccionTexto.style.color = '#FFFFFF';
+        btnAccionTexto.textContent = 'Guardar mi perfil';
+      }
+
+      updateSubmitState();
+    }
+
+    chips.forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        selectedProfile = this.getAttribute('data-profile') || '';
+        errorText.style.display = 'none';
+        updateProfileView();
+      });
+    });
+
+    function saveProfile(andRedirectToVinculacion) {
+      if (!selectedProfile) return;
+      if (selectedProfile === 'Especialista' && !selectedSpecialty) {
+        errorText.textContent = 'Selecciona una especialidad para continuar.';
+        errorText.style.display = 'block';
+        return;
+      }
+
+      btnAccion.disabled = true;
+      if (btnObtenerDescuento) btnObtenerDescuento.disabled = true;
+
+      var profileEnumMap = {
+        'Estudiante': 'STUDENT',
+        'Especialista': 'SPECIALIST',
+        'Paciente': 'PATIENT'
+      };
+
+      fetch('/apps/beneficios/api/customer/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerId: customerId,
+          profile: profileEnumMap[selectedProfile] || 'STUDENT',
+          specialty: selectedProfile === 'Especialista' ? selectedSpecialty : null
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.success) {
+          if (andRedirectToVinculacion) {
+            var customerNameParam = encodeURIComponent({{ customer.name | default: customer.first_name | json }});
+            window.location.href = '/pages/descuento-estudiantes?flow=existing&name=' + customerNameParam;
+          } else {
+            modal.style.display = 'none';
+            // PRO-2402-06 / -09 / -10: tras guardar el perfil el cliente es dirigido a la tienda
+            // (inicio) con la sesión iniciada; el toast de éxito se alcanza a ver antes de ir.
+            var goToShop = function() { window.location.href = {{ routes.root_url | json }}; };
+            if ((selectedProfile === 'Paciente' || selectedProfile === 'Especialista') && toastEl) {
+              toastEl.style.display = 'flex';
+              setTimeout(goToShop, 2000);
+            } else {
+              goToShop();
+            }
+          }
+        } else {
+          throw new Error(data.error || 'No se pudo guardar el perfil');
+        }
+      })
+      .catch(function(err) {
+        updateSubmitState();
+        if (btnObtenerDescuento) btnObtenerDescuento.disabled = false;
+        errorText.textContent = err.message || 'Error de conexión';
+        errorText.style.display = 'block';
+      });
+    }
+
+    if (btnObtenerDescuento) {
+      btnObtenerDescuento.addEventListener('click', function() {
+        saveProfile(true);
+      });
+    }
+
+    if (btnAccion) {
+      btnAccion.addEventListener('click', function() {
+        saveProfile(false);
+      });
+    }
+
+    updateProfileView();
+  })();
+</script>
+
+{% render 'modal-beneficios-pendientes' %}

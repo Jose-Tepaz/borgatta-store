@@ -157,6 +157,8 @@
           {%- endif -%}
         </div>
 
+        {%- render 'student-benefit-price-badge', product: product, base_price: product.price, display: 'card' -%}
+
         {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
           <div class="product-item__price-info">
             <div class="unit-price-measurement">
@@ -529,6 +531,8 @@
             </span>
           {%- endif -%}
         </div>
+
+        {%- render 'student-benefit-price-badge', product: product, base_price: product.price, display: 'card' -%}
 
         {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
           <div class="product-item__price-info">

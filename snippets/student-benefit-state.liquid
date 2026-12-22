@@ -1,0 +1,75 @@
+{%- comment -%}
+  Fuente única de las etiquetas del programa de beneficios para estudiantes en el tema.
+  Los mismos valores los escribe el backend en apps/shop/src/benefits (constantes de etiquetas):
+  si se renombra o agrega una etiqueta, se cambia aquí y en esa constante, y en ningún otro archivo del tema.
+
+  Liquid no puede devolver valores desde un snippet; el resultado se captura y se limpia:
+    {%- capture benefit_state -%}{%- render 'student-benefit-state', output: 'state' -%}{%- endcapture -%}
+    {%- assign benefit_state = benefit_state | strip -%}
+
+  output:
+    'state'        → vinculacion | estudiante | vencido | vacío (prioridad: vinculacion > estudiante > vencido)
+    'active'       → vinculacion | estudiante | vacío (solo estados vigentes: los que dan descuento)
+    'student'      → true si el cliente es estudiante (metafield perfil, etiqueta perfil:estudiante
+                     o la etiqueta antigua estudiante, que el backend reemplaza por perfil:estudiante), si no vacío
+    'has_profile'  → true si el cliente ya tiene algún perfil (perfil:*, o las etiquetas antiguas estudiante, especialista, paciente), si no vacío
+    'excluded_tag' → etiqueta de producto excluido del descuento
+{%- endcomment -%}
+{%- liquid
+  assign TAG_VINCULACION_ACTIVO = 'beneficio:vinculacion-activo'
+  assign TAG_ESTUDIANTE_ACTIVO = 'beneficio:estudiante-activo'
+  assign TAG_ACADEMICO_VENCIDO = 'beneficio:academico-vencido'
+  assign TAG_PRODUCTO_EXCLUIDO = 'beneficio:excluido'
+  assign TAG_PERFIL_ESTUDIANTE = 'perfil:estudiante'
+  assign TAG_PERFIL_ESTUDIANTE_ANTIGUA = 'estudiante'
+  assign PREFIJO_PERFIL = 'perfil:'
+  assign TAG_PERFIL_ESPECIALISTA_ANTIGUA = 'especialista'
+  assign TAG_PERFIL_PACIENTE_ANTIGUA = 'paciente'
+
+  if output == 'excluded_tag'
+    echo TAG_PRODUCTO_EXCLUIDO
+  else
+    assign has_vinculacion = false
+    assign has_estudiante = false
+    assign has_vencido = false
+    assign is_student = false
+    assign has_profile = false
+
+    assign perfil_metafield = customer.metafields.custom.perfil | downcase
+    if perfil_metafield == 'estudiante'
+      assign is_student = true
+    endif
+
+    for tag in customer.tags
+      assign downcase_tag = tag | downcase
+      if downcase_tag contains PREFIJO_PERFIL or downcase_tag == TAG_PERFIL_ESTUDIANTE_ANTIGUA or downcase_tag == TAG_PERFIL_ESPECIALISTA_ANTIGUA or downcase_tag == TAG_PERFIL_PACIENTE_ANTIGUA
+        assign has_profile = true
+      endif
+      if downcase_tag == TAG_VINCULACION_ACTIVO
+        assign has_vinculacion = true
+      elsif downcase_tag == TAG_ESTUDIANTE_ACTIVO
+        assign has_estudiante = true
+      elsif downcase_tag == TAG_ACADEMICO_VENCIDO
+        assign has_vencido = true
+      elsif downcase_tag == TAG_PERFIL_ESTUDIANTE or downcase_tag == TAG_PERFIL_ESTUDIANTE_ANTIGUA
+        assign is_student = true
+      endif
+    endfor
+
+    if output == 'has_profile'
+      if has_profile
+        echo 'true'
+      endif
+    elsif output == 'student'
+      if is_student
+        echo 'true'
+      endif
+    elsif has_vinculacion
+      echo 'vinculacion'
+    elsif has_estudiante
+      echo 'estudiante'
+    elsif has_vencido and output == 'state'
+      echo 'vencido'
+    endif
+  endif
+-%}

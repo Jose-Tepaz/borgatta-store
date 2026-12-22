@@ -1,0 +1,417 @@
+{%- assign controller_base_url = section.settings.controller_base_url | default: '/apps/beneficios' | strip -%}
+<section class="section" data-section-id="{{ section.id }}" data-section-type="vinculacion-educativa" style="margin: 20px 0 !important; padding: 0 !important; min-height: auto;">
+  <div style="width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px;">
+    <div class="page__content rte" style="margin: 0 auto !important; margin-bottom: 0 !important; padding: 0 !important;">
+      {% if customer %}
+        <iframe
+          id="borgatta-vinculacion-frame"
+          src="{{ controller_base_url }}/customer/{{ customer.id }}/shopify-segment-discount?shop_url={{ shop.secure_url | url_encode }}&name={{ customer.name | default: customer.first_name | url_encode }}"
+          style="width: 100%; height: 600px; border: none; overflow: hidden; display: block; transition: height 0.25s ease;"
+          scrolling="no"
+        ></iframe>
+        <script>
+          (function() {
+            const frame = document.getElementById('borgatta-vinculacion-frame');
+            if (frame && window.location.search) {
+              const currentSrc = new URL(frame.src);
+              const parentParams = new URLSearchParams(window.location.search);
+              parentParams.forEach((value, key) => {
+                currentSrc.searchParams.set(key, value);
+              });
+              frame.src = currentSrc.toString();
+            }
+          })();
+
+          window.addEventListener('message', function(event) {
+            if (event.origin !== window.location.origin) return;
+            if (event.data) {
+              const frame = document.getElementById('borgatta-vinculacion-frame');
+              if (typeof event.data.height === 'number' && frame) {
+                frame.style.height = event.data.height + 'px';
+              }
+              if (event.data.type === 'SCROLL_TOP') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+              if (event.data.type === 'SCROLL_TO' && typeof event.data.top === 'number') {
+                window.scrollTo({ top: event.data.top, behavior: 'smooth' });
+              }
+              if (event.data.type === 'REDIRECT_TOP') {
+                const targetUrl = typeof event.data.url === 'string' ? event.data.url.trim() : '/';
+                if (/^\/(?!\/)/.test(targetUrl)) {
+                  window.location.href = targetUrl;
+                } else {
+                  try {
+                    const parsed = new URL(targetUrl, window.location.origin);
+                    if (parsed.origin === window.location.origin) {
+                      window.location.href = parsed.href;
+                    } else {
+                      window.location.href = '/';
+                    }
+                  } catch (e) {
+                    window.location.href = '/';
+                  }
+                }
+              }
+            }
+          });
+        </script>
+      {% else %}
+        {%- comment -%}
+        Flujo de estudiante no autenticado (Figma #5540:4156 y #5568:6718)
+        No modifica el login global de la tienda (main-customers-login.liquid).
+        {%- endcomment -%}
+
+        <!-- Vista 1: Link inválido / caducado (Figma Node #5540:4156) -->
+        <div id="vinculacion-link-invalid" style="display: none; max-width: 441px; margin: 60px auto 100px; text-align: center; font-family: inherit;">
+          <h1 style="font-size: 30px; font-weight: 500; color: #262626; line-height: 1.25; margin-bottom: 8px;">
+            Este link ya no está disponible
+          </h1>
+          <p style="font-size: 16px; font-weight: 400; color: #737373; margin-bottom: 36px;">
+            No se ha encontrado la página que estás buscando.
+          </p>
+          <a href="/" style="font-size: 16px; color: #3792E6; text-decoration: underline; text-underline-offset: 4px;">
+            Haz clic aquí para seguir comprando
+          </a>
+        </div>
+
+        <!-- Vista 2: Pantalla de Login dedicada para Vinculación (Figma Node #5568:6718) -->
+        <div id="vinculacion-login-container" style="display: none; max-width: 441px; margin: 40px auto 80px; font-family: inherit;">
+          <div style="text-align: center; margin-bottom: 36px;">
+            <h1 style="font-size: 30px; font-weight: 500; color: #191F22; line-height: 36px; margin-bottom: 8px;">
+              Iniciar sesión
+            </h1>
+            <p style="font-size: 16px; font-weight: 400; color: #636363; margin: 0; letter-spacing: 0.4px;">
+              Ingresar tu e-mail y contraseña:
+            </p>
+          </div>
+
+          {%- form 'customer_login', id: 'vinculacion-customer-login', novalidate: 'novalidate', style: 'display: flex; flex-direction: column; gap: 36px;' -%}
+            <!-- Banner de error (Figma #5686:10922, sin ícono) -->
+            <div id="vinculacion-login-alert" class="vinculacion-alert-error" {% unless form.errors %}style="display: none;"{% endunless %}>
+              <span id="vinculacion-login-alert-text" style="font-size: 14px; font-weight: 500; color: #C10007; line-height: 20px;">
+                {% if form.errors %}
+                  {%- if form.errors.messages['form'] contains '#recover' -%}Correo electrónico o contraseña incorrectos.{%- else -%}{{ form.errors.messages['form'] | default: 'Correo electrónico o contraseña incorrectos.' }}{%- endif -%}
+                {% else %}
+                  Completa los campos obligatorios para continuar
+                {% endif %}
+              </span>
+            </div>
+
+            <!-- Campos + botón (Figma #5686:10922) -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Email -->
+              <div>
+                <input 
+                  type="email" 
+                  name="customer[email]" 
+                  id="vinculacion-email" 
+                  placeholder="Email" 
+                  class="vinculacion-pill-input {% if form.errors %}is-error{% endif %}"
+                  autocomplete="email"
+                  required
+                />
+                <span id="vinculacion-email-error" class="vinculacion-field-error" style="display: none;">
+                  Ingresa un correo válido como nombre@ejemplo.com
+                </span>
+              </div>
+
+              <!-- Contraseña -->
+              <div>
+                <div class="vinculacion-password-wrap">
+                  <input
+                    type="password"
+                    name="customer[password]"
+                    id="vinculacion-password"
+                    placeholder="Contraseña"
+                    class="vinculacion-pill-input vinculacion-pill-input--icon {% if form.errors %}is-error{% endif %}"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button type="button" id="vinculacion-toggle-password" class="vinculacion-eye" aria-label="Mostrar contraseña" aria-pressed="false">
+                    <img src="{{ 'vinculacion-eye.svg' | asset_url }}" width="16" height="16" alt="">
+                  </button>
+                </div>
+                <span id="vinculacion-password-error" class="vinculacion-field-error" style="display: none;">
+                  Ingresa al menos 8 caracteres.
+                </span>
+              </div>
+            </div>
+
+            <input type="hidden" name="return_to" id="vinculacion-return-to" value="{{ request.path }}">
+
+            <!-- Botón Entrar (Figma #5686:10922) -->
+            <button type="submit" class="vinculacion-btn-entrar">
+              Entrar
+            </button>
+            </div>
+
+            <p style="font-size: 16px; color: #636363; text-align: center; margin: 0; line-height: normal; letter-spacing: 0.4px;">
+              Este sitio está protegido por hCaptcha y se aplican la
+              <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer" style="color: #636363; text-decoration: underline;">Política de privacidad</a>
+              de hCaptcha y los
+              <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener noreferrer" style="color: #636363; text-decoration: underline;">Términos del servicio</a>.
+            </p>
+
+            <!-- Enlace a Registro obligatorio para nuevo estudiante y recuperación -->
+            <div style="text-align: center; font-size: 16px; color: #636363; letter-spacing: 0.4px; display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                ¿Nuevo cliente?
+                <a href="{{ routes.account_register_url }}?return_to={{ request.path | url_encode }}" id="vinculacion-register-link" style="color: #3792E6; text-decoration: none; font-weight: 500;">
+                  Crear cuenta
+                </a>
+              </div>
+              <div>
+                ¿Olvidaste tu contraseña?
+                <a href="/account/login#recover-password" style="color: #3792E6; text-decoration: none; font-weight: 500;">
+                  Recuperar contraseña
+                </a>
+              </div>
+            </div>
+          {%- endform -%}
+        </div>
+
+        <style>
+          .vinculacion-alert-error {
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+          }
+          .vinculacion-pill-input {
+            width: 100%;
+            height: 52px;
+            border-radius: 24px;
+            border: 1px solid #E5E5E5;
+            background-color: #FFFFFF;
+            padding: 0 22px;
+            font-size: 16px;
+            color: #262626;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.15s ease;
+          }
+          .vinculacion-pill-input::placeholder {
+            color: #636363;
+            letter-spacing: 0.4px;
+          }
+          .vinculacion-password-wrap {
+            position: relative;
+          }
+          .vinculacion-pill-input--icon {
+            padding-right: 54px;
+          }
+          .vinculacion-eye {
+            position: absolute;
+            top: 50%;
+            right: 22px;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .vinculacion-eye img {
+            display: block;
+            width: 16px;
+            height: 16px;
+          }
+          .vinculacion-pill-input:focus {
+            border-color: #3792E6;
+          }
+          .vinculacion-pill-input.is-error {
+            border-color: #DC2626 !important;
+          }
+          .vinculacion-field-error {
+            display: block;
+            color: #DC2626;
+            font-size: 14px;
+            line-height: 20px;
+            margin-top: 8px;
+            padding-left: 0;
+            text-align: left;
+          }
+          .vinculacion-btn-entrar {
+            width: 100%;
+            height: 52px;
+            border-radius: 28px;
+            border: 0;
+            background-color: #3792E6;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+          }
+          .vinculacion-btn-entrar:hover {
+            background-color: #2F7FCB;
+          }
+        </style>
+
+        <script>
+          (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const code = urlParams.get('code');
+            const returnToInput = document.getElementById('vinculacion-return-to');
+            const registerLink = document.getElementById('vinculacion-register-link');
+            const invalidContainer = document.getElementById('vinculacion-link-invalid');
+            const loginContainer = document.getElementById('vinculacion-login-container');
+
+            if (token || code) {
+              if (returnToInput) {
+                returnToInput.value = window.location.pathname + window.location.search;
+              }
+              // PRO-2403-02 paso 4: si el inicio de sesión falla, Shopify vuelve al login estándar y pierde el
+              // return_to; se guarda el link del convenio unos minutos para restaurarlo ahí
+              try {
+                sessionStorage.setItem('borgatta_vinculacion_return', JSON.stringify({
+                  path: window.location.pathname + window.location.search,
+                  at: Date.now()
+                }));
+              } catch (e) {}
+              if (registerLink) {
+                registerLink.href = '{{ routes.account_register_url }}?return_to=' + encodeURIComponent(window.location.pathname + window.location.search);
+              }
+
+              const query = token
+                ? 'token=' + encodeURIComponent(token)
+                : 'code=' + encodeURIComponent(code);
+
+              // Validar el token o código de convenio contra el backend del controlador
+              fetch('{{ controller_base_url }}/api/customer/student-registration-token?' + query)
+                .then(res => res.json())
+                .then(data => {
+                  if (!data.valid) {
+                    if (loginContainer) loginContainer.style.display = 'none';
+                    if (invalidContainer) invalidContainer.style.display = 'block';
+                  } else {
+                    if (invalidContainer) invalidContainer.style.display = 'none';
+                    if (loginContainer) loginContainer.style.display = 'block';
+                  }
+                })
+                .catch(err => {
+                  console.warn('Error verificando acceso:', err);
+                  if (loginContainer) loginContainer.style.display = 'block';
+                });
+            } else if (loginContainer) {
+              loginContainer.style.display = 'block';
+            }
+
+            // Manejo de validación en submit (Figma Node #5568:6718)
+            const form = document.getElementById('vinculacion-customer-login');
+            const emailInput = document.getElementById('vinculacion-email');
+            const passwordInput = document.getElementById('vinculacion-password');
+            const alertBox = document.getElementById('vinculacion-login-alert');
+            const alertText = document.getElementById('vinculacion-login-alert-text');
+            const emailError = document.getElementById('vinculacion-email-error');
+            const passwordError = document.getElementById('vinculacion-password-error');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            function clearFieldError(input, errEl) {
+              if (input) input.classList.remove('is-error');
+              if (errEl) errEl.style.display = 'none';
+              if (alertBox) alertBox.style.display = 'none';
+            }
+
+            // Mostrar/ocultar contraseña (Figma #5686:10922)
+            const toggleBtn = document.getElementById('vinculacion-toggle-password');
+            if (toggleBtn && passwordInput) {
+              toggleBtn.addEventListener('click', function() {
+                const show = passwordInput.type === 'password';
+                passwordInput.type = show ? 'text' : 'password';
+                toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+                toggleBtn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+              });
+            }
+
+            if (emailInput) {
+              emailInput.addEventListener('input', function() {
+                clearFieldError(emailInput, emailError);
+              });
+            }
+            if (passwordInput) {
+              passwordInput.addEventListener('input', function() {
+                clearFieldError(passwordInput, passwordError);
+              });
+            }
+
+            if (form) {
+              form.addEventListener('submit', function(e) {
+                let hasEmpty = false;
+                let hasInvalid = false;
+                const emailVal = emailInput ? emailInput.value.trim() : '';
+
+                if (!emailVal) {
+                  if (emailInput) emailInput.classList.add('is-error');
+                  if (emailError) {
+                    emailError.textContent = 'Ingresa un correo válido como nombre@ejemplo.com';
+                    emailError.style.display = 'block';
+                  }
+                  hasEmpty = true;
+                } else if (!emailRegex.test(emailVal)) {
+                  if (emailInput) emailInput.classList.add('is-error');
+                  if (emailError) {
+                    emailError.textContent = 'Ingresa un correo válido como nombre@ejemplo.com';
+                    emailError.style.display = 'block';
+                  }
+                  hasInvalid = true;
+                } else {
+                  if (emailInput) emailInput.classList.remove('is-error');
+                  if (emailError) emailError.style.display = 'none';
+                }
+
+                if (!passwordInput || !passwordInput.value) {
+                  if (passwordInput) passwordInput.classList.add('is-error');
+                  if (passwordError) {
+                    passwordError.textContent = 'Ingresa tu contraseña.';
+                    passwordError.style.display = 'block';
+                  }
+                  hasEmpty = true;
+                } else {
+                  if (passwordInput) passwordInput.classList.remove('is-error');
+                  if (passwordError) passwordError.style.display = 'none';
+                }
+
+                if (hasEmpty || hasInvalid) {
+                  e.preventDefault();
+                  if (alertBox) {
+                    alertBox.style.display = 'flex';
+                    if (alertText) {
+                      alertText.textContent = hasEmpty
+                        ? 'Completa los campos obligatorios para continuar'
+                        : 'Verifica tu información para continuar';
+                    }
+                  }
+                }
+              });
+            }
+          })();
+        </script>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vinculación Educativa",
+  "settings": [
+    {
+      "type": "url",
+      "id": "controller_base_url",
+      "label": "URL base del controlador"
+    }
+  ]
+}
+{% endschema %}

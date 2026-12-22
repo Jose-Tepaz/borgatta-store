@@ -26,7 +26,9 @@
 
         <div class="search-bar__item-info">
           <p class="search-bar__item-title">{{ item.title | highlight: clean_terms }}</p>
-          <span class="search-bar__item-price">{{ item.price | money }}</span>
+          {%- capture benefit_price -%}{%- render 'student-benefit-price-badge', product: item, base_price: item.price, display: 'search' -%}{%- endcapture -%}
+          {%- assign benefit_price = benefit_price | strip -%}
+          {%- if benefit_price != blank -%}{{ benefit_price }}{%- else -%}<span class="search-bar__item-price">{{ item.price | money }}</span>{%- endif -%}
         </div>
       </a>
     {% else %}
@@ -43,7 +45,9 @@
 
       <div class="search-bar__item-info">
         <p class="search-bar__item-title">{{ item.title | highlight: clean_terms }}</p>
-        <span class="search-bar__item-price">{{ item.price | money }}</span>
+        {%- capture benefit_price -%}{%- render 'student-benefit-price-badge', product: item, base_price: item.price, display: 'search' -%}{%- endcapture -%}
+          {%- assign benefit_price = benefit_price | strip -%}
+          {%- if benefit_price != blank -%}{{ benefit_price }}{%- else -%}<span class="search-bar__item-price">{{ item.price | money }}</span>{%- endif -%}
       </div>
     </a>
   {% endif %}

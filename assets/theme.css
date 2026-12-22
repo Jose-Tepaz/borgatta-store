@@ -67,7 +67,8 @@ body {
   flex-wrap: wrap;
   row-gap: 7px;
   column-gap: 10px;
-  width: 400px
+  width: 400px;
+  max-width: 100%
 }
 .meta-variant {
   display: flex;

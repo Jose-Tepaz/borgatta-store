@@ -1,3 +1,12 @@
+{%- comment -%}
+  Las etiquetas de beneficio viven en un solo lugar: snippets/student-benefit-state.liquid
+{%- endcomment -%}
+{%- capture benefit_state -%}{%- render 'student-benefit-state', output: 'state' -%}{%- endcapture -%}
+{%- assign has_profile_benefits = false -%}
+{%- if benefit_state != blank -%}
+  {%- assign has_profile_benefits = true -%}
+{%- endif -%}
+
 <section data-section-id="{{ section.id }}" data-section-type="account">
   <div class="container container--flush">
     <div class="page__sub-header">
@@ -33,6 +42,9 @@
               {% if customer and customer.tags contains 'academy-member' %}
                 <a href="/apps/mis-cursos" class="card__linklist-item link ">Mis cursos</a>
               {% endif %}
+              {%- if has_profile_benefits -%}
+                <a href="/pages/beneficios" class="card__linklist-item link">Mis beneficios</a>
+              {%- endif -%}
               <a href="{{ routes.account_logout_url }}" class="card__linklist-item link final" data-no-instant>{{ 'customer.general.logout' | t }}</a> 
               
             </div>
@@ -61,6 +73,9 @@
                 {% if customer and customer.tags contains 'academy-member' %}
                   <a href="/apps/mis-cursos" class="value-picker__choice-item">Mis cursos</a>
                 {% endif %}
+                 {%- if has_profile_benefits -%}
+                   <a href="/pages/beneficios" class="value-picker__choice-item">Mis beneficios {% render 'icon', icon: 'check-2' %}</a>
+                 {%- endif -%}
                 <a href="{{ routes.account_logout_url }}" class="value-picker__choice-item" data-no-instant>{{ 'customer.general.logout' | t }} {% render 'icon', icon: 'check-2' %}</a>       
               </div>
             </div>

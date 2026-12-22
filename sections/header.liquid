@@ -318,6 +318,10 @@
                         {% if customer.tags contains 'academy-member' %}
                           <a href="/apps/mis-cursos" class="popover__link-item">Mis cursos</a>
                         {% endif %}
+                        {%- capture header_benefit_state -%}{%- render 'student-benefit-state', output: 'state' -%}{%- endcapture -%}
+                        {%- if header_benefit_state != blank -%}
+                          <a href="/pages/beneficios" class="popover__link-item">Beneficios</a>
+                        {%- endif -%}
 
                         <a class="popover__link-item" href="{{ routes.account_logout_url }}" data-no-instant>{{ 'customer.general.logout' | t }}</a>
                       </div>

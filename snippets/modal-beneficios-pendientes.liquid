@@ -1,0 +1,87 @@
+{% comment %}
+  Snippet: modal-beneficios-pendientes.liquid
+  Modal "Tienes beneficios pendientes" para Estudiantes sin solicitud (PRO-2402-03 y PRO-2402-08).
+{% endcomment %}
+
+<div id="ModalBeneficiosPendientes" style="display: none; position: fixed; inset: 0; background: rgba(38, 38, 38, 0.6); z-index: 999998; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #FFFFFF; border-radius: 12px; width: 100%; max-width: 452px; padding: 24px; box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 32px; color: #262626;">
+        Tienes beneficios pendientes
+      </h2>
+      <button type="button" id="btn-pending-close-x" aria-label="Cerrar" style="background: none; border: none; padding: 4px; color: #737373; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: #3792E6; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600;">%</div>
+        <div style="font-size: 18px; font-weight: 600; color: #262626;">Estudiante</div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #404040;">
+        Completa tu solicitud académica para obtener <strong style="color: #3792E6;">5% de descuento</strong> en la tienda, cupón de bienvenida y 3 envíos gratis.
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <button type="button" id="btn-pending-want-discount" style="width: 100%; height: 48px; border: none; border-radius: 28px; background: #3792E6; color: #FFFFFF; font-size: 15px; font-weight: 500; cursor: pointer;">
+        Quiero mi descuento
+      </button>
+      <button type="button" id="btn-pending-skip" style="width: 100%; height: 44px; border: none; border-radius: 28px; background: #F5F5F5; color: #525252; font-size: 14px; font-weight: 500; cursor: pointer;">
+        Seguir al catálogo
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var modal = document.getElementById('ModalBeneficiosPendientes');
+    if (!modal) return;
+
+    var customerId = '{{ customer.id }}';
+    if (!customerId) return;
+
+    if (
+      window.location.pathname.indexOf('/pages/vinculacion-educativa') !== -1 ||
+      window.location.pathname.indexOf('/pages/descuento-estudiantes') !== -1 ||
+      window.location.pathname.indexOf('/apps/beneficios') !== -1
+    ) {
+      return;
+    }
+
+    fetch('/apps/beneficios/api/customer/pending-modal?customerId=' + encodeURIComponent(customerId))
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.shouldShow) {
+          setTimeout(function() {
+            modal.style.display = 'flex';
+          }, 15000);
+        }
+      })
+      .catch(function() {});
+
+    function dismissModal() {
+      modal.style.display = 'none';
+      fetch('/apps/beneficios/api/customer/pending-modal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customerId: customerId })
+      }).catch(function() {});
+    }
+
+    var btnCloseX = document.getElementById('btn-pending-close-x');
+    var btnSkip = document.getElementById('btn-pending-skip');
+    var btnWant = document.getElementById('btn-pending-want-discount');
+
+    if (btnCloseX) btnCloseX.addEventListener('click', dismissModal);
+    if (btnSkip) btnSkip.addEventListener('click', dismissModal);
+    if (btnWant) {
+      btnWant.addEventListener('click', function() {
+        var customerNameParam = encodeURIComponent({{ customer.name | default: customer.first_name | json }});
+        window.location.href = '/pages/descuento-estudiantes?flow=existing&name=' + customerNameParam;
+      });
+    }
+  })();
+</script>
