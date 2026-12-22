@@ -1,6 +1,6 @@
 # Acceso a la Admin API de Shopify (CLI)
 
-Última actualización: 2026-12-11
+Última actualización: 2026-12-14
 Fuente: sesión con José del 2026-11-24; consultas de lectura contra `borgattastore.myshopify.com`.
 
 ## Herramientas establecidas
@@ -47,7 +47,7 @@ Inventario: hoy solo hay `read_inventory`. Editarlo requiere agregar `write_inve
 
 No hay scopes de escritura para descuentos, clientes, pedidos, inventario ni themes.
 
-**Ampliación puntual del 2026-11-30 (PRO-2527):** José agregó `write_customers`, `write_orders` y `read_all_orders` a su sesión para limpiar tags (ver [Tags de la tienda](tags-tienda.md)). No forman parte de la lista estándar. Repetir el login con la lista de arriba los quita. `read_all_orders` permite ver pedidos de más de 60 días.
+**Ampliación puntual del 2026-11-30 (PRO-2527):** José agregó `write_customers`, `write_orders` y `read_all_orders` a su sesión para limpiar tags (ver [Tags de la tienda](tags-tienda.md)). No forman parte de la lista estándar. Repetir el login con la lista de arriba los quita. `read_all_orders` permite ver pedidos de más de 60 días. El 2026-12-14 se volvieron a pedir para quitar los tags ODI.
 
 ## Cómo activar o ampliar scopes
 
