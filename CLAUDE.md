@@ -152,7 +152,7 @@ Objetivo: nada llega a `main` sin pasar por revisión, y la promoción a producc
 Objetivo: nunca romper producción. El theme **live es la fuente de verdad**: el equipo edita desde el editor de Shopify sin pasar por Git, así que `development` puede quedar atrasado respecto al live.
 
 IDs de referencia (verificar con `shopify theme list --store=borgattastore.myshopify.com --json`; el ID del live cambia si se publica otro theme):
-- Live: `152441258135` ("Copy of Borgatta V2.6.3 | PDF")
+- Live: `191512871063` ("Beneficios | Registro Paciente-Especialista 17-12"), verificado el 2026-12-22. El anterior, `152441258135`, ya no está publicado.
 - QA / preview: `189331931287` ("Development | Acueducto")
 
 1. **Sincronizar con el live antes de trabajar.** Al empezar una tarea, bajar el live a una carpeta temporal (`shopify theme pull --theme=<LIVE_ID> --path=<carpeta> --force`) y compararlo con `development` (`diff -rq`). Si hay diferencias de código compartido, entran por un PR de sync aparte antes de seguir. Identificar y preservar las diferencias de configuración propias de cada theme según la regla de campañas de abajo. Nunca mezclar un sync con una feature en el mismo PR.
