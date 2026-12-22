@@ -20,6 +20,7 @@ Base de conocimiento para ayudar con la operación de la tienda y el mantenimien
 - [Revisión de Plytix](plytix.md): feed diario, lista principal, canal, mapeo y advertencias observadas.
 - [Análisis del catálogo](analisis-catalogo.md): pestañas, campos, fórmulas verificadas y hallazgos de la consulta del archivo.
 - [Tags de la tienda](tags-tienda.md): inventario de tags de pedidos, clientes y productos, qué hace cada uno y propuesta de limpieza (PRO-2527).
+- [Beneficios para estudiantes](beneficios-estudiantes.md): archivos del theme, app, metafields y tags de los que depende el programa.
 - [Plantilla de documento](plantilla.md): formato para registrar procesos, reglas y decisiones.
 - [Documentación del odontograma](../assets/odontograma-doc.md): referencia técnica del selector de variantes.
 - [CLAUDE.md](../CLAUDE.md): reglas del repositorio, despliegue y skills (`AGENTS.md` es un enlace a este archivo para Codex).

@@ -1,0 +1,738 @@
+{%- liquid
+  assign is_vinculacion = false
+  assign is_estudiante = false
+  assign is_academic_expired = false
+
+  capture benefit_state
+    render 'student-benefit-state', output: 'state'
+  endcapture
+  assign benefit_state = benefit_state | strip
+
+  if benefit_state == 'vinculacion'
+    assign is_vinculacion = true
+  elsif benefit_state == 'estudiante'
+    assign is_estudiante = true
+  elsif benefit_state == 'vencido'
+    assign is_academic_expired = true
+  endif
+
+  assign has_active_benefit = false
+  if is_vinculacion or is_estudiante or is_academic_expired
+    assign has_active_benefit = true
+  endif
+
+  assign catalog_discount = '5%'
+  assign profile_label = 'Estudiante'
+  if is_vinculacion
+    assign catalog_discount = '6%'
+    assign profile_label = 'Vinculación Educativa'
+  endif
+
+  assign academic_valid_from = customer.metafields.borgatta.academic_valid_from.value | default: 'Al aprobar solicitud'
+  assign academic_valid_until = customer.metafields.borgatta.academic_valid_until.value | default: 'Término del periodo académico'
+  assign coupons_valid_from = customer.metafields.borgatta.coupons_valid_from.value | default: academic_valid_from
+  assign coupons_valid_until = customer.metafields.borgatta.coupons_valid_until.value | default: '6 meses desde tu aprobación'
+  assign welcome_coupon = customer.metafields.borgatta.welcome_coupon_code.value
+  assign shipping_coupon = customer.metafields.borgatta.free_shipping_coupon_code.value
+-%}
+
+<style>
+  .beneficios-wrapper {
+    padding: 40px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .beneficios-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #626262;
+    margin-bottom: 20px;
+  }
+  .beneficios-breadcrumb a {
+    color: #626262;
+    text-decoration: none;
+  }
+  .beneficios-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .beneficios-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .beneficios-sidemenu {
+    width: 280px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 24px;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .beneficios-sidemenu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .beneficios-sidemenu a:hover {
+    background: #F9FAFB;
+  }
+  .beneficios-sidemenu a.is-active {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-weight: 600;
+  }
+  .beneficios-container {
+    flex: 1;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 24px;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .beneficios-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .beneficios-section-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #000000;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .beneficios-section-subtitle {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #626262;
+    letter-spacing: 0.025em;
+    line-height: 1.5;
+  }
+  .beneficios-vigencia-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+  }
+  .beneficios-vigencia-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+  }
+  .beneficios-vigencia-card-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .beneficios-vigencia-card-dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    flex: 1;
+  }
+  .beneficios-vigencia-card-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .beneficios-vigencia-card-label {
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #737373;
+  }
+  .beneficios-vigencia-card-value {
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #636363;
+    letter-spacing: 0.0286em;
+  }
+  .beneficios-vigencia-card-divider {
+    width: 100%;
+    height: 1px;
+    background: #D1D5DC;
+    border: none;
+    margin: 0;
+  }
+  .beneficios-vigencia-card-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #737373;
+    letter-spacing: 0.0333em;
+  }
+  .beneficios-table-wrap {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .beneficios-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+  .beneficios-table th {
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #262626;
+  }
+  .beneficios-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #E5E7EB;
+    color: #404040;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  .beneficios-table tr:last-child td {
+    border-bottom: none;
+  }
+  .beneficios-divider {
+    width: 100%;
+    height: 1px;
+    background: #E5E7EB;
+    border: none;
+    margin: 0;
+  }
+  .beneficios-coupon-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #BEDBFF;
+    border-radius: 8px;
+  }
+  .beneficios-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: #262626;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .beneficios-faq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #EDEDED;
+    border-radius: 8px;
+  }
+  .beneficios-summary-mobile {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .beneficios-layout {
+      flex-direction: column;
+    }
+    .beneficios-sidemenu {
+      width: 100%;
+    }
+    .beneficios-container {
+      padding: 20px;
+    }
+  }
+  @media (max-width: 767px) {
+    .beneficios-wrapper {
+      padding: 20px 16px;
+    }
+    .beneficios-container {
+      padding: 24px 16px;
+      border-radius: 16px;
+    }
+    .beneficios-table-wrap {
+      display: none;
+    }
+    .beneficios-summary-mobile {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .beneficios-summary-mobile-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .beneficios-summary-mobile-item:last-child {
+      border-bottom: none;
+    }
+    .beneficios-coupon-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .beneficios-copy-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 8px 12px;
+    }
+    .beneficios-sidemenu {
+      display: none !important;
+    }
+  }
+</style>
+
+<section class="beneficios-wrapper" data-section-id="{{ section.id }}" data-section-type="customers-beneficios">
+  <nav class="beneficios-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Inicio</a>
+    <span>›</span>
+    <a href="{{ routes.account_url }}">Mi cuenta</a>
+    <span>›</span>
+    <span>Mis beneficios</span>
+  </nav>
+
+  <div class="value-picker-wrapper hidden-tablet-and-up" style="margin-bottom: 16px;">
+    <button class="value-picker-button value-picker-button--pill" aria-haspopup="true" aria-expanded="false" aria-controls="account-selector-beneficios" data-action="open-value-picker">
+      Mis beneficios {%- render 'icon', icon: 'arrow-bottom' -%}
+    </button>
+
+    <div id="account-selector-beneficios" class="value-picker" aria-hidden="true">
+      <div class="value-picker__inner">
+        <header class="value-picker__header">
+          <span class="value-picker__title text--strong">{{ 'customer.general.my_account' | t | default: 'Mi cuenta' }}</span>
+          <button class="value-picker__close" data-action="close-value-picker" aria-controls="account-selector-beneficios" aria-label="{{ 'general.accessibility.close' | t | default: 'Cerrar' }}">{% render 'icon', icon: 'close' %}</button>
+        </header>
+
+        <div class="value-picker__choice-list">
+          <a href="{{ routes.account_url }}" class="value-picker__choice-item">{{ 'customer.general.orders' | t | default: 'Mis pedidos' }} {% render 'icon', icon: 'check-2' %}</a>
+          <a href="{{ routes.account_addresses_url }}" class="value-picker__choice-item">{{ 'customer.general.addresses' | t | default: 'Direcciones' }} {% render 'icon', icon: 'check-2' %}</a>
+          <a href="/account?view=datosfiscaless" class="value-picker__choice-item">Datos fiscales {% render 'icon', icon: 'check-2' %}</a>
+          <a href="/apps/subscriptions#/subscriptions/list" class="value-picker__choice-item">Suscripciones {% render 'icon', icon: 'check-2' %}</a>
+          <a href="/pages/programa-de-lealtad" class="value-picker__choice-item">Programa de lealtad {% render 'icon', icon: 'check-2' %}</a>
+          {%- if customer.tags contains 'academy-member' -%}
+            <a href="/apps/mis-cursos" class="value-picker__choice-item">Mis cursos {% render 'icon', icon: 'check-2' %}</a>
+          {%- endif -%}
+          {%- if has_active_benefit -%}
+            <a href="/pages/beneficios" class="value-picker__choice-item is-selected">Mis beneficios {% render 'icon', icon: 'check-2' %}</a>
+          {%- endif -%}
+          <a href="{{ routes.account_logout_url }}" class="value-picker__choice-item" data-no-instant>{{ 'customer.general.logout' | t | default: 'Cerrar sesión' }} {% render 'icon', icon: 'check-2' %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="beneficios-layout">
+    <aside class="beneficios-sidemenu">
+      <a href="{{ routes.account_url }}">{{ 'customer.general.orders' | t | default: 'Mis pedidos' }}</a>
+      <a href="{{ routes.account_addresses_url }}">{{ 'customer.general.addresses' | t | default: 'Direcciones' }}</a>
+      <a href="/account?view=datosfiscaless">Datos fiscales</a>
+      <a href="/apps/subscriptions#/subscriptions/list">Suscripciones</a>
+      <a href="/pages/programa-de-lealtad">Programa de lealtad</a>
+      {%- if customer.tags contains 'academy-member' -%}
+        <a href="/apps/mis-cursos">Mis cursos</a>
+      {%- endif -%}
+      {%- if has_active_benefit -%}
+        <a href="/pages/beneficios" class="is-active">Mis beneficios</a>
+      {%- endif -%}
+      <a href="{{ routes.account_logout_url }}">{{ 'customer.general.logout' | t | default: 'Cerrar sesión' }}</a>
+    </aside>
+
+    <div class="beneficios-container">
+      {%- if has_active_benefit -%}
+        {%- comment -%} Title {%- endcomment -%}
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <h1 style="margin: 0; font-size: 30px; font-weight: 500; color: #000000; letter-spacing: 0.0133em; line-height: 1.2;">Beneficios de tu perfil</h1>
+          <p class="beneficios-section-subtitle">
+            Aquí visualizas los beneficios a los que tienes acceso por tu perfil de {{ profile_label }}.
+          </p>
+        </div>
+
+        {%- comment -%} Resumen de beneficios disponibles {%- endcomment -%}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="beneficios-section-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+              </svg>
+              <h2 class="beneficios-section-title">Resumen de beneficios disponibles</h2>
+            </div>
+            <p class="beneficios-section-subtitle">
+              Revisa de un vistazo todos los beneficios activos, su aplicación y vigencia.
+            </p>
+          </div>
+
+          <div class="beneficios-table-wrap">
+            <table class="beneficios-table">
+              <thead>
+                <tr>
+                  <th style="width: 180px;">Beneficio</th>
+                  <th style="width: 120px;">Aplicación</th>
+                  <th style="width: 120px;">Vigencia</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 14px; font-weight: 500; color: #262626;">Cupón de bienvenida</td>
+                  <td style="color: #737373;">Manual</td>
+                  <td style="color: #737373;">6 meses</td>
+                  <td>150 MXN de descuento en tu próxima compra.</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 14px; font-weight: 500; color: #262626;">Envíos gratis</td>
+                  <td style="color: #737373;">Manual</td>
+                  <td style="color: #737373;">6 meses</td>
+                  <td>3 envíos sin costo a domicilio.</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 14px; font-weight: 500; color: #262626;">Shop (Borgatta + escáner)</td>
+                  <td style="color: #737373;">Automático</td>
+                  <td style="color: #737373;">{% if is_academic_expired %}Vencido{% else %}Según perfil{% endif %}</td>
+                  <td>{% if is_academic_expired %}Periodo académico vencido (descuento no disponible).{% else %}-{{ catalog_discount }} en toda la tienda en línea y escáner intraoral.{% endif %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="beneficios-summary-mobile">
+            <div class="beneficios-summary-mobile-item">
+              <div style="font-size: 14px; font-weight: 500; color: #262626;">Cupón de bienvenida</div>
+              <div style="font-size: 12px; color: #737373;">Aplicación: Manual</div>
+              <div style="font-size: 12px; color: #737373;">Vigencia: 6 meses</div>
+              <div style="font-size: 14px; color: #404040; margin-top: 2px;">150 MXN de descuento en tu próxima compra.</div>
+            </div>
+            <div class="beneficios-summary-mobile-item">
+              <div style="font-size: 14px; font-weight: 500; color: #262626;">Envíos gratis</div>
+              <div style="font-size: 12px; color: #737373;">Aplicación: Manual</div>
+              <div style="font-size: 12px; color: #737373;">Vigencia: 6 meses</div>
+              <div style="font-size: 14px; color: #404040; margin-top: 2px;">3 envíos sin costo a domicilio.</div>
+            </div>
+            <div class="beneficios-summary-mobile-item">
+              <div style="font-size: 14px; font-weight: 500; color: #262626;">Shop (Borgatta + escáner)</div>
+              <div style="font-size: 12px; color: #737373;">Aplicación: Automático</div>
+              <div style="font-size: 12px; color: #737373;">Vigencia: {% if is_academic_expired %}Vencido{% else %}Según perfil{% endif %}</div>
+              <div style="font-size: 14px; color: #404040; margin-top: 2px;">{% if is_academic_expired %}Periodo académico vencido (descuento no disponible).{% else %}-{{ catalog_discount }} en toda la tienda en línea y escáner intraoral.{% endif %}</div>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} Descuento automático en Shop {%- endcomment -%}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="beneficios-section-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              <h2 class="beneficios-section-title">Descuento automático en Shop</h2>
+            </div>
+            <p class="beneficios-section-subtitle">
+              No necesitas ingresar ningún código. Al iniciar sesión con tu cuenta, el descuento de tu perfil se aplica automáticamente en compras elegibles dentro de la tienda.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 16px; padding: 16px; border-radius: 12px; background: #FAF5FF; border: 1px solid #F3E8FF; align-items: flex-start;">
+            <div style="width: 40px; height: 40px; border-radius: 9999px; background: #7E22CE; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+              </svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="font-size: 18px; font-weight: 500; color: #000000; letter-spacing: 0.0222em;">
+                  {% if is_academic_expired %}Descuento académico vencido{% else %}Descuento por perfil aplicado automáticamente{% endif %}
+                </div>
+                <div style="font-size: 14px; color: #404040; letter-spacing: 0.0286em;">
+                  {% if is_academic_expired %}
+                    Tu periodo académico venció, por lo que el descuento automático ya no se aplica en el checkout. Tus cupones vigentes siguen disponibles abajo.
+                  {% else %}
+                    -{{ catalog_discount }} en la tienda en línea y escáner intraoral.
+                  {% endif %}
+                </div>
+              </div>
+              <div style="font-size: 12px; color: #737373; letter-spacing: 0.0333em;">
+                Descuento Shop en productos elegibles. Consulta «Productos que no aplican». No aplica durante los días de AMIC de mayo y noviembre.
+              </div>
+            </div>
+          </div>
+
+          <div class="beneficios-vigencia-card">
+            <div class="beneficios-vigencia-card-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/>
+                <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/>
+                <path d="M17.5 17.5 16 16.3V14"/>
+                <circle cx="16" cy="16" r="6"/>
+              </svg>
+              <div class="beneficios-vigencia-card-dates">
+                <div class="beneficios-vigencia-card-item">
+                  <span class="beneficios-vigencia-card-label">Vigente desde</span>
+                  <span class="beneficios-vigencia-card-value">{{ academic_valid_from }}</span>
+                </div>
+                <div class="beneficios-vigencia-card-item">
+                  <span class="beneficios-vigencia-card-label">Válido hasta</span>
+                  <span class="beneficios-vigencia-card-value">{{ academic_valid_until }}</span>
+                </div>
+              </div>
+            </div>
+            <hr class="beneficios-vigencia-card-divider" />
+            <p class="beneficios-vigencia-card-note">
+              Tu descuento automático en el Shop dura lo que tu ciclo escolar (cuatrimestre, semestre, etc.) desde la fecha de aprobación. Al terminar, se desactiva y debes renovar tu perfil con documento oficial para revalidar tu estatus.
+            </p>
+          </div>
+        </div>
+
+        <hr class="beneficios-divider" />
+
+        {%- comment -%} Cupones para aplicar manualmente {%- endcomment -%}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="beneficios-section-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+              </svg>
+              <h2 class="beneficios-section-title">Cupones para aplicar manualmente</h2>
+            </div>
+            <p class="beneficios-section-subtitle">
+              Estos cupones los introduces tú al momento de pagar. Cada uno tiene una vigencia limitada, así que úsalos antes de que expiren.
+            </p>
+          </div>
+
+          {%- if welcome_coupon != blank or shipping_coupon != blank -%}
+          <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid #C8C8C8; border-radius: 12px; background: #FBFBFD;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              {%- if welcome_coupon != blank -%}
+              <div class="beneficios-coupon-card">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="width: 36px; height: 36px; border-radius: 9999px; background: #2563EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                      <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>
+                    </svg>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 14px; font-weight: 500; color: #000000; letter-spacing: 0.0286em;">Cupón de bienvenida</span>
+                    <span style="font-size: 14px; color: #404040; letter-spacing: 0.0286em;">150 MXN de descuento en tu próxima compra</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="beneficios-copy-btn"
+                  data-copy-code="{{ welcome_coupon }}"
+                  style="background: #EFF6FF;"
+                  onclick="navigator.clipboard.writeText('{{ welcome_coupon }}'); const lbl = this.querySelector('.copy-label'); const orig = lbl.textContent; lbl.textContent = '¡Copiado!'; setTimeout(() => { lbl.textContent = orig; }, 1800);"
+                >
+                  <span class="copy-label">{{ welcome_coupon }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/>
+                  </svg>
+                </button>
+              </div>
+              {%- endif -%}
+
+              {%- if shipping_coupon != blank -%}
+              <div class="beneficios-coupon-card">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="width: 36px; height: 36px; border-radius: 9999px; background: #16A34A; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 14px; font-weight: 500; color: #000000; letter-spacing: 0.0286em;">Envíos gratis</span>
+                    <span style="font-size: 14px; color: #404040; letter-spacing: 0.0286em;">3 envíos sin costo a domicilio</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="beneficios-copy-btn"
+                  data-copy-code="{{ shipping_coupon }}"
+                  style="background: #F0FDF4;"
+                  onclick="navigator.clipboard.writeText('{{ shipping_coupon }}'); const lbl = this.querySelector('.copy-label'); const orig = lbl.textContent; lbl.textContent = '¡Copiado!'; setTimeout(() => { lbl.textContent = orig; }, 1800);"
+                >
+                  <span class="copy-label">{{ shipping_coupon }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/>
+                  </svg>
+                </button>
+              </div>
+              {%- endif -%}
+            </div>
+
+            <div class="beneficios-vigencia-card">
+              <div class="beneficios-vigencia-card-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                  <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/>
+                  <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/>
+                  <path d="M17.5 17.5 16 16.3V14"/>
+                  <circle cx="16" cy="16" r="6"/>
+                </svg>
+                <div class="beneficios-vigencia-card-dates">
+                  <div class="beneficios-vigencia-card-item">
+                    <span class="beneficios-vigencia-card-label">Vigente desde</span>
+                    <span class="beneficios-vigencia-card-value">{{ coupons_valid_from }}</span>
+                  </div>
+                  <div class="beneficios-vigencia-card-item">
+                    <span class="beneficios-vigencia-card-label">Válido hasta</span>
+                    <span class="beneficios-vigencia-card-value">{{ coupons_valid_until }}</span>
+                  </div>
+                </div>
+              </div>
+              <hr class="beneficios-vigencia-card-divider" />
+              <p class="beneficios-vigencia-card-note">
+                Ambos beneficios son manuales, no son renovables y tienes 6 meses para ocuparlos. Asegúrate de que tu compra no incluya productos excluidos.
+              </p>
+            </div>
+          </div>
+          {%- else -%}
+          <div style="padding: 16px; border: 1px solid #E5E5E5; border-radius: 12px; background: #FBFBFD; font-size: 14px; color: #737373;">
+            No tienes cupones manuales disponibles actualmente.
+          </div>
+          {%- endif -%}
+        </div>
+
+        <hr class="beneficios-divider" />
+
+        {%- comment -%} Preguntas frecuentes {%- endcomment -%}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="beneficios-section-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+            </svg>
+            <h2 class="beneficios-section-title">Preguntas frecuentes</h2>
+          </div>
+
+          <div class="beneficios-faq-item">
+            <div class="beneficios-section-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: #000000;">¿Cómo aplico mis beneficios?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #626262; line-height: 1.5;">
+              Puedes usar cupones manualmente en el checkout o dejar que el descuento automático se aplique solo en compras elegibles dentro de la tienda.
+            </p>
+          </div>
+
+          <div class="beneficios-faq-item">
+            <div class="beneficios-section-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: #000000;">¿Qué productos no están incluidos?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #626262; line-height: 1.5;">
+              Algunos productos están excluidos de los beneficios. Consulta "<span role="link" aria-disabled="true" style="color: #626262; text-decoration: underline; cursor: default;">Productos que no aplican</span>" para ver la lista actualizada.
+            </p>
+          </div>
+
+          <div class="beneficios-faq-item">
+            <div class="beneficios-section-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: #000000;">¿Cuándo no aplica el descuento Shop?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #626262; line-height: 1.5;">
+              Los Descuentos automáticos en Shop no estarán vigentes durante las campañas que Borgatta anuncie (Ej: AMIC.)
+            </p>
+          </div>
+
+          <div class="beneficios-faq-item">
+            <div class="beneficios-section-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: #000000;">¿Cuándo vence mi vigencia?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #626262; line-height: 1.5;">
+              Tu cupón de bienvenida y tus 3 envíos gratis son válidos durante 6 meses desde que se aprueba tu solicitud de estudiante. Revisa su vigencia en Shop (en esta misma página), dentro de las secciones Cupones para aplicar manualmente y Descuento automático.
+            </p>
+          </div>
+
+          <div class="beneficios-faq-item">
+            <div class="beneficios-section-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3792E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span style="font-size: 14px; font-weight: 500; color: #000000;">¿Se renuevan los beneficios del cupón de bienvenida y los envíos gratis?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #626262; line-height: 1.5;">
+              No, ninguno de estos beneficios es renovable. Cuentas con un plazo de 6 meses para aplicarlos manualmente: el cupón de bienvenida es de un solo uso y el envío gratis puedes utilizarlo únicamente en 3 ocasiones durante ese periodo.
+            </p>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 8px; padding: 16px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top: 2px;">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+            <span style="font-size: 12px; color: #737373; line-height: 1.5;">
+              Consulta la página de <span role="link" aria-disabled="true" style="color: #737373; text-decoration: underline; cursor: default;">Términos y condiciones de Borgatta</span> para conocer las reglas completas, exclusiones y condiciones de uso de tus beneficios.
+            </span>
+          </div>
+        </div>
+      {%- elsif customer == blank -%}
+        <div style="text-align: center; padding: 32px 16px;">
+          <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #191F22;">Inicia sesión para ver tus beneficios</h1>
+          <p style="margin: 0 0 20px; font-size: 14px; color: #626262;">
+            Necesitas iniciar sesión en la tienda para consultar los beneficios de tu perfil.
+          </p>
+          <a href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}" style="display: inline-block; padding: 10px 20px; border-radius: 8px; background: #3792E6; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500;">
+            Iniciar sesión
+          </a>
+        </div>
+      {%- else -%}
+        <div style="text-align: center; padding: 32px 16px;">
+          <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #191F22;">Sin beneficios activos</h1>
+          <p style="margin: 0 0 20px; font-size: 14px; color: #626262;">
+            Esta sección está disponible únicamente para cuentas con una solicitud aprobada de Estudiantes o Vinculación Educativa.
+          </p>
+          <a href="{{ routes.account_url }}" style="display: inline-block; padding: 10px 20px; border-radius: 8px; background: #3792E6; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500;">
+            Ir a Mi cuenta
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mis beneficios",
+  "settings": []
+}
+{% endschema %}
