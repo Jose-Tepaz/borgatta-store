@@ -74,6 +74,11 @@
             {%- render 'product-info' -%}
           </div>
 
+          {%- comment -%} Carrusel de fotos bajo la tarjeta del producto (solo template odontograma, PRO-2367) {%- endcomment -%}
+          {%- if product.template_suffix == 'odontograma' -%}
+            {%- render 'product-photo-carousel', product: product -%}
+          {%- endif -%}
+
           {%- for block in section.blocks -%}
             {%- case block.type -%}
               {%- comment -%}
