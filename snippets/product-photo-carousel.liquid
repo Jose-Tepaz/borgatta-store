@@ -1,0 +1,143 @@
+{%- comment -%}
+  Carrusel de fotos del producto, para brackets pieza suelta (PRO-2367).
+
+  Diseño Figma: tarjeta aparte DEBAJO de la tarjeta del producto (odontograma,
+  precio, cantidad y botones). El acomodo depende de cuántas fotos hay
+  (data-odo-layout):
+
+    Escritorio (≥ 1000px)
+      1        una foto de 411px, centrada
+      2        dos fotos de 411px, centradas
+      3        tres fotos que llenan el ancho
+      many     tres fotos a la vista y, a la derecha, una columna de miniaturas
+               con las demás, que no se mueven. La fila
+               siempre muestra 3 fotos seguidas que terminan en la miniatura
+               elegida (borde azul): cada miniatura posterior corre la fila hacia
+               la izquierda; tocar la elegida la quita y vuelve a las 3 primeras fotos
+    Móvil y tablet (< 1000px)
+      una foto grande y debajo las miniaturas de todas las fotos (si hay más de
+      una); la activa lleva borde azul y al tocar otra se muestra en grande
+
+  No es un slider con arrastre; en escritorio la fila se desliza al elegir una miniatura y las miniaturas no se mueven. En pantallas táctiles, al tocar una foto se
+  abre en grande (visor con X, flechas y deslizar entre fotos). Ver
+  assets/odontograma-carousel.js.
+
+  Solo se renderiza en el template "odontograma" (ver sections/main-product.liquid).
+
+  IMPORTANTE: este componente es autónomo a propósito. NO usa clases
+  product-gallery* ni el markup de la galería nativa: ProductGallery (theme.js)
+  cuenta todos los .product-gallery__carousel-item de la sección para el
+  lightbox móvil, y duplicaría o desalinearía las imágenes. El zoom y las
+  miniaturas los maneja assets/odontograma-carousel.js. No toca el odontograma
+  ni sus reglas A–F (assets/odontograma-doc.md §3).
+
+  Si el producto no tiene imágenes no renderiza nada (no deja una tarjeta vacía).
+
+  Parámetros:
+    product - el producto actual
+{%- endcomment -%}
+
+{%- assign photos = product.media | where: 'media_type', 'image' -%}
+
+{%- if photos.size > 0 -%}
+  {%- if photos.size > 3 -%}
+    {%- assign photo_layout = 'many' -%}
+  {%- else -%}
+    {%- assign photo_layout = photos.size | append: '' -%}
+  {%- endif -%}
+
+  <div class="product-block-list__item product-block-list__item--photos">
+    <div class="card odo-carousel" data-odo-layout="{{ photo_layout }}">
+      <div class="card__section">
+        <div class="odo-carousel__body">
+          <div class="odo-carousel__main">
+            <div class="odo-carousel__track" role="region" aria-label="{{ product.title | escape }}">
+              {%- for media in photos -%}
+                {%- comment -%} El alt puede traer "texto # grupo": solo se usa la parte del texto {%- endcomment -%}
+                {%- assign photo_alt = media.alt | split: '#' | first | strip -%}
+
+                <div class="odo-carousel__frame" data-odo-index="{{ forloop.index0 }}" data-odo-zoom="{{ media | image_url: width: 1600 }}">
+                  <img
+                    class="odo-carousel__img"
+                    src="{{ media | image_url: width: 800 }}"
+                    srcset="{{ media | image_url: width: 400 }} 400w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1200 }} 1200w"
+                    sizes="(min-width: 1000px) 411px, (min-width: 600px) 480px, 90vw"
+                    width="{{ media.width }}"
+                    height="{{ media.height }}"
+                    alt="{{ photo_alt | default: product.title | escape }}"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- comment -%}
+              Con cursor: texto de zoom al pasar el mouse. En pantallas táctiles:
+              aviso de que al tocar la foto se abre en grande (ver odontograma.css).
+            {%- endcomment -%}
+            <p class="odo-carousel__hint">
+              {%- render 'icon', icon: 'zoom' -%}
+              <span class="odo-carousel__hint-text odo-carousel__hint-text--hover">{{ 'product.general.zoom' | t }}</span>
+              <span class="odo-carousel__hint-text odo-carousel__hint-text--touch">{{ 'product.general.zoom_mobile' | t }}</span>
+            </p>
+          </div>
+
+          {%- if photos.size > 1 -%}
+            <div class="odo-carousel__thumbs">
+              <div class="odo-carousel__thumb-list">
+                {%- for media in photos -%}
+                  {%- assign photo_alt = media.alt | split: '#' | first | strip | default: product.title -%}
+
+                  <button
+                    type="button"
+                    class="odo-carousel__thumb{% if forloop.first %} is-active{% endif %}"
+                    data-odo-index="{{ forloop.index0 }}"
+                    aria-label="{{ photo_alt | escape }} ({{ forloop.index }}/{{ photos.size }})"
+                    {% if forloop.first %}aria-current="true"{% endif %}
+                  >
+                    <img
+                      src="{{ media | image_url: width: 160 }}"
+                      width="70"
+                      height="70"
+                      alt=""
+                      loading="lazy"
+                    >
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%}
+          Vista en grande para pantallas táctiles (la abre odontograma-carousel.js
+          al tocar una foto). Imita el visor del theme: X para cerrar, flechas,
+          contador y deslizar entre fotos. El JS la copia al body y rellena las fotos.
+        {%- endcomment -%}
+        <template class="odo-carousel__lightbox-template">
+          <div class="odo-lightbox" role="dialog" aria-modal="true" aria-label="{{ product.title | escape }}">
+            <div class="odo-lightbox__track"></div>
+
+            <button type="button" class="odo-lightbox__button odo-lightbox__close" aria-label="{{ 'general.accessibility.close' | t }}">
+              {%- render 'icon', icon: 'close-2' -%}
+            </button>
+
+            {%- if photos.size > 1 -%}
+              <button type="button" class="odo-lightbox__button odo-lightbox__prev" aria-label="{{ 'general.accessibility.previous' | t }}">
+                {%- render 'icon', icon: 'arrow-left' -%}
+              </button>
+              <button type="button" class="odo-lightbox__button odo-lightbox__next" aria-label="{{ 'general.accessibility.next' | t }}">
+                {%- render 'icon', icon: 'arrow-right' -%}
+              </button>
+              <p class="odo-lightbox__pagination">
+                <span class="odo-lightbox__current">1</span> / <span>{{ photos.size }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ 'odontograma-carousel.js' | asset_url }}" defer></script>
+{%- endif -%}
