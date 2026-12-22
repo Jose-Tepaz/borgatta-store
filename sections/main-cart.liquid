@@ -121,7 +121,15 @@
                                 </ul>
                               {%- endunless -%}
 
-                              <div class="line-item__price-list">
+                              {%- assign benefit_pct = blank -%}
+                              {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                                {%- assign discount_title = discount_allocation.discount_application.title -%}
+                                {%- if discount_title contains 'Beneficio ' and discount_title contains '(-' -%}
+                                  {%- assign benefit_pct = discount_title | split: '(-' | last | split: '%' | first -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+
+                              <div class="line-item__price-list{% if benefit_pct != blank %} student-benefit-line{% endif %}">
                                 {%- if line_item.original_price > line_item.final_price -%}
                                   {%- if line_item.final_price == 0 -%}
                                     <span class="line-item__price line-item__price--highlight">{{ 'cart.general.free' | t }}</span>
@@ -165,6 +173,11 @@
                               {%- if line_item.line_level_discount_allocations != blank -%}
                                 <ul class="line-item__discount-list" role="list">
                                   {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                                    {%- assign discount_title = discount_allocation.discount_application.title -%}
+                                    {%- if discount_title contains 'Beneficio ' and discount_title contains '(-' -%}
+                                      <li class="student-benefit-cart-pill">-{{ benefit_pct }} %</li>
+                                      {%- continue -%}
+                                    {%- endif -%}
                                     <li class="line-item__discount">
                                       {%- render 'icon', icon: 'sale' -%}{{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
                                     </li>
@@ -387,7 +400,20 @@
 
                     {%- if total_discount > 0 -%}
                       {%- capture amount_saved -%}<span>{{ total_discount | money }}</span>{%- endcapture -%}
-                      <span class="cart-recap__amount-saved">{{ 'cart.general.amount_saved_html' | t: amount_saved: amount_saved }}</span>
+                      {%- assign has_benefit_discount = false -%}
+                      {%- for line_item in cart.items -%}
+                        {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                          {%- if discount_allocation.discount_application.title contains 'Beneficio ' -%}
+                            {%- assign has_benefit_discount = true -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endfor -%}
+                      {%- if has_benefit_discount -%}
+                        <span class="cart-recap__amount-saved student-benefit-saved">¡Has ahorrado {{ amount_saved }}!</span>
+                        {%- render 'student-benefit-cart-styles' -%}
+                      {%- else -%}
+                        <span class="cart-recap__amount-saved">{{ 'cart.general.amount_saved_html' | t: amount_saved: amount_saved }}</span>
+                      {%- endif -%}
                     {%- endif -%}
 
                     {%- if section.settings.enable_order_notes -%}

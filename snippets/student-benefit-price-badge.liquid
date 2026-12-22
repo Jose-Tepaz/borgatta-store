@@ -1,0 +1,263 @@
+{%- comment -%}
+  Muestra el precio con descuento de beneficio (Estudiantes / Vinculación Educativa).
+  Reglas alineadas con student-benefit-discount/src/run.ts:
+  - Excluye productos con tag `beneficio:excluido`
+  - 6% en catálogo para `beneficio:vinculacion-activo`
+  - 5% en catálogo para `beneficio:estudiante-activo`
+  - El descuento se trunca a centavos (PRO-2407 lo igualó al checkout; confirmar en un carrito real antes de publicar, ver docs/deploy-beneficios-prod-backup.md)
+
+  Diseño: Figma "Descuento de productos" (6167-8172).
+  `display`: vacío = precio; 'card' = precio + etiqueta sobre la imagen;
+  'title' = etiquetas de porcentaje y perfil; 'search' = precio en sugerencias.
+{%- endcomment -%}
+{%- assign PCT_ESTUDIANTE = 5 -%}
+{%- assign PCT_VINCULACION = 6 -%}
+
+{%- if customer -%}
+  {%- capture benefit_active_state -%}{%- render 'student-benefit-state', output: 'active' -%}{%- endcapture -%}
+  {%- capture TAG_PRODUCTO_EXCLUIDO -%}{%- render 'student-benefit-state', output: 'excluded_tag' -%}{%- endcapture -%}
+  {%- assign has_vinculacion = false -%}
+  {%- assign has_student = false -%}
+  {%- if benefit_active_state == 'vinculacion' -%}
+    {%- assign has_vinculacion = true -%}
+  {%- elsif benefit_active_state == 'estudiante' -%}
+    {%- assign has_student = true -%}
+  {%- endif -%}
+
+  {%- if has_vinculacion or has_student -%}
+    {%- unless product.tags contains TAG_PRODUCTO_EXCLUIDO -%}
+      {%- assign benefit_pct = PCT_ESTUDIANTE -%}
+      {%- if has_vinculacion -%}
+        {%- assign benefit_pct = PCT_VINCULACION -%}
+      {%- endif -%}
+
+      {%- assign discount_amount = base_price | times: benefit_pct | divided_by: 100 -%}
+      {%- assign discounted_price = base_price | minus: discount_amount -%}
+
+      {%- capture discounted_money -%}
+        {%- if settings.currency_code_enabled -%}{{ discounted_price | money_with_currency }}{%- else -%}{{ discounted_price | money }}{%- endif -%}
+      {%- endcapture -%}
+      {%- capture base_money -%}
+        {%- if settings.currency_code_enabled -%}{{ base_price | money_with_currency }}{%- else -%}{{ base_price | money }}{%- endif -%}
+      {%- endcapture -%}
+
+      {%- if display == 'title' -%}
+        <div class="student-benefit-pills">
+          <span class="student-benefit-pill">-{{ benefit_pct }} %</span>
+          <span class="student-benefit-pill student-benefit-pill--profile">{% if has_vinculacion %}Vinculación educativa{% else %}Estudiantes{% endif %}</span>
+        </div>
+      {%- elsif display == 'search' -%}
+        <span class="student-benefit-search">
+          <span class="student-benefit-price__amount student-benefit-price__amount--small">{{ discounted_money }}</span>
+          <span class="student-benefit-price__compare">{{ base_money }}</span>
+        </span>
+      {%- else -%}
+        <div
+          class="student-benefit-price"
+          data-student-benefit-price
+          data-benefit-pct="{{ benefit_pct }}"
+          data-currency-code-enabled="{{ settings.currency_code_enabled }}"
+          data-money-format="{{ shop.money_format | escape }}"
+          data-money-with-currency-format="{{ shop.money_with_currency_format | escape }}"
+        >
+          {%- if display == 'card' -%}
+            <span class="student-benefit-pill student-benefit-pill--overlay">-{{ benefit_pct }} %</span>
+          {%- endif -%}
+          <div class="student-benefit-price__row">
+            <span class="student-benefit-price__amount">{{ discounted_money }}</span>
+            <span class="student-benefit-price__compare">{{ base_money }}</span>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {% raw %}
+      <script>
+        (function () {
+          if (window.__borgattaStudentBenefitVariantBound) return;
+          window.__borgattaStudentBenefitVariantBound = true;
+
+          function formatCents(cents, container) {
+            var useCurrencyCode = container.getAttribute('data-currency-code-enabled') === 'true';
+            var format = useCurrencyCode
+              ? (window.theme && window.theme.moneyWithCurrencyFormat) ||
+                container.getAttribute('data-money-with-currency-format') ||
+                '${{amount}} MXN'
+              : (window.theme && window.theme.moneyFormat) ||
+                container.getAttribute('data-money-format') ||
+                '${{amount}}';
+
+            if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
+              return window.Shopify.formatMoney(cents, format);
+            }
+
+            var amount = (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return format
+              .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, Math.round(cents / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','))
+              .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/g, amount.replace('.', ','))
+              .replace(/\{\{\s*amount\s*\}\}/g, amount);
+          }
+
+          // El widget de suscripciones pinta "Comprar una sola vez" con el precio de lista.
+          function setText(el, text) {
+            if (el && el.textContent !== text) el.textContent = text;
+          }
+
+          function syncPurchaseOptions() {
+            var badge = document.querySelector('.product-form [data-student-benefit-price]');
+            if (!badge) return;
+
+            var selected = document.querySelector('.appstle_sub_widget input[name="selling_plan"]:checked');
+            document.body.classList.toggle('student-benefit-subscription', Boolean(selected && !selected.closest('.appstle_one_time_details_wrapper')));
+
+            var wrapper = document.querySelector('.appstle_one_time_price_wrapper');
+            var amount = badge.querySelector('.student-benefit-price__amount');
+            var compare = badge.querySelector('.student-benefit-price__compare');
+            if (!wrapper || !amount || !compare) return;
+
+            var price = amount.textContent.trim();
+            var base = compare.textContent.trim();
+            setText(wrapper.querySelector('.appstle_subscription_amount'), price);
+            setText(wrapper.querySelector('.appstle_subscription_amount-appstle-sr-only'), 'Precio con beneficio ' + price);
+            setText(wrapper.querySelector('.appstle_subscription_amount_compare_at_price'), base);
+            setText(wrapper.querySelector('.appstle_subscription_amount_compare_at_price-appstle-sr-only'), 'Precio habitual ' + base);
+          }
+
+          var pending = false;
+          function scheduleSync() {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+              pending = false;
+              syncPurchaseOptions();
+            });
+          }
+
+          function watchPurchaseOptions() {
+            var form = document.querySelector('.product-form');
+            if (!form) return;
+            // Se observa solo la sección del producto (donde Appstle pinta su widget), no todo el body:
+            // el carrito lateral, los carruseles y la búsqueda quedan fuera.
+            var scope = form.closest('[id^="shopify-section"], main') || document.body;
+            new MutationObserver(scheduleSync).observe(scope, { childList: true, subtree: true, characterData: true });
+            document.addEventListener('change', scheduleSync);
+            scheduleSync();
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', watchPurchaseOptions);
+          } else {
+            watchPurchaseOptions();
+          }
+
+          document.addEventListener('variant:changed', function (event) {
+            var scope = event.target && event.target.querySelectorAll ? event.target : document;
+            var badges = scope.querySelectorAll('[data-student-benefit-price]');
+            if (!badges.length) return;
+
+            var variant = event.detail && event.detail.variant;
+            badges.forEach(function (badge) {
+              if (!variant || typeof variant.price !== 'number') {
+                badge.style.display = 'none';
+                return;
+              }
+              badge.style.display = '';
+              var pct = parseInt(badge.getAttribute('data-benefit-pct') || '0', 10);
+              if (!pct) return;
+
+              var discountAmount = Math.floor((variant.price * pct) / 100);
+              var discounted = Math.max(0, variant.price - discountAmount);
+
+              var amountEl = badge.querySelector('.student-benefit-price__amount');
+              var compareEl = badge.querySelector('.student-benefit-price__compare');
+              if (amountEl) amountEl.textContent = formatCents(discounted, badge);
+              if (compareEl) compareEl.textContent = formatCents(variant.price, badge);
+            });
+          });
+        })();
+      </script>
+      {% endraw %}
+
+      <style>
+        .product-item__price-list:has(~ .student-benefit-price),
+        .price-list:has(~ .student-benefit-price),
+        .mini-cart__price-list:has(~ .student-benefit-price) {
+          display: none !important;
+        }
+        .product-item { position: relative; }
+        .appstle_one_time_price_wrapper .appstle_subscription_amount_compare_at_price {
+          text-decoration: line-through;
+          margin-left: 6px;
+        }
+        body.student-benefit-subscription .student-benefit-pills,
+        body.student-benefit-subscription .product-form .student-benefit-price {
+          display: none;
+        }
+        body.student-benefit-subscription .product-form .price-list:has(~ .student-benefit-price) {
+          display: flex !important;
+        }
+        .student-benefit-price {
+          margin-top: 8px;
+        }
+        .student-benefit-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-bottom: 12px;
+        }
+        .student-benefit-pill {
+          display: inline-flex;
+          align-items: center;
+          padding: 4px 8px;
+          border: 1px solid #16A34A;
+          border-radius: 9999px;
+          background: #16A34A;
+          color: #FFFFFF;
+          font-size: 12px;
+          font-weight: 400;
+          letter-spacing: 0.4px;
+          line-height: normal;
+          white-space: nowrap;
+        }
+        .student-benefit-pill--profile {
+          background: transparent;
+          color: #16A34A;
+        }
+        .student-benefit-pill--overlay {
+          position: absolute;
+          top: 24px;
+          right: 24px;
+          z-index: 2;
+        }
+        .product-item--list .student-benefit-pill--overlay {
+          right: auto;
+          left: 24px;
+          top: 12px;
+        }
+        .student-benefit-price__row,
+        .student-benefit-search {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .student-benefit-price__amount {
+          font-size: 24px;
+          font-weight: 400;
+          letter-spacing: 0.4px;
+          line-height: normal;
+          color: #16A34A;
+        }
+        .student-benefit-price__amount--small {
+          font-size: 14px;
+        }
+        .student-benefit-price__compare {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #99A1AF;
+          text-decoration: line-through;
+        }
+      </style>
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}

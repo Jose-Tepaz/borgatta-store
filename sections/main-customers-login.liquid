@@ -20,34 +20,133 @@
       {%- assign login_default_visibility = 'display: block' -%}
     {%- endif -%}
 
-    {%- form 'customer_login', name: 'login', class: 'form form--main', id: 'customer_login', style: login_default_visibility -%}
-      <header class="form__header">
-        <h1 class="form__title heading h1">{{ 'customer.login.login' | t }} </h1>
-        <p class="form__legend">{{ 'customer.login.description' | t }}</p>
+    {%- form 'customer_login', name: 'login', class: 'acct-login', id: 'customer_login', novalidate: 'novalidate', style: login_default_visibility -%}
+      <!-- Login con el diseño de Figma #5686:10922 -->
+      <div class="acct-login__inner">
+      <header class="acct-login__header">
+        <h1 class="acct-login__title">Iniciar sesión</h1>
+        <p class="acct-login__legend">Ingresar tu e-mail y contraseña:</p>
       </header>
 
-      {%- if form.errors -%}
-        <p class="alert alert--error" id="login-form-error">{{ form.errors.messages['form'] }}</p>
-      {%- endif -%}
+      <div class="acct-login__body">
+        <div id="acct-login-alert" class="acct-login__alert" role="alert" {% unless form.errors %}style="display: none;"{% endunless %}>
+          <span id="acct-login-alert-text">
+            {%- if form.errors -%}
+              {%- if form.errors.messages['form'] contains '#recover' -%}
+                Correo electrónico o contraseña incorrectos.
+              {%- else -%}
+                {{ form.errors.messages['form'] | default: 'Correo electrónico o contraseña incorrectos.' }}
+              {%- endif -%}
+            {%- else -%}
+              Completa los campos obligatorios para continuar
+            {%- endif -%}
+          </span>
+        </div>
 
-      <div class="form__input-wrapper form__input-wrapper--labelled">
-        <input type="email" id="customer[email]" class="form__field form__field--text" name="customer[email]" required="required" {% if form.errors %}aria-invalid="true" aria-describedby="login-form-error"{% endif %}>
-        <label for="customer[email]" class="form__floating-label">{{ 'customer.login.email' | t }}</label>
+        <div class="acct-login__fields">
+          <div>
+            <input type="email" id="customer[email]" class="acct-login__input {% if form.errors %}is-error{% endif %}" name="customer[email]" placeholder="Email" autocomplete="email" required="required" {% if form.errors %}aria-invalid="true" aria-describedby="acct-login-alert"{% endif %}>
+            <span id="acct-login-email-error" class="acct-login__field-error" style="display: none;">Ingresa un correo válido como nombre@ejemplo.com</span>
+          </div>
+          <div>
+            <div class="acct-login__pass">
+              <input type="password" id="customer[password]" class="acct-login__input acct-login__input--icon {% if form.errors %}is-error{% endif %}" name="customer[password]" placeholder="Contraseña" autocomplete="current-password" required="required" {% if form.errors %}aria-invalid="true" aria-describedby="acct-login-alert"{% endif %}>
+              <button type="button" id="acct-login-toggle" class="acct-login__eye" aria-label="Mostrar contraseña" aria-pressed="false">
+                <img src="{{ 'vinculacion-eye.svg' | asset_url }}" width="16" height="16" alt="">
+              </button>
+            </div>
+            <span id="acct-login-password-error" class="acct-login__field-error" style="display: none;">Ingresa tu contraseña.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="acct-login__submit">Entrar</button>
       </div>
 
-      <div class="form__input-wrapper form__input-wrapper--labelled">
-        <input type="password" id="customer[password]" class="form__field form__field--text" name="customer[password]" required="required" autocomplete="current-password" {% if form.errors %}aria-invalid="true" aria-describedby="login-form-error"{% endif %}>
-        <label for="customer[password]" class="form__floating-label">{{ 'customer.login.password' | t }}</label>
+      <p class="acct-login__disclaimer">{{- 'shopify.online_store.spam_detection.disclaimer_html' | t -}}</p>
+
+      <div class="acct-login__links">
+        <p>¿Nuevo cliente? <a href="{{ routes.account_register_url }}">Crear cuenta</a></p>
+        <p>¿Olvidaste tu contraseña? <button type="button" data-action="toggle-login-form">Recuperar contraseña</button></p>
+      </div>
       </div>
 
-      <button type="submit" class="form__submit button button--primary button--full">{{ 'customer.login.submit' | t }}</button>
-
-      <small class="form__spam-disclaimer">{{- 'shopify.online_store.spam_detection.disclaimer_html' | t -}}</small>
-
-      <div class="form__secondary-action">
-        <p>{{ 'customer.login.new_customer' | t }} <a href="{{ routes.account_register_url }}" class="link link--accented">{{ 'customer.login.create_your_account' | t }}</a></p>
-        <p>{{ 'customer.login.lost_password' | t }} <button type="button" data-action="toggle-login-form" class="link link--accented">{{ 'customer.login.recover_password' | t }}</button></p>
-      </div>
+      <style>
+        .acct-login { max-width: 473px; margin: 0 auto; padding: 40px 16px 80px; }
+        .acct-login__inner { display: flex; flex-direction: column; gap: 36px; }
+        .acct-login__header { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+        .acct-login__title { margin: 0; font-size: 30px; line-height: 36px; font-weight: 500; color: #191F22; }
+        .acct-login__legend { margin: 0; line-height: normal; font-size: 16px; color: #636363; letter-spacing: 0.4px; }
+        .acct-login__body { display: flex; flex-direction: column; gap: 36px; }
+        .acct-login__fields { display: flex; flex-direction: column; gap: 12px; }
+        .acct-login__alert { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 20px; font-weight: 500; color: #C10007; text-align: left; }
+        .acct-login__alert a { color: inherit; text-decoration: underline; }
+        .acct-login__pass { position: relative; }
+        .acct-login__input { width: 100%; height: 52px; box-sizing: border-box; border: 1px solid #E5E5E5; border-radius: 24px; background: #fff; padding: 0 22px; font-size: 16px; color: #191F22; letter-spacing: 0.4px; outline: none; }
+        .acct-login__input::placeholder { color: #636363; letter-spacing: 0.4px; }
+        .acct-login__input:focus { border-color: #3792E6; }
+        .acct-login__input--icon { padding-right: 54px; }
+        .acct-login__input.is-error { border-color: #DC2626; }
+        .acct-login__field-error { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: #DC2626; }
+        .acct-login__eye { position: absolute; top: 50%; right: 22px; transform: translateY(-50%); width: 16px; height: 16px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; }
+        .acct-login__eye img { display: block; width: 16px; height: 16px; }
+        .acct-login__submit { width: 100%; height: 52px; border: 0; border-radius: 28px; background: #3792E6; color: #fff; font-size: 16px; font-weight: 500; letter-spacing: 0.4px; cursor: pointer; transition: background-color .2s ease; }
+        .acct-login__submit:hover { background: #2F7FCB; }
+        .acct-login__disclaimer { margin: 0; line-height: normal; text-align: center; font-size: 16px; color: #636363; letter-spacing: 0.4px; }
+        .acct-login__disclaimer a { color: inherit; text-decoration: underline; }
+        .acct-login__links { display: flex; flex-direction: column; gap: 12px; text-align: center; font-size: 16px; color: #636363; letter-spacing: 0.4px; }
+        .acct-login__links p { margin: 0; line-height: normal; }
+        .acct-login__links a, .acct-login__links button { color: #3792E6; font-weight: 500; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; cursor: pointer; }
+      </style>
+      <script>
+        (function () {
+          var form = document.getElementById('customer_login');
+          var email = document.getElementById('customer[email]');
+          var pass = document.getElementById('customer[password]');
+          var alertBox = document.getElementById('acct-login-alert');
+          var alertText = document.getElementById('acct-login-alert-text');
+          var emailErr = document.getElementById('acct-login-email-error');
+          var passErr = document.getElementById('acct-login-password-error');
+          var toggle = document.getElementById('acct-login-toggle');
+          {%- if form.errors -%}
+          // PRO-2403-02 paso 4: tras un intento fallido desde el link de Vinculación educativa se conserva el link
+          try {
+            var saved = JSON.parse(sessionStorage.getItem('borgatta_vinculacion_return') || 'null');
+            if (saved && typeof saved.path === 'string' && saved.path.indexOf('/pages/vinculacion-educativa') === 0 && Date.now() - saved.at < 30 * 60 * 1000) {
+              var returnTo = document.createElement('input');
+              returnTo.type = 'hidden';
+              returnTo.name = 'return_to';
+              returnTo.value = saved.path;
+              form.appendChild(returnTo);
+            }
+          } catch (e) {}
+          {%- else -%}
+          // Una visita al login sin error es otro punto de entrada: se descarta el link guardado del convenio
+          try { sessionStorage.removeItem('borgatta_vinculacion_return'); } catch (e) {}
+          {%- endif -%}
+          if (toggle) {
+            toggle.addEventListener('click', function () {
+              var show = pass.type === 'password';
+              pass.type = show ? 'text' : 'password';
+              toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+              toggle.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+            });
+          }
+          function clear(input, err) { input.classList.remove('is-error'); if (err) err.style.display = 'none'; }
+          email.addEventListener('input', function () { clear(email, emailErr); });
+          pass.addEventListener('input', function () { clear(pass, passErr); });
+          form.addEventListener('submit', function (e) {
+            var v = email.value.trim(), empty = false, invalid = false;
+            if (!v) { empty = true; } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { invalid = true; }
+            if (empty || invalid) { email.classList.add('is-error'); emailErr.style.display = 'block'; }
+            if (!pass.value) { empty = true; pass.classList.add('is-error'); passErr.style.display = 'block'; }
+            if (empty || invalid) {
+              e.preventDefault();
+              alertText.textContent = empty ? 'Completa los campos obligatorios para continuar' : 'Verifica tu información para continuar';
+              alertBox.style.display = 'block';
+            }
+          });
+        })();
+      </script>
     {%- endform -%}
 
     {%- comment -%}
