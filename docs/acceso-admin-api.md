@@ -1,6 +1,6 @@
 # Acceso a la Admin API de Shopify (CLI)
 
-Última actualización: 2026-11-30
+Última actualización: 2026-12-14
 Fuente: sesión con José del 2026-11-24; consultas de lectura contra `borgattastore.myshopify.com`.
 
 ## Herramientas establecidas
@@ -47,6 +47,8 @@ Inventario: hoy solo hay `read_inventory`. Editarlo requiere agregar `write_inve
 
 No hay scopes de escritura para descuentos, clientes, pedidos, inventario ni themes.
 
+**Ampliación puntual del 2026-11-30 (PRO-2527):** José agregó `write_customers`, `write_orders` y `read_all_orders` a su sesión para limpiar tags (ver [Tags de la tienda](tags-tienda.md)). No forman parte de la lista estándar. Repetir el login con la lista de arriba los quita. `read_all_orders` permite ver pedidos de más de 60 días. El 2026-12-14 se volvieron a pedir para quitar los tags ODI.
+
 ## Cómo activar o ampliar scopes
 
 Ejecutar en la terminal (en Claude Code, con el prefijo `!` para que quede en la sesión). Abre el navegador para autorizar. Siempre se piden **todos** los scopes deseados juntos, no solo el nuevo:
@@ -63,6 +65,18 @@ shopify store execute --store borgattastore.myshopify.com --query 'query { shop 
 
 Si una consulta devuelve `ACCESS_DENIED ... requiredAccess`, falta ese scope: agregarlo a la lista y repetir el login. Para quitar escritura, repetir el login solo con los `read_*`.
 
+### Los permisos de staff limitan los scopes
+
+El token es online: Shopify le da solo los scopes que el usuario de staff que hizo el login puede usar en el admin. Pedir un scope no basta si la cuenta no tiene ese permiso. Para ver los scopes efectivos:
+
+```bash
+shopify store execute --store borgattastore.myshopify.com --query '{ currentAppInstallation { accessScopes { handle } } }'
+```
+
+Si falta un scope que se pidió, por ejemplo `write_products`, repetir el login no lo arregla. Alguien con permiso para gestionar usuarios debe dar el permiso en *Configuración → Usuarios* (por ejemplo, crear y editar productos); nadie puede cambiarse sus propios permisos. Después, repetir el login.
+
+El 2026-12-10 la sesión de José tenía solo `read_products` aunque se habían pedido los 11 scopes. El 2026-12-11, con el permiso de staff ya dado y tras repetir el login, quedó con los 11.
+
 Scopes que se pueden agregar si hace falta, con autorización de José: `write_discounts`, `write_customers`, `write_inventory`, `write_themes`, `read_online_store_pages` y `write_online_store_pages` (solo páginas).
 
 ## Reglas de uso
@@ -72,6 +86,12 @@ Scopes que se pueden agregar si hace falta, con autorización de José: `write_d
 - **Páginas:** son contenido compartido por todos los themes. Crear sin publicar; publicar es una acción aparte.
 - **Datos personales:** `read_customers` y `read_orders` exponen datos de clientes. No copiarlos al repo ni a la documentación.
 - Para consultas grandes, paginar y escribir los resultados en el scratchpad de la sesión, no en el repo.
+
+## Limitaciones observadas (2026-11-30)
+
+- **Pedidos:** la sesión no tiene `read_all_orders`, así que solo se ven los pedidos de los últimos 60 días. Los conteos de pedidos no incluyen los anteriores.
+- **Conteo de clientes por tag:** `customersCount(query: "tag:…")` ignora el filtro y devuelve el total de la tienda. Usar `customerSegmentMembers(first: 1, query: "customer_tags CONTAINS '<tag>'") { totalCount }`. Cada campo cuesta unos 110 puntos: agrupar como máximo 8 por consulta.
+- **Búsqueda de clientes por tag:** `customers(query: "tag:…")` también encuentra coincidencias parciales (por ejemplo, `tag:test` encuentra `acueducto-test`). Para conteos exactos, usar segmentos.
 
 ## Verificación del 2026-11-24 (Cyber Monday)
 
